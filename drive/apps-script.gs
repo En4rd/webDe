@@ -12,7 +12,7 @@
  */
 
 // ID de la carpeta principal (la parte final del enlace de la carpeta en Drive).
-const ROOT_FOLDER_ID = "PEGA_AQUI_EL_ID_DE_LA_CARPETA";
+const ROOT_FOLDER_ID = "15LilF4grB3BsJv_fklPHkH-zw2J7bPZs";
 
 // Minutos que se guarda la respuesta en caché. Agrega ?actualizar=1 a la URL para forzar una lectura nueva.
 const CACHE_MINUTES = 10;
