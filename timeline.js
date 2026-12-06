@@ -9,8 +9,7 @@ const list = document.getElementById("timelineList");
 const statusNode = document.getElementById("timelineStatus");
 const statsNode = document.getElementById("timelineStats");
 
-const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-const SHORT_MONTHS = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
+const SHORT_MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
 function parseIsoDate(value) {
     const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -19,21 +18,19 @@ function parseIsoDate(value) {
     return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function formatDate(date) {
-    return date.getDate() + " de " + MONTHS[date.getMonth()] + " de " + date.getFullYear();
-}
-
 function iconForTheme(theme) {
     return { travel: "✈", birthday: "✦", anniversary: "♡" }[theme] || "✿";
 }
 
+// Apps Script ya entrega las carpetas en orden cronológico (las que no tienen fecha, al final).
 function buildEntries(albums) {
-    const entries = albums.map((album) => {
+    return albums.map((album) => {
         const photos = Array.isArray(album.photos) ? album.photos : [];
         const theme = albumTheme(album);
         const hasPhotos = photos.length > 0;
         return {
             date: parseIsoDate(album.isoDate),
+            dateText: album.date || "Un momento especial",
             title: album.title || "Un momento especial",
             description: album.description || "",
             icon: iconForTheme(theme),
@@ -43,14 +40,6 @@ function buildEntries(albums) {
             photoCount: photos.length,
             manual: !hasPhotos
         };
-    });
-
-    // Orden cronológico; los momentos sin fecha van al final.
-    return entries.sort((a, b) => {
-        if (!a.date && !b.date) return a.title.localeCompare(b.title, "es");
-        if (!a.date) return 1;
-        if (!b.date) return -1;
-        return a.date - b.date;
     });
 }
 
@@ -95,12 +84,8 @@ function createEntry(entry, index) {
 
     const date = document.createElement("time");
     date.className = "timeline-date";
-    if (entry.date) {
-        date.dateTime = entry.date.toISOString().slice(0, 10);
-        date.textContent = formatDate(entry.date);
-    } else {
-        date.textContent = "Un momento especial";
-    }
+    date.textContent = entry.dateText;
+    if (entry.date) date.dateTime = entry.date.toISOString().slice(0, 10);
 
     const title = document.createElement("h3");
     title.textContent = entry.title;
@@ -159,7 +144,7 @@ function renderStats(entries) {
     if (dated.length) {
         const first = dated[0].date;
         const since = document.createElement("span");
-        since.textContent = "desde " + SHORT_MONTHS[first.getMonth()].toLowerCase() + " " + first.getFullYear();
+        since.textContent = "desde " + SHORT_MONTHS[first.getMonth()] + " " + first.getFullYear();
         statsNode.appendChild(since);
     }
 }

@@ -10,13 +10,6 @@ const settingsToggle = document.getElementById("settingsToggle");
 const memoriesPage = document.getElementById("memoriesPage");
 const memoriesBackButton = document.getElementById("memoriesBackButton");
 const memoryAlbumGrid = document.getElementById("memoryAlbumGrid");
-const memoryGallery = document.getElementById("memoryGallery");
-const memoryGalleryBack = document.getElementById("memoryGalleryBack");
-const memoryGalleryTitle = document.getElementById("memoryGalleryTitle");
-const memoryGalleryDate = document.getElementById("memoryGalleryDate");
-const memoryGalleryDescription = document.getElementById("memoryGalleryDescription");
-const memoryPhotoGrid = document.getElementById("memoryPhotoGrid");
-const memoryEmptyNote = document.getElementById("memoryEmptyNote");
 const settingsMenu = document.getElementById("settingsMenu");
 const lovePage = document.getElementById("lovePage");
 const loveBackButton = document.getElementById("loveBackButton");
@@ -41,23 +34,13 @@ const messageLines = [...message.querySelectorAll("h2, p, span")].map((element) 
 }));
 
 
-/*
- * Álbumes: se leen de Google Drive mediante albums-source.js.
- * En esta galería solo se muestran las carpetas que ya tienen fotos.
- */
-let memoryAlbums = [];
-
-async function loadMemoryAlbums() {
-    const albums = await loadAlbumsFromDrive();
-    return albums.filter((album) => Array.isArray(album.photos) && album.photos.length > 0);
-}
-
+/* Álbumes desde Google Drive (albums-source.js). Aquí solo se muestran los que ya tienen fotos. */
 async function discoverMemoryAlbums() {
     memoryAlbumGrid.setAttribute("aria-busy", "true");
     memoryAlbumGrid.textContent = "Buscando nuestros álbumes...";
     try {
-        memoryAlbums = await loadMemoryAlbums();
-        renderMemoryAlbums();
+        const albums = await loadAlbumsFromDrive();
+        renderMemoryAlbums(albums.filter((album) => Array.isArray(album.photos) && album.photos.length));
     } catch (error) {
         console.error("Error al cargar los álbumes:", error);
         memoryAlbumGrid.textContent = "No pudimos cargar los recuerdos desde Google Drive. Inténtalo de nuevo en un momento.";
@@ -66,14 +49,14 @@ async function discoverMemoryAlbums() {
     }
 }
 
-function renderMemoryAlbums() {
+function renderMemoryAlbums(albums) {
     memoryAlbumGrid.replaceChildren();
-    if (!memoryAlbums.length) {
+    if (!albums.length) {
         memoryAlbumGrid.textContent = "Todavía no hay álbumes con fotos. 💛";
         return;
     }
 
-    memoryAlbums.forEach((album) => {
+    albums.forEach((album) => {
         const card = document.createElement("article");
         card.className = "memory-album-card";
 
@@ -84,8 +67,7 @@ function renderMemoryAlbums() {
 
         const preview = document.createElement("span");
         preview.className = "memory-album-preview";
-        const photos = Array.isArray(album.photos) ? album.photos : [];
-        const cover = album.cover || (photos[0] && photos[0].src);
+        const cover = album.cover || album.photos[0].src;
         if (cover) {
             const image = document.createElement("img");
             image.src = cover;
@@ -102,7 +84,7 @@ function renderMemoryAlbums() {
         title.textContent = album.title;
         const date = document.createElement("span");
         date.className = "memory-album-date";
-        date.textContent = album.date || (photos.length + " fotografías");
+        date.textContent = album.date || (album.photos.length + " fotografías");
         openButton.append(preview, title, date);
         openButton.addEventListener("click", () => {
             window.location.href = "album.html?album=" + encodeURIComponent(album.id);
@@ -113,18 +95,12 @@ function renderMemoryAlbums() {
     });
 }
 
-function openMemoryAlbum(albumId) {
-    window.location.href = "album.html?album=" + encodeURIComponent(albumId);
-}
-
 function showMemoriesPage() {
     settingsMenu.hidden = true;
     settingsToggle.setAttribute("aria-expanded", "false");
     memoriesPage.hidden = false;
     garden.classList.add("memories-page-open");
     document.body.classList.add("memories-route-open");
-    memoryAlbumGrid.hidden = false;
-    memoryGallery.hidden = true;
     discoverMemoryAlbums();
     if (window.location.hash !== "#recuerdos") {
         history.pushState({ page: "memories" }, "", "#recuerdos");
@@ -143,7 +119,7 @@ function hideMemoriesPage(updateHistory = true) {
 }
 
 function syncMemoriesRoute() {
-    const isMemoriesRoute = window.location.hash === "#recuerdos" || window.location.hash.startsWith("#recuerdos/");
+    const isMemoriesRoute = window.location.hash === "#recuerdos";
     if (!isOpen || !isMemoriesRoute) {
         memoriesPage.hidden = true;
         garden.classList.remove("memories-page-open");
@@ -153,8 +129,6 @@ function syncMemoriesRoute() {
     memoriesPage.hidden = false;
     garden.classList.add("memories-page-open");
     document.body.classList.add("memories-route-open");
-    memoryAlbumGrid.hidden = false;
-    memoryGallery.hidden = true;
     discoverMemoryAlbums();
 }
 function randomBetween(min, max) {
@@ -432,12 +406,6 @@ window.addEventListener("hashchange", () => { syncPageWithRoute(); syncMemoriesR
 memoriesBackButton.addEventListener("click", () => {
     window.location.href = "index.html";
 });
-memoryGalleryBack.addEventListener("click", () => {
-    memoryGallery.hidden = true;
-    memoryAlbumGrid.hidden = false;
-    history.pushState({ page: "memories" }, "", "#recuerdos");
-    memoriesPage.scrollTo({ top: 0, behavior: "smooth" });
-});
 window.setInterval(updateRelationshipCounter, 60 * 60 * 1000);
 themeToggle.addEventListener("click", toggleTheme);
 musicToggle.addEventListener("click", toggleMusic);
@@ -525,8 +493,6 @@ createStars();
 
 // Las rutas de recuerdos y nuestro tiempo abren directamente su sección.
 // La introducción queda reservada para entrar al jardín desde la página principal.
-if (window.location.hash === "#recuerdos" ||
-    window.location.hash.startsWith("#recuerdos/") ||
-    window.location.hash === "#nuestro-tiempo") {
+if (window.location.hash === "#recuerdos" || window.location.hash === "#nuestro-tiempo") {
     openGarden({ skipIntro: true });
 }

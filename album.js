@@ -17,11 +17,6 @@ if (params.get("desde") === "linea") {
     }
 }
 
-async function readAlbum() {
-    const albums = await loadAlbumsFromDrive();
-    return albums.find((item) => item.id === albumId) || null;
-}
-
 function closeLightbox() {
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
@@ -45,7 +40,7 @@ async function loadAlbum() {
     }
 
     try {
-        const album = await readAlbum();
+        const album = (await loadAlbumsFromDrive()).find((item) => item.id === albumId);
         if (!album) {
             titleNode.textContent = "Recuerdo no encontrado";
             empty.hidden = false;
