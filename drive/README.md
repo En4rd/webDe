@@ -1,0 +1,49 @@
+# Álbumes desde Google Drive
+
+Las fotos ya no viven en el repositorio. El sitio las lee de una carpeta de Google Drive:
+
+```
+Nuestro pequeño universo · Álbumes/        ← carpeta principal (compartida con enlace)
+├── 2026-07-11 Nuestro comienzo/           ← sin fotos: sale en la línea del tiempo como "Fotos pronto"
+├── 2026-09-10 Boda/                       ← con fotos: es un álbum
+│   ├── 1 Que hermosa sonrisa.jpeg
+│   └── 2 Conexión.jpeg
+├── 2026-10-08 Horneando/
+└── 2026-11-06 Primer viaje/
+```
+
+## Reglas de las carpetas
+
+| Qué | Cómo |
+|---|---|
+| Nuevo álbum o momento | Crea una subcarpeta llamada `AAAA-MM-DD Título`. |
+| Fotos | Súbelas dentro. Se ordenan por nombre (`1 ...`, `2 ...`). El número del principio no aparece en el pie de foto. |
+| Pie de foto | El nombre del archivo sin el número ni la extensión: `3 Momento de descanso.jpeg` → "Momento de descanso". |
+| Portada | Nombra una foto `portada.jpeg`. Si no hay, se usa la primera. |
+| Descripción | En Drive: clic derecho en la carpeta → **Información de la carpeta** → **Descripción**. |
+| Momento sin fotos | Una carpeta vacía. Cuando subas fotos, se convierte en álbum sola. |
+| Ocultar una carpeta | Empieza su nombre con `_` (por ejemplo `_borradores`). |
+| Colores | Si el nombre incluye *viaje*, *cumple* o *aniversario*, el álbum usa ese tema de color. |
+
+Los cambios se ven en el sitio en unos 10 minutos (por la caché). Para verlos al instante, abre cualquier página del sitio con `?actualizar` al final, por ejemplo `linea-del-tiempo.html?actualizar`.
+
+## Instalación (una sola vez)
+
+1. **Comparte la carpeta principal.** En Drive: clic derecho → Compartir → Acceso general → *Cualquier persona con el enlace* → *Lector*. Es necesario para que el sitio pueda mostrar las fotos. Las subcarpetas y fotos nuevas heredan este permiso.
+2. **Copia el ID de la carpeta.** Es la parte final del enlace: `https://drive.google.com/drive/folders/`**`ESTE_TEXTO`**.
+3. **Crea el script.** Ve a <https://script.google.com> → *Nuevo proyecto*. Borra lo que trae y pega el contenido de `drive/apps-script.gs`. En `ROOT_FOLDER_ID` pega el ID del paso 2. Guarda.
+4. **Autoriza.** Arriba elige la función `probar` y presiona *Ejecutar*. Google te pedirá permiso para leer tu Drive (aparece "Google no ha verificado esta app": entra en *Configuración avanzada* → *Ir al proyecto*). En el registro deberías ver tus álbumes.
+5. **Publica.** *Implementar* → *Nueva implementación* → tipo *Aplicación web*:
+   - Ejecutar como: **Yo**
+   - Quién tiene acceso: **Cualquier usuario**
+
+   Copia la URL que termina en `/exec`.
+6. **Conecta el sitio.** En `albums-source.js`, reemplaza `PEGA_AQUI_LA_URL_DE_APPS_SCRIPT` por esa URL. Haz commit y push.
+
+Si más adelante cambias el código del script, usa *Implementar* → *Gestionar implementaciones* → editar → *Nueva versión*, así la URL no cambia.
+
+## Privacidad
+
+- El script se ejecuta con tu cuenta y solo **lee** la carpeta principal; no modifica nada.
+- Las fotos son visibles para quien tenga el enlace de cada una. No aparecen en buscadores, pero tampoco son privadas.
+- Las fotos que antes estaban en el repositorio se quitaron, pero siguen en el historial de Git de commits anteriores.

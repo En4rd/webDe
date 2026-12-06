@@ -42,39 +42,25 @@ const messageLines = [...message.querySelectorAll("h2, p, span")].map((element) 
 
 
 /*
- * Álbumes locales:
- * En el servidor Node se descubren directamente las carpetas de recuerdos/.
- * En producción se utiliza el manifiesto generado por tools/publicar-albumes.js.
+ * Álbumes: se leen de Google Drive mediante albums-source.js.
+ * En esta galería solo se muestran las carpetas que ya tienen fotos.
  */
 let memoryAlbums = [];
 
 async function loadMemoryAlbums() {
-    try {
-        const localResponse = await fetch("/__albums", { cache: "no-store" });
-        if (localResponse.ok) {
-            const localData = await localResponse.json();
-            if (Array.isArray(localData.albums)) return localData.albums;
-        }
-    } catch (error) {
-        // En GitHub Pages no existe la API local; se usa el manifiesto publicado.
-    }
-
-    const response = await fetch("recuerdos/albums.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("No se pudo leer recuerdos/albums.json (" + response.status + ")");
-    const data = await response.json();
-    if (!Array.isArray(data.albums)) throw new Error("El manifiesto debe contener un arreglo albums.");
-    return data.albums;
+    const albums = await loadAlbumsFromDrive();
+    return albums.filter((album) => Array.isArray(album.photos) && album.photos.length > 0);
 }
 
 async function discoverMemoryAlbums() {
     memoryAlbumGrid.setAttribute("aria-busy", "true");
-    memoryAlbumGrid.textContent = "Buscando carpetas y fotografías...";
+    memoryAlbumGrid.textContent = "Buscando nuestros álbumes...";
     try {
         memoryAlbums = await loadMemoryAlbums();
         renderMemoryAlbums();
     } catch (error) {
         console.error("Error al cargar los álbumes:", error);
-        memoryAlbumGrid.textContent = "No pudimos cargar los recuerdos. Inicia el servidor local con: node tools/dev-server.js";
+        memoryAlbumGrid.textContent = "No pudimos cargar los recuerdos desde Google Drive. Inténtalo de nuevo en un momento.";
     } finally {
         memoryAlbumGrid.removeAttribute("aria-busy");
     }
@@ -83,7 +69,7 @@ async function discoverMemoryAlbums() {
 function renderMemoryAlbums() {
     memoryAlbumGrid.replaceChildren();
     if (!memoryAlbums.length) {
-        memoryAlbumGrid.textContent = "Todavía no hay álbumes. Crea una carpeta dentro de recuerdos/ y agrega tus fotografías.";
+        memoryAlbumGrid.textContent = "Todavía no hay álbumes con fotos. 💛";
         return;
     }
 
@@ -122,31 +108,6 @@ function renderMemoryAlbums() {
             window.location.href = "album.html?album=" + encodeURIComponent(album.id);
         });
         card.appendChild(openButton);
-
-        if (album.local) {
-            const publishButton = document.createElement("button");
-            publishButton.type = "button";
-            publishButton.className = "memory-publish-toggle";
-            publishButton.textContent = album.published ? "✓ Publicado · Retirar" : "＋ Publicar álbum";
-            publishButton.setAttribute("aria-pressed", String(Boolean(album.published)));
-            publishButton.addEventListener("click", async () => {
-                publishButton.disabled = true;
-                try {
-                    const response = await fetch("/__albums/" + encodeURIComponent(album.id) + "/publication", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ published: !album.published })
-                    });
-                    if (!response.ok) throw new Error("No se pudo cambiar el estado de publicación.");
-                    await discoverMemoryAlbums();
-                } catch (error) {
-                    console.error(error);
-                    publishButton.textContent = "Error · Reintentar";
-                    publishButton.disabled = false;
-                }
-            });
-            card.appendChild(publishButton);
-        }
 
         memoryAlbumGrid.appendChild(card);
     });

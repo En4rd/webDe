@@ -1,5 +1,4 @@
-# Los álbumes originales son privados/locales. Solo se publican mediante tools/publicar-albumes.js.
-/recuerdos/*/
-!/recuerdos/README.md
-!/recuerdos/albums.json
-!/recuerdos/linea-del-tiempo.json
+# Las fotos de los álbumes viven en Google Drive (ver drive/README.md).
+# Si guardas copias locales en estas carpetas, no se subirán al repositorio.
+/recuerdos/
+/recuerdos-publicados/

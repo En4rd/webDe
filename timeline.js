@@ -1,10 +1,9 @@
 /*
  * Línea del tiempo
- * Une dos fuentes de datos:
- *   1. Los álbumes (servidor local /__albums o recuerdos/albums.json en producción).
- *   2. Los momentos manuales de recuerdos/linea-del-tiempo.json (para días sin fotos todavía).
- * Cada álbum aparece en su fecha (tomada del nombre de la carpeta AAAA-MM-DD-...).
- * Un momento manual puede enlazarse a un álbum con la propiedad "album".
+ * Cada subcarpeta de la carpeta de Google Drive es un momento (ver albums-source.js).
+ *   - Con fotos: la tarjeta abre su álbum.
+ *   - Sin fotos todavía: aparece como "Fotos pronto" y no abre nada.
+ * La fecha sale del nombre de la carpeta (AAAA-MM-DD Título).
  */
 const list = document.getElementById("timelineList");
 const statusNode = document.getElementById("timelineStatus");
@@ -24,86 +23,26 @@ function formatDate(date) {
     return date.getDate() + " de " + MONTHS[date.getMonth()] + " de " + date.getFullYear();
 }
 
-function themeFromId(value) {
-    if (/viaje|vacacion|aventura/i.test(value)) return "travel";
-    if (/cumple|birthday/i.test(value)) return "birthday";
-    if (/aniversario|anniversary/i.test(value)) return "anniversary";
-    return "romantic";
-}
-
 function iconForTheme(theme) {
     return { travel: "✈", birthday: "✦", anniversary: "♡" }[theme] || "✿";
 }
 
-async function loadAlbums() {
-    try {
-        const localResponse = await fetch("/__albums", { cache: "no-store" });
-        if (localResponse.ok) {
-            const localData = await localResponse.json();
-            if (Array.isArray(localData.albums)) return localData.albums;
-        }
-    } catch (error) {
-        // En GitHub Pages no existe la API local; se usa el manifiesto publicado.
-    }
-    const response = await fetch("recuerdos/albums.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("No se pudo leer recuerdos/albums.json (" + response.status + ")");
-    const data = await response.json();
-    return Array.isArray(data.albums) ? data.albums : [];
-}
-
-async function loadManualMoments() {
-    try {
-        const response = await fetch("recuerdos/linea-del-tiempo.json", { cache: "no-store" });
-        if (!response.ok) return [];
-        const data = await response.json();
-        return Array.isArray(data.momentos) ? data.momentos : [];
-    } catch (error) {
-        console.warn("No se pudo leer recuerdos/linea-del-tiempo.json:", error);
-        return [];
-    }
-}
-
-function buildEntries(albums, moments) {
-    const albumsById = new Map(albums.map((album) => [album.id, album]));
-    const linkedAlbumIds = new Set();
-    const entries = [];
-
-    moments.forEach((moment) => {
-        const album = moment.album ? albumsById.get(moment.album) : null;
-        const date = parseIsoDate(moment.fecha) || (album && parseIsoDate(album.id));
-        if (!moment.titulo && !album) return;
-        if (album) linkedAlbumIds.add(album.id);
-        const photos = album && Array.isArray(album.photos) ? album.photos : [];
-        const theme = album ? themeFromId(album.id) : "romantic";
-        entries.push({
-            date,
-            title: moment.titulo || album.title,
-            description: moment.descripcion || "",
-            icon: moment.icono || iconForTheme(theme),
-            theme,
-            albumId: album ? album.id : null,
-            cover: album ? (album.cover || (photos[0] && photos[0].src) || "") : "",
-            photoCount: photos.length,
-            manual: !album
-        });
-    });
-
-    albums.forEach((album) => {
-        if (linkedAlbumIds.has(album.id)) return;
+function buildEntries(albums) {
+    const entries = albums.map((album) => {
         const photos = Array.isArray(album.photos) ? album.photos : [];
-        const theme = themeFromId(album.id);
-        const description = album.description && !/Cada fotografía guarda un pedacito/.test(album.description) ? album.description : "";
-        entries.push({
-            date: parseIsoDate(album.id),
-            title: album.title || album.id,
-            description,
+        const theme = albumTheme(album);
+        const hasPhotos = photos.length > 0;
+        return {
+            date: parseIsoDate(album.isoDate),
+            title: album.title || "Un momento especial",
+            description: album.description || "",
             icon: iconForTheme(theme),
             theme,
-            albumId: album.id,
-            cover: album.cover || (photos[0] && photos[0].src) || "",
+            albumId: hasPhotos ? album.id : null,
+            cover: hasPhotos ? (album.cover || photos[0].src) : "",
             photoCount: photos.length,
-            manual: false
-        });
+            manual: !hasPhotos
+        };
     });
 
     // Orden cronológico; los momentos sin fecha van al final.
@@ -227,12 +166,11 @@ function renderStats(entries) {
 
 async function renderTimeline() {
     try {
-        const [albums, moments] = await Promise.all([loadAlbums(), loadManualMoments()]);
-        const entries = buildEntries(albums, moments);
+        const entries = buildEntries(await loadAlbumsFromDrive());
         list.replaceChildren();
 
         if (!entries.length) {
-            statusNode.textContent = "Todavía no hay momentos. Agrega un álbum o un momento en recuerdos/linea-del-tiempo.json. 💛";
+            statusNode.textContent = "Todavía no hay momentos. Crea una carpeta en Google Drive para empezar nuestra historia. 💛";
             return;
         }
 
@@ -251,7 +189,7 @@ async function renderTimeline() {
         requestAnimationFrame(() => list.classList.add("is-ready"));
     } catch (error) {
         console.error("Error al cargar la línea del tiempo:", error);
-        statusNode.textContent = "No pudimos cargar la línea del tiempo. Comprueba que el servidor local esté activo.";
+        statusNode.textContent = "No pudimos cargar la línea del tiempo desde Google Drive. Inténtalo de nuevo en un momento.";
     }
 }
 

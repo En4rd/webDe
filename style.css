@@ -819,13 +819,6 @@ body.love-route-open { overflow: hidden; }
     display: flex; flex-direction: column; align-items: stretch; width: 100%;
     padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; text-align: center;
 }
-.memory-publish-toggle {
-    margin-top: .8rem; padding: .55rem .7rem; border: 1px solid #d8c58e;
-    border-radius: 2rem; background: #fff9e7; color: #75550a; cursor: pointer;
-    font-size: .78rem; font-weight: 700;
-}
-.memory-publish-toggle[aria-pressed="true"] { border-color: #8eaa79; background: #edf5e8; color: #416b35; }
-.memory-publish-toggle:disabled { opacity: .6; cursor: wait; }
 .memory-album-preview {
     display: grid;
     place-items: center;

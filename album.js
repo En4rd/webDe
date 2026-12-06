@@ -17,39 +17,9 @@ if (params.get("desde") === "linea") {
     }
 }
 
-function titleFromFolder(value) {
-    const match = value.match(/^\d{4}-\d{2}-\d{2}-(.+)$/);
-    const raw = (match ? match[1] : value).replace(/[-_]+/g, " ");
-    return raw.replace(/\b\p{L}/gu, (letter) => letter.toLocaleUpperCase("es-MX"));
-}
-
-function themeFromId(value) {
-    if (/viaje|vacacion|aventura/i.test(value)) return "travel";
-    if (/cumple|birthday/i.test(value)) return "birthday";
-    if (/aniversario|anniversary/i.test(value)) return "anniversary";
-    return "romantic";
-}
-
-function dateFromId(value) {
-    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})-/);
-    if (!match) return "Un recuerdo especial";
-    const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-    if (Number.isNaN(date.getTime())) return "Un recuerdo especial";
-    return date.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
-}
-
 async function readAlbum() {
-    const localResponse = await fetch("/__albums/" + encodeURIComponent(albumId), { cache: "no-store" }).catch(() => null);
-    if (localResponse && localResponse.ok) {
-        const data = await localResponse.json();
-        return data.album;
-    }
-
-    const response = await fetch("recuerdos/albums.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("No se pudo cargar recuerdos/albums.json (" + response.status + ")");
-    const data = await response.json();
-    if (!Array.isArray(data.albums)) throw new Error("Formato de manifiesto inválido.");
-    return data.albums.find((item) => item.id === albumId) || null;
+    const albums = await loadAlbumsFromDrive();
+    return albums.find((item) => item.id === albumId) || null;
 }
 
 function closeLightbox() {
@@ -59,7 +29,7 @@ function closeLightbox() {
 }
 
 function openLightbox(image) {
-    lightboxImage.src = image.src;
+    lightboxImage.src = image.dataset.full || image.src;
     lightboxImage.alt = image.alt;
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
@@ -79,13 +49,13 @@ async function loadAlbum() {
         if (!album) {
             titleNode.textContent = "Recuerdo no encontrado";
             empty.hidden = false;
-            empty.textContent = "Este álbum no existe o todavía no está publicado.";
+            empty.textContent = "No encontramos este álbum en Google Drive.";
             return;
         }
 
-        document.body.dataset.album = themeFromId(album.id);
-        titleNode.textContent = album.title || titleFromFolder(album.id);
-        dateNode.textContent = album.date || dateFromId(album.id);
+        document.body.dataset.album = albumTheme(album);
+        titleNode.textContent = album.title || "Un recuerdo especial";
+        dateNode.textContent = album.date || "Un recuerdo especial";
         descNode.textContent = album.description || "Cada fotografía guarda un pedacito de nuestra historia. 💛";
         document.title = titleNode.textContent + " | Nuestros recuerdos";
         empty.hidden = false;
@@ -98,6 +68,7 @@ async function loadAlbum() {
             figure.className = "polaroid";
             const image = document.createElement("img");
             image.src = photo.src;
+            if (photo.full) image.dataset.full = photo.full;
             image.alt = photo.caption || album.title || album.id;
             image.loading = "lazy";
             image.tabIndex = 0;
@@ -122,11 +93,11 @@ async function loadAlbum() {
         });
 
         empty.hidden = photos.length > 0;
-        if (!photos.length) empty.textContent = "Aún no hay fotografías en esta carpeta. 💛";
+        if (!photos.length) empty.textContent = "Aún no hay fotografías de este momento. Pronto llenaremos este espacio. 💛";
     } catch (error) {
         console.error("Error al cargar el álbum:", error);
         empty.hidden = false;
-        empty.textContent = "No pudimos cargar el álbum. Comprueba que el servidor local esté activo.";
+        empty.textContent = "No pudimos cargar el álbum desde Google Drive. Inténtalo de nuevo en un momento.";
     }
 }
 
