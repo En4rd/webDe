@@ -3,7 +3,7 @@
  * Pega aquí la URL de tu aplicación web de Apps Script (termina en /exec).
  * Instrucciones completas en drive/README.md.
  */
-const ALBUMS_API_URL = "PEGA_AQUI_LA_URL_DE_APPS_SCRIPT";
+const ALBUMS_API_URL = "https://script.google.com/macros/s/AKfycbywgfc1XC3d_9J7d_5nNDHCzVXXHQqpgQmk_bizdyX7hSUWH0uqrTcRjFHzI0Bfgx4/exec";
 
 const ALBUMS_CACHE_KEY = "albumsDrive:v1";
 const ALBUMS_CACHE_MS = 5 * 60 * 1000;
