@@ -1,8 +1,4 @@
 /* Línea del tiempo: comparte tipografía, colores y fondo con home.css */
-.top-back{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#9a7738;padding:9px 15px;border:1px solid rgba(138,117,83,.18);border-radius:30px;background:rgba(255,255,255,.7);transition:background .2s,transform .2s}
-.top-back:hover{background:#fff;transform:translateY(-1px)}
-.top-back:focus-visible{outline:3px solid #d7b55f;outline-offset:3px}
-
 .timeline-page{max-width:1060px;margin:auto;padding:0 28px}
 .timeline-hero{position:relative;padding:78px 0 46px;max-width:700px}
 .timeline-hero h1{margin-bottom:18px}

@@ -42,8 +42,27 @@ Los cambios se ven en el sitio en unos 10 minutos (por la caché). Para verlos a
 
 Si más adelante cambias el código del script, usa *Implementar* → *Gestionar implementaciones* → editar → *Nueva versión*, así la URL no cambia.
 
+## Lista "Algo nuevo" (lo que queremos hacer)
+
+La lista se edita desde el sitio (`lista.html`) y se guarda en el archivo `_lista-de-deseos.json` dentro de la carpeta principal. El script lo crea solo la primera vez. No lo borres ni lo edites a mano.
+
+- **Ver la lista:** cualquiera que abra el sitio.
+- **Editarla** (agregar, marcar, cambiar texto, borrar): hay que escribir la palabra clave una vez en cada dispositivo.
+
+### Configurar la palabra clave (una sola vez)
+
+1. En script.google.com abre el proyecto y ve a **Configuración del proyecto** (el engrane de la izquierda).
+2. Baja hasta **Propiedades del script** → **Agregar propiedad del script**.
+3. Propiedad: `CLAVE_LISTA`. Valor: la palabra que quieran usar. Guarda.
+
+La clave no está en el código del sitio ni en GitHub, solo en tu proyecto de Apps Script. Si la cambias, cada dispositivo la pedirá de nuevo.
+
+### Actualizar el script
+
+Cuando cambie `drive/apps-script.gs`, pega el código nuevo en el editor y guarda. Después ve a **Implementar → Gestionar implementaciones** → ✏️ editar → en *Versión* elige **Nueva versión** → **Implementar**. La URL `/exec` se mantiene igual.
+
 ## Privacidad
 
-- El script se ejecuta con tu cuenta y solo **lee** la carpeta principal; no modifica nada.
+- El script se ejecuta con tu cuenta. Solo **lee** los álbumes; lo único que escribe es el archivo `_lista-de-deseos.json` de la lista.
 - Las fotos son visibles para quien tenga el enlace de cada una. No aparecen en buscadores, pero tampoco son privadas.
 - Las fotos que antes estaban en el repositorio se quitaron, pero siguen en el historial de Git de commits anteriores.

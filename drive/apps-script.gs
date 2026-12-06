@@ -8,6 +8,10 @@
  *   - Portada: la imagen cuyo nombre empiece con "portada"; si no hay, la primera en orden.
  *   - Una carpeta sin fotos aparece en la línea del tiempo como "Fotos pronto".
  *
+ * También guarda "Lo que queremos hacer" (la lista de pendientes) en el archivo
+ * _lista-de-deseos.json dentro de la misma carpeta. Para editarla se necesita la clave
+ * guardada en Configuración del proyecto > Propiedades del script > CLAVE_LISTA.
+ *
  * Instalación: mira drive/README.md.
  */
 
@@ -19,6 +23,7 @@ const CACHE_MINUTES = 10;
 
 function doGet(e) {
   const params = (e && e.parameter) || {};
+  if (params.lista) return json_(JSON.stringify(safe_(readWishlist_)));
   const cache = CacheService.getScriptCache();
   const cacheKey = "albums-v1";
 
@@ -35,6 +40,101 @@ function doGet(e) {
     payload = JSON.stringify({ error: String(error && error.message || error) });
   }
   return json_(payload);
+}
+
+/* ───────────── Lista "Lo que queremos hacer" ───────────── */
+
+const WISHLIST_FILE = "_lista-de-deseos.json";
+const WISHLIST_MAX_ITEMS = 300;
+const WISHLIST_MAX_TEXT = 160;
+
+// El sitio envía {accion, clave, ...} como texto plano (evita la verificación CORS previa).
+function doPost(e) {
+  return json_(JSON.stringify(safe_(() => {
+    const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    const expected = PropertiesService.getScriptProperties().getProperty("CLAVE_LISTA");
+    if (!expected) throw new Error("Falta configurar CLAVE_LISTA en las propiedades del script.");
+    if (String(body.clave || "") !== expected) return { error: "clave", message: "La clave no es correcta." };
+    if (body.accion === "verificar") return { ok: true };
+
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const file = wishlistFile_();
+      const data = parseWishlist_(file.getBlob().getDataAsString());
+      applyWishlistAction_(data, body);
+      data.updatedAt = new Date().toISOString();
+      file.setContent(JSON.stringify(data, null, 1));
+      return data;
+    } finally {
+      lock.releaseLock();
+    }
+  })));
+}
+
+function readWishlist_() {
+  return parseWishlist_(wishlistFile_().getBlob().getDataAsString());
+}
+
+function wishlistFile_() {
+  const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
+  const files = root.getFilesByName(WISHLIST_FILE);
+  if (files.hasNext()) return files.next();
+  return root.createFile(WISHLIST_FILE, JSON.stringify({ items: [], updatedAt: "" }), MimeType.PLAIN_TEXT);
+}
+
+function parseWishlist_(text) {
+  try {
+    const data = JSON.parse(text);
+    if (data && Array.isArray(data.items)) return data;
+  } catch (error) { /* archivo vacío o dañado: se empieza de nuevo */ }
+  return { items: [], updatedAt: "" };
+}
+
+function cleanItemText_(value) {
+  const text = String(value || "").replace(/\s+/g, " ").trim().slice(0, WISHLIST_MAX_TEXT);
+  if (!text) throw new Error("El texto no puede estar vacío.");
+  return text;
+}
+
+function applyWishlistAction_(data, body) {
+  const find = () => {
+    const item = data.items.find((entry) => entry.id === body.id);
+    if (!item) throw new Error("Ese pendiente ya no existe. Recarga la página.");
+    return item;
+  };
+  switch (body.accion) {
+    case "agregar":
+      if (data.items.length >= WISHLIST_MAX_ITEMS) throw new Error("La lista está llena.");
+      data.items.push({
+        id: Utilities.getUuid(),
+        text: cleanItemText_(body.text),
+        done: false,
+        createdAt: new Date().toISOString(),
+        doneAt: ""
+      });
+      break;
+    case "editar":
+      find().text = cleanItemText_(body.text);
+      break;
+    case "marcar": {
+      const item = find();
+      item.done = Boolean(body.done);
+      item.doneAt = item.done ? new Date().toISOString() : "";
+      break;
+    }
+    case "borrar":
+      find();
+      data.items = data.items.filter((entry) => entry.id !== body.id);
+      break;
+    default:
+      throw new Error("Acción desconocida.");
+  }
+}
+
+function safe_(fn) {
+  try { return fn(); }
+  catch (error) { return { error: "servidor", message: String(error && error.message || error) }; }
 }
 
 function readAlbums_() {

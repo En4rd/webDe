@@ -10,9 +10,31 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+// Vista previa de "Algo nuevo": avance y próximos pendientes de la lista.
+function renderWishPreview(data) {
+  const items = Array.isArray(data && data.items) ? data.items : [];
+  if (!items.length) return;
+  const pending = items.filter((item) => !item.done);
+  const done = items.length - pending.length;
+  const text = document.getElementById("wishPreviewText");
+  const list = document.getElementById("wishPreviewList");
+  if (!text || !list) return;
+  text.textContent = done + " de " + items.length + (items.length === 1 ? " plan cumplido" : " planes cumplidos") +
+    (pending.length ? ". Lo que sigue:" : ". ¡Cumplimos todo! ✨");
+  list.replaceChildren(...pending.slice(0, 3).map((item) => {
+    const li = document.createElement("li");
+    li.textContent = item.text;
+    return li;
+  }));
+  list.hidden = pending.length === 0;
+}
+
 // Carga la lista de álbumes en segundo plano para que la línea del tiempo y los recuerdos abran al instante.
 if (typeof loadAlbumsFromDrive === "function") {
-  const warmAlbums = () => loadAlbumsFromDrive().catch(() => {});
+  const warmAlbums = () => {
+    loadAlbumsFromDrive().catch(() => {});
+    if (typeof loadWishlist === "function") loadWishlist().then(renderWishPreview).catch(() => {});
+  };
   if ("requestIdleCallback" in window) window.requestIdleCallback(warmAlbums, { timeout: 3000 });
   else window.setTimeout(warmAlbums, 1200);
 }

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf7ee">
+  <meta name="description" content="Todo lo que todavía queremos vivir juntos.">
+  <title>Lo que queremos hacer | Nuestro pequeño universo 💛</title>
+  <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="lista.css">
+  <script src="albums-source.js" defer></script>
+  <script src="lista.js" defer></script>
+</head>
+<body>
+  <div class="page-glow glow-one" aria-hidden="true"></div>
+  <div class="page-glow glow-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Inicio">
+      <span class="brand-mark">✿</span><span>nuestro pequeño universo</span>
+    </a>
+    <a class="top-back" href="index.html#nuestros-espacios">← Volver al inicio</a>
+  </header>
+
+  <main class="wish-page">
+    <section class="wish-hero">
+      <p class="eyebrow"><span></span> ESTE UNIVERSO SIGUE CRECIENDO</p>
+      <h1>Lo que queremos <em>hacer.</em></h1>
+      <p class="welcome-copy">Una lista de planes, sueños y pequeñas aventuras que todavía nos esperan. Cuando cumplamos uno, lo marcamos.</p>
+      <div class="wish-progress" id="wishProgress" hidden>
+        <div class="wish-progress-bar" aria-hidden="true"><span id="wishProgressFill"></span></div>
+        <p id="wishProgressText"></p>
+      </div>
+    </section>
+
+    <section class="wish-board" aria-label="Nuestra lista">
+      <form class="wish-add" id="wishAddForm" autocomplete="off">
+        <label class="visually-hidden" for="wishAddInput">Nuevo plan</label>
+        <span class="wish-add-icon" aria-hidden="true">＋</span>
+        <input id="wishAddInput" type="text" maxlength="160" placeholder="Algo que queremos hacer juntos…" required>
+        <button type="submit">Agregar</button>
+      </form>
+
+      <p class="wish-status" id="wishStatus" role="status">Abriendo nuestra lista…</p>
+
+      <ul class="wish-list" id="wishPending" aria-label="Pendientes"></ul>
+
+      <details class="wish-done" id="wishDoneSection" hidden open>
+        <summary><span>Ya lo hicimos</span> <b id="wishDoneCount"></b></summary>
+        <ul class="wish-list" id="wishDone" aria-label="Cumplidos"></ul>
+      </details>
+    </section>
+
+    <section class="closing-note"><span aria-hidden="true">♡</span><p>Lo mejor de cada plan es <em>hacerlo contigo.</em></p></section>
+  </main>
+
+  <dialog class="wish-key" id="wishKeyDialog" aria-labelledby="wishKeyTitle">
+    <form method="dialog" id="wishKeyForm">
+      <span class="wish-key-icon" aria-hidden="true">✿</span>
+      <h2 id="wishKeyTitle">Nuestra palabra clave</h2>
+      <p id="wishKeyHelp">Para editar la lista escribe la clave. Solo te la pediremos una vez en este dispositivo.</p>
+      <input id="wishKeyInput" type="password" autocomplete="current-password" required>
+      <div class="wish-key-actions">
+        <button type="button" class="ghost" id="wishKeyCancel">Cancelar</button>
+        <button type="submit" id="wishKeySubmit">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="wish-toast" id="wishToast" role="alert" hidden></div>
+
+  <footer class="footer"><span>Hecho con mucho cariño</span><span>11 · 07 · 2026 <b aria-hidden="true">✿</b></span></footer>
+</body>
+</html>

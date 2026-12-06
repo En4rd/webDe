@@ -47,3 +47,47 @@ function albumTheme(album) {
     if (/aniversario|anniversary/i.test(value)) return "anniversary";
     return "romantic";
 }
+
+/* ───────────── Lista "Lo que queremos hacer" (también en Drive) ───────────── */
+const WISHLIST_KEY_STORAGE = "listaClave";
+
+function getWishlistKey() {
+    try { return localStorage.getItem(WISHLIST_KEY_STORAGE) || ""; } catch (error) { return ""; }
+}
+
+function setWishlistKey(value) {
+    try {
+        if (value) localStorage.setItem(WISHLIST_KEY_STORAGE, value);
+        else localStorage.removeItem(WISHLIST_KEY_STORAGE);
+    } catch (error) { /* sin almacenamiento: se pedirá la clave otra vez */ }
+}
+
+async function callWishlistApi(options) {
+    if (!/^https:\/\/script\.google\.com\//.test(ALBUMS_API_URL)) {
+        throw new Error("Falta configurar la URL de Apps Script en albums-source.js.");
+    }
+    const response = await fetch(options ? ALBUMS_API_URL : ALBUMS_API_URL + "?lista=1", options || { cache: "no-store" });
+    if (!response.ok) throw new Error("Google Drive respondió con el estado " + response.status + ".");
+    const data = await response.json();
+    if (data.error) {
+        const error = new Error(data.message || "No se pudo guardar.");
+        error.code = data.error;
+        throw error;
+    }
+    return data;
+}
+
+/** Devuelve {items: [{id, text, done, createdAt, doneAt}], updatedAt}. */
+function loadWishlist() {
+    return callWishlistApi();
+}
+
+/** Envía una acción (agregar, editar, marcar, borrar, verificar) con la clave guardada. */
+function sendWishlistAction(action, key = getWishlistKey()) {
+    return callWishlistApi({
+        method: "POST",
+        // text/plain evita la verificación CORS previa que Apps Script no admite.
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...action, clave: key })
+    });
+}
