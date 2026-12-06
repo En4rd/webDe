@@ -54,3 +54,42 @@ Solo los archivos de `recuerdos-publicados/` y el manifiesto generado se prepara
 - Detén el servidor con Ctrl+C.
 - No edites manualmente `recuerdos/albums.json`: lo genera el script de publicación.
 - Los archivos originales permanecen en tu computadora. El proceso de preparación de publicación hace copias, no mueve ni elimina las fotos originales.
+
+## Línea del tiempo
+
+La página `linea-del-tiempo.html` se arma sola con dos fuentes:
+
+1. **Tus álbumes.** Cada álbum aparece en la fecha de su carpeta (`AAAA-MM-DD-nombre`). Al tocarlo, abre ese álbum.
+2. **Momentos manuales** del archivo `recuerdos/linea-del-tiempo.json`, para días importantes que todavía no tienen fotos.
+
+Ejemplo de `recuerdos/linea-del-tiempo.json`:
+
+```json
+{
+  "momentos": [
+    {
+      "fecha": "2026-07-11",
+      "titulo": "Nuestro comienzo",
+      "descripcion": "El día en que empezó nuestra pequeña historia.",
+      "icono": "♡"
+    },
+    {
+      "fecha": "2026-08-20",
+      "titulo": "Nuestra primera cita",
+      "descripcion": "Café, nervios y una plática que no queríamos terminar."
+    },
+    {
+      "titulo": "Primer viaje (texto personalizado)",
+      "descripcion": "Este momento usa las fotos del álbum indicado.",
+      "album": "2026-11-06-primer-viaje"
+    }
+  ]
+}
+```
+
+- `fecha` (AAAA-MM-DD) define dónde aparece. Si el momento tiene `album`, puede omitirse y se usa la fecha de la carpeta.
+- `titulo` y `descripcion` son el texto de la tarjeta. `icono` es opcional.
+- `album` es opcional: el nombre exacto de la carpeta del álbum. Así, cuando más adelante tengas fotos de ese momento, solo agregas esta línea y la tarjeta empezará a abrir su álbum (y el álbum ya no aparece repetido).
+- Los momentos sin `album` se muestran con borde punteado y la etiqueta "Fotos pronto".
+
+Este archivo sí se sube a Git y lo editas a mano; `tools/publicar-albumes.js` no lo modifica.

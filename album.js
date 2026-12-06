@@ -8,6 +8,15 @@ const empty = document.getElementById("emptyState");
 const lightbox = document.getElementById("albumLightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 
+// Si se llegó desde la línea del tiempo, el botón de regreso vuelve a ella.
+if (params.get("desde") === "linea") {
+    const backLink = document.querySelector(".album-back");
+    if (backLink) {
+        backLink.href = "linea-del-tiempo.html";
+        backLink.textContent = "← Regresar a la línea del tiempo";
+    }
+}
+
 function titleFromFolder(value) {
     const match = value.match(/^\d{4}-\d{2}-\d{2}-(.+)$/);
     const raw = (match ? match[1] : value).replace(/[-_]+/g, " ");
