@@ -249,3 +249,8 @@ function probar() {
   Logger.log(albums.length + " álbumes encontrados");
   albums.forEach((album) => Logger.log(album.date + " · " + album.title + " · " + album.photos.length + " fotos"));
 }
+
+// Ejecuta esta función una vez para crear el archivo de la lista y autorizar la escritura en Drive.
+function prepararLista() {
+  Logger.log(wishlistFile_().getName() + " listo");
+}

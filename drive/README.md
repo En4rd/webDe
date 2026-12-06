@@ -55,6 +55,8 @@ La lista se edita desde el sitio (`lista.html`) y se guarda en el archivo `_list
 2. Baja hasta **Propiedades del script** → **Agregar propiedad del script**.
 3. Propiedad: `CLAVE_LISTA`. Valor: la palabra que quieran usar. Guarda.
 
+4. En el editor elige la función `prepararLista` y presiona **Ejecutar** una vez. Crea el archivo de la lista y le da al script permiso para escribir en Drive (acepta los permisos que pida Google).
+
 La clave no está en el código del sitio ni en GitHub, solo en tu proyecto de Apps Script. Si la cambias, cada dispositivo la pedirá de nuevo.
 
 ### Actualizar el script
