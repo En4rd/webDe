@@ -1006,23 +1006,23 @@ body.love-route-open { overflow: hidden; }
     border: 0;
     background: transparent;
     cursor: pointer;
-    transform: rotate(-28deg);
+    transform: rotate(var(--angle, -20deg));
     animation: shooting-star 2.6s cubic-bezier(.3, .1, .6, 1) forwards;
 }
 .shooting-star-tail {
     position: absolute;
     top: 50%;
-    right: .6rem;
+    left: .6rem;
     width: 7.5rem;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(to left, rgba(255, 250, 220, .95), rgba(255, 240, 190, .35) 45%, transparent);
+    background: linear-gradient(to right, rgba(255, 250, 220, .95), rgba(255, 240, 190, .35) 45%, transparent);
     transform: translateY(-50%);
 }
 .shooting-star-head {
     position: absolute;
     top: 50%;
-    right: .35rem;
+    left: .35rem;
     width: .5rem;
     height: .5rem;
     border-radius: 50%;
@@ -1035,10 +1035,10 @@ body.love-route-open { overflow: hidden; }
 .shooting-star.is-caught .shooting-star-tail { opacity: 0; transition: opacity .5s ease; }
 .shooting-star.is-caught .shooting-star-head { box-shadow: 0 0 16px 6px rgba(255, 245, 200, 1), 0 0 40px 14px rgba(255, 225, 140, .6); }
 @keyframes shooting-star {
-    0% { opacity: 0; transform: translate(0, 0) rotate(-28deg); }
+    0% { opacity: 0; transform: translate(0, 0) rotate(var(--angle, -20deg)); }
     12% { opacity: 1; }
     80% { opacity: 1; }
-    100% { opacity: 0; transform: translate(var(--travel-x, -35vw), var(--travel-y, 20vh)) rotate(-28deg); }
+    100% { opacity: 0; transform: translate(var(--travel-x, -35vw), var(--travel-y, 20vh)) rotate(var(--angle, -20deg)); }
 }
 
 .star-hint {

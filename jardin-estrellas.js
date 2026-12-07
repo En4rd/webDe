@@ -34,8 +34,14 @@
         star.setAttribute("aria-label", "Estrella fugaz: toca para pedir un deseo");
         star.style.left = random(38, 92).toFixed(1) + "%";
         star.style.top = random(4, 26).toFixed(1) + "%";
-        star.style.setProperty("--travel-x", (-random(28, 42)).toFixed(1) + "vw");
-        star.style.setProperty("--travel-y", random(16, 26).toFixed(1) + "vh");
+        const travelX = -random(28, 42); // vw: hacia la izquierda
+        const travelY = random(16, 26);  // vh: hacia abajo
+        star.style.setProperty("--travel-x", travelX.toFixed(1) + "vw");
+        star.style.setProperty("--travel-y", travelY.toFixed(1) + "vh");
+        // Inclina la estrella según su trayectoria: la cabeza va adelante y la estela queda atrás.
+        const dx = travelX / 100 * window.innerWidth;
+        const dy = travelY / 100 * window.innerHeight;
+        star.style.setProperty("--angle", (Math.atan2(dy, dx) * 180 / Math.PI - 180).toFixed(1) + "deg");
         star.innerHTML = '<span class="shooting-star-tail" aria-hidden="true"></span><span class="shooting-star-head" aria-hidden="true"></span>';
         star.addEventListener("click", () => {
             // Se detiene, brilla un momento y desaparece para no tapar las siguientes estrellas.
