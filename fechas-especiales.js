@@ -21,7 +21,7 @@
             ribbon: "Hoy es nuestro aniversario 💛",
             intro: { eyebrow: "HOY ES UN DÍA MUY NUESTRO", small: "Feliz aniversario...", emoji: "💛", title: "Un año más contigo", button: "Abrir 💛" },
             message: {
-                title: "Feliz aniversario, Mayra Luz 💛",
+                title: "Feliz aniversario, mi amor 💛",
                 paragraphs: [
                     "Hoy cumplimos {años} desde que empezó esta pequeña historia. Gracias por cada día, por cada risa y por elegirme también.",
                     "Este jardín sigue floreciendo, igual que lo nuestro. Y lo mejor todavía está por venir."
@@ -36,7 +36,7 @@
             ribbon: "¡Hoy es tu cumpleaños! 🎂",
             intro: { eyebrow: "HOY ES TU DÍA", small: "Hay una fiesta esperándote...", emoji: "🎂", title: "¡Feliz cumpleaños!", button: "Abrir 🎁" },
             message: {
-                title: "¡Feliz cumpleaños, Mayra Luz! 🎂",
+                title: "¡Feliz cumpleaños, mi amor! 🎂",
                 paragraphs: [
                     "Hoy el jardín se vistió de fiesta porque es tu día. Ojalá este nuevo año te traiga tantas flores como sonrisas me has regalado.",
                     "Que todo lo bonito que das te regrese multiplicado."
