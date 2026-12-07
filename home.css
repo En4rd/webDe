@@ -94,6 +94,12 @@ a.future-card:hover .wish-paper{transform:rotate(0deg) translateY(-3px)}
 .tl-point-three{left:59%;color:#4f8b7e}.tl-point-three:after{top:-24px}
 .tl-point-four{left:79%;color:#b9aa8d;background:transparent;border-style:dashed}.tl-point-four:after{bottom:-24px}
 a.timeline-card-home:hover .tl-point{transform:translateY(-3px)}
+.special-ribbon{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 26px;padding:10px 18px;border-radius:30px;background:linear-gradient(135deg,#fff1c9,#ffe1e6);border:1px solid rgba(214,150,110,.25);box-shadow:0 8px 22px rgba(190,120,90,.12);font-size:13px;font-weight:600;color:#7a4b3a;animation:ribbon-in .7s ease both}
+.special-ribbon b{font-size:11px;letter-spacing:.06em;color:#b0603f}
+.special-ribbon:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(190,120,90,.18)}
+.special-ribbon.special-navidad{background:linear-gradient(135deg,#e9f5ec,#fde8e8)}
+.special-ribbon.special-anio-nuevo{background:linear-gradient(135deg,#fff4d1,#f1e9ff)}
+@keyframes ribbon-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 /* Botón de regreso de las subpáginas */
 .top-back{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--c-strong);padding:9px 15px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.7);transition:background .2s,transform .2s}
 .top-back:hover{background:#fff;transform:translateY(-1px)}

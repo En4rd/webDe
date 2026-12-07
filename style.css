@@ -888,3 +888,23 @@ body.love-route-open { overflow: hidden; }
     .firefly { animation: none; opacity: .8; }
     .garden, .sun { transition: none; }
 }
+
+/* ───── Fechas especiales (fechas-especiales.js + jardin-fechas.js) ───── */
+.intro.is-special h1 { filter: drop-shadow(0 6px 18px rgba(255, 170, 190, .55)); }
+.celebration { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.celebration-piece { position: absolute; top: -40px; display: block; line-height: 1; will-change: transform; }
+.celebration-corazones .celebration-piece { animation: celebrate-fall linear forwards; text-shadow: 0 2px 8px rgba(255, 255, 255, .5); }
+.celebration-confeti .celebration-piece { border-radius: 2px; animation: celebrate-confetti linear forwards; }
+.celebration-nieve .celebration-piece { border-radius: 50%; background: radial-gradient(circle, #fff 45%, rgba(255,255,255,.75) 70%, rgba(255,255,255,0)); box-shadow: 0 0 8px rgba(170, 200, 230, .8); animation: celebrate-fall linear forwards; }
+.celebration-destellos .celebration-piece { animation: celebrate-twinkle ease-in-out forwards; text-shadow: 0 0 10px rgba(255, 220, 120, .9); }
+@keyframes celebrate-fall {
+    to { transform: translate(var(--sway, 0), 105vh) rotate(25deg); }
+}
+@keyframes celebrate-confetti {
+    to { transform: translate(var(--sway, 0), 105vh) rotate(var(--spin, 540deg)); }
+}
+@keyframes celebrate-twinkle {
+    0% { opacity: 0; transform: translateY(0) scale(.4) rotate(0); }
+    40% { opacity: 1; transform: translateY(-10px) scale(1.1) rotate(20deg); }
+    100% { opacity: 0; transform: translateY(-30px) scale(.6) rotate(45deg); }
+}

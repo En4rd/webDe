@@ -38,3 +38,20 @@ if (typeof loadAlbumsFromDrive === "function") {
   if ("requestIdleCallback" in window) window.requestIdleCallback(warmAlbums, { timeout: 3000 });
   else window.setTimeout(warmAlbums, 1200);
 }
+
+// Listón de fecha especial (aniversario, cumpleaños…) que lleva al jardín.
+(function showSpecialRibbon() {
+  const special = window.SpecialDates && window.SpecialDates.today();
+  const welcome = document.querySelector(".welcome");
+  if (!special || !welcome) return;
+  const preview = new URLSearchParams(window.location.search).get("fecha");
+  const ribbon = document.createElement("a");
+  ribbon.className = "special-ribbon special-" + special.id;
+  ribbon.href = "jardin.html" + (preview ? "?fecha=" + encodeURIComponent(preview) : "");
+  const text = document.createElement("span");
+  text.textContent = special.ribbon;
+  const action = document.createElement("b");
+  action.textContent = "Abrir el jardín →";
+  ribbon.append(text, action);
+  welcome.prepend(ribbon);
+})();
