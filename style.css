@@ -1,9 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
+/* Colores del cielo del jardín: jardin-cielo.js los cambia según la hora real. */
+@property --sky1 { syntax: "<color>"; inherits: true; initial-value: #fdfdf6; }
+@property --sky2 { syntax: "<color>"; inherits: true; initial-value: #e8f7fb; }
+@property --sky3 { syntax: "<color>"; inherits: true; initial-value: #b4e3ee; }
+@property --sky4 { syntax: "<color>"; inherits: true; initial-value: #bde8f5; }
+
 :root {
     color-scheme: light;
-    --sky-top: #fdfdf6;
-    --sky-bottom: #bde8f5;
     --gold: #f5c542;
 }
 
@@ -78,11 +82,11 @@ button { font: inherit; }
     overflow: hidden;
     display: grid;
     place-items: center;
-    background: linear-gradient(to bottom, var(--sky-top) 0%, #e8f7fb 40%, #b4e3ee 70%, var(--sky-bottom) 100%);
+    background: linear-gradient(to bottom, var(--sky1) 0%, var(--sky2) 40%, var(--sky3) 70%, var(--sky4) 100%);
     opacity: 0;
     pointer-events: none;
     transform: scale(1.05);
-    transition: opacity 1.5s ease, transform 1.5s ease;
+    transition: opacity 1.5s ease, transform 1.5s ease, --sky1 4s ease, --sky2 4s ease, --sky3 4s ease, --sky4 4s ease;
 }
 
 .garden.show { opacity: 1; pointer-events: auto; transform: scale(1); }
@@ -106,6 +110,7 @@ button { font: inherit; }
     background: radial-gradient(circle at 35% 35%, #fffde7, #ffe978 48%, #f5bd2d 78%, #e5a21b);
     box-shadow: 0 0 20px rgba(255, 211, 75, .7), 0 0 60px rgba(255, 211, 75, .45), 0 0 120px rgba(255, 211, 75, .2);
     animation: floating 6s ease-in-out infinite;
+    transition: right 4s ease, top 4s ease, background .8s ease, box-shadow .8s ease;
 }
 
 .sun::before, .sun::after {
@@ -313,6 +318,7 @@ button { font: inherit; }
 .settings-menu[hidden] { display: none; }
 
 .settings-menu .theme-toggle,
+.settings-menu .sky-auto-button,
 .settings-menu .music-toggle,
 .settings-menu .hide-message-button {
     position: static;
@@ -336,12 +342,17 @@ button { font: inherit; }
     transform: none;
 }
 .settings-menu .theme-toggle:hover,
+.settings-menu .sky-auto-button:hover,
 .settings-menu .music-toggle:hover,
 .settings-menu .hide-message-button:hover { background: #fff8d8; }
 .settings-menu .theme-toggle,
 .settings-menu .music-toggle { display: flex; }
+.settings-menu .sky-auto-button[hidden] { display: none; }
 .settings-menu .theme-toggle span,
+.settings-menu .sky-auto-button span,
 .settings-menu .music-toggle span { flex: 1; }
+.sky-status { margin: -.15rem .2rem .1rem; color: #7a6a2a; font-size: .74rem; line-height: 1.35; }
+.garden.night-mode .sky-status { color: #e5d4a1; }
 
 .volume-control {
     display: flex;
@@ -369,7 +380,6 @@ button { font: inherit; }
     text-align: right;
 }
 
-.garden.night-mode { background: linear-gradient(to bottom, #050719 0%, #0b1030 40%, #171f45 70%, #101b20 100%); }
 .garden.night-mode .stars { opacity: 1; }
 .garden.night-mode .sun {
     background: transparent;
@@ -399,9 +409,13 @@ button { font: inherit; }
 .garden.night-mode .message h2 { color: #ffd83d; }
 .garden.night-mode .settings-menu { border-color: rgba(255, 244, 173, .5); background: rgba(8, 18, 44, .94); color: #fff8c9; }
 .garden.night-mode .settings-menu .theme-toggle,
+.garden.night-mode .settings-menu .sky-auto-button,
+.garden.night-mode .settings-menu .song-info-toggle,
 .garden.night-mode .settings-menu .music-toggle,
 .garden.night-mode .settings-menu .hide-message-button { border-color: rgba(255, 244, 173, .45); background: rgba(8, 18, 44, .72); color: #fff8c9; }
 .garden.night-mode .settings-menu .theme-toggle:hover,
+.garden.night-mode .settings-menu .sky-auto-button:hover,
+.garden.night-mode .settings-menu .song-info-toggle:hover,
 .garden.night-mode .settings-menu .music-toggle:hover,
 .garden.night-mode .settings-menu .hide-message-button:hover { background: rgba(27, 45, 85, .88); }
 .garden.night-mode .field { background: linear-gradient(to bottom, #183c22 0%, #0d2816 45%, #07170d 100%); }
@@ -819,9 +833,9 @@ body.love-route-open { overflow: hidden; }
 }
 .memory-album-title { font-family: Georgia,serif; font-size: 1.12rem; font-weight: 700; }
 .memory-album-date { margin-top: .3rem; color: #9a6a54; font-size: .78rem; }
-.garden.night-mode ~ .memories-page { background: linear-gradient(145deg,#171a2c,#282b43 60%,#3b3148); color: #fff1c4; }
-.garden.night-mode ~ .memories-page .memories-header h2 { color: #ffdf7a; }
-.garden.night-mode ~ .memories-page .memories-header p { color: #e5d4a1; }
+.garden.manual-night ~ .memories-page { background: linear-gradient(145deg,#171a2c,#282b43 60%,#3b3148); color: #fff1c4; }
+.garden.manual-night ~ .memories-page .memories-header h2 { color: #ffdf7a; }
+.garden.manual-night ~ .memories-page .memories-header p { color: #e5d4a1; }
 @media (max-width: 43.75rem) {
         .memory-album-grid { gap: .85rem; }
     .memory-album-preview,.memory-album-preview img { min-height: 0; }
@@ -842,3 +856,35 @@ body.love-route-open { overflow: hidden; }
 .garden-home-button { position:absolute; z-index:20; top:max(1rem,env(safe-area-inset-top)); left:max(1rem,env(safe-area-inset-left)); display:inline-flex; align-items:center; min-height:2.65rem; padding:.65rem 1.05rem; border:1px solid rgba(125,103,72,.2); border-radius:2rem; background:rgba(251,247,238,.88); color:#66563f; font:700 .78rem 'DM Sans',Arial,sans-serif; text-decoration:none; box-shadow:0 5px 18px rgba(40,50,30,.08); backdrop-filter:blur(10px); }
 .garden-home-button:hover { background:#fffdf8; transform:translateY(-1px); }
 .garden:not(.show) .garden-home-button { opacity:0; pointer-events:none; }
+
+/* ───── Amanecer, atardecer y noche (jardin-cielo.js) ───── */
+.garden.is-twilight .stars { opacity: .35; }
+.garden.is-twilight .sun {
+    background: radial-gradient(circle at 35% 35%, #fff1d6, #ffc46b 48%, #f08a3c 78%, #d9652a);
+    box-shadow: 0 0 25px rgba(255, 150, 70, .65), 0 0 70px rgba(255, 130, 60, .4), 0 0 130px rgba(255, 120, 80, .2);
+}
+.garden.is-twilight .cloud { background: rgba(255, 196, 196, .5); }
+.garden.is-twilight .message { color: #fffaf2; text-shadow: 0 2px 12px rgba(45, 25, 60, .75); }
+.garden.is-twilight .message h2 { color: #ffd27a; }
+.garden .field { transition: filter 3s ease; }
+.garden.is-twilight .field { filter: brightness(.82) saturate(1.1); }
+.insects { transition: opacity 2s ease; }
+.garden.night-mode .insects { opacity: 0; }
+
+.fireflies { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 2.5s ease; }
+.garden.night-mode .fireflies { opacity: 1; }
+.firefly {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff6a8;
+    box-shadow: 0 0 8px 3px rgba(255, 236, 120, .7);
+    animation: firefly-drift var(--drift, 8s) ease-in-out infinite alternate, firefly-glow var(--glow, 2s) ease-in-out infinite alternate;
+}
+@keyframes firefly-drift { to { transform: translate(var(--dx, 30px), var(--dy, -20px)); } }
+@keyframes firefly-glow { from { opacity: .1; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+    .firefly { animation: none; opacity: .8; }
+    .garden, .sun { transition: none; }
+}

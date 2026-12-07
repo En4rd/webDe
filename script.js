@@ -265,15 +265,6 @@ function hideMessage() {
     hideMessageButton.textContent = isHidden ? "Mostrar mensaje" : "Ver el paisaje";
 }
 
-function toggleTheme() {
-    const isNightMode = garden.classList.toggle("night-mode");
-    lovePage.classList.toggle("night-mode", isNightMode);
-    themeToggle.setAttribute("aria-pressed", String(isNightMode));
-    themeToggle.setAttribute("aria-label", isNightMode ? "Activar modo de día" : "Activar modo nocturno");
-    themeToggle.querySelector("span").textContent = isNightMode ? "Modo de día" : "Modo nocturno";
-    themeToggle.firstChild.textContent = isNightMode ? "☀️ " : "🌙 ";
-}
-
 function updateMusicButton() {
     const isMuted = backgroundMusic.muted;
     musicToggle.firstChild.textContent = isMuted ? "🔇 " : "🔊 ";
@@ -407,7 +398,6 @@ memoriesBackButton.addEventListener("click", () => {
     window.location.href = "index.html";
 });
 window.setInterval(updateRelationshipCounter, 60 * 60 * 1000);
-themeToggle.addEventListener("click", toggleTheme);
 musicToggle.addEventListener("click", toggleMusic);
 const songPlayerButton = document.getElementById("songPlayerButton");
 const songProgressFill = document.getElementById("songProgressFill");
@@ -490,6 +480,7 @@ window.addEventListener("pagehide", () => {
     backgroundMusic.pause();
 }, { once: true });
 createStars();
+GardenSky.init({ garden, lovePage, themeToggle });
 
 // Las rutas de recuerdos y nuestro tiempo abren directamente su sección.
 // La introducción queda reservada para entrar al jardín desde la página principal.

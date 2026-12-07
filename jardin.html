@@ -49,6 +49,7 @@
 
     <div class="insects" id="insects" aria-hidden="true"></div>
     <div class="petals" id="petals" aria-hidden="true"></div>
+    <div class="fireflies" id="fireflies" aria-hidden="true"></div>
 
     <!-- Mensaje -->
 
@@ -79,6 +80,10 @@
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activar modo nocturno" aria-pressed="false">
             🌙 <span>Modo nocturno</span>
         </button>
+        <button class="sky-auto-button" id="skyAutoButton" type="button" hidden>
+            🕒 <span>Seguir la hora real</span>
+        </button>
+        <p class="sky-status" id="skyStatus" aria-live="polite"></p>
 
         <button class="music-toggle" id="musicToggle" type="button" aria-label="Silenciar música" aria-pressed="false" title="Silenciar música">
             🔊 <span>Silenciar música</span>
@@ -166,6 +171,7 @@
     </section>
 
     <script src="albums-source.js"></script>
+    <script src="jardin-cielo.js"></script>
     <script src="script.js"></script>
 
 </body>
