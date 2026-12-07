@@ -467,35 +467,35 @@ button { font: inherit; }
 
 .story-toggle:hover { background: #fff3c4; transform: scale(1.05); }
 .story-toggle:focus-visible,
-.love-page button:focus-visible { outline: 3px solid #b28a00; outline-offset: 3px; }
+.love-page button:focus-visible { outline: 3px solid #d98aa3; outline-offset: 3px; }
 
 .love-page {
     position:fixed; z-index:30; inset:0; display:grid; place-items:center; overflow-y:auto;
     padding:max(5rem,calc(env(safe-area-inset-top) + 4.5rem)) 1rem max(1.25rem,env(safe-area-inset-bottom));
-    background:radial-gradient(ellipse at 12% 8%,rgba(239,217,155,.34),transparent 38%),linear-gradient(145deg,#fbf7ee,#f3eadb 58%,#eadcc9);
-    color:#51483e; font-family:'DM Sans',Arial,sans-serif;
+    background:radial-gradient(ellipse at 12% 8%,rgba(244,175,196,.36),transparent 38%),radial-gradient(ellipse at 90% 95%,rgba(255,214,190,.35),transparent 40%),linear-gradient(145deg,#fff6f7,#f9e4e9 58%,#f3d6dd);
+    color:#563a45; font-family:'DM Sans',Arial,sans-serif;
 }
 .love-page[hidden] { display:none; }
 .love-back-button {
     position:fixed; z-index:2; top:max(1rem,env(safe-area-inset-top)); left:max(1rem,env(safe-area-inset-left));
-    min-height:2.7rem; padding:.65rem 1.05rem; border:1px solid rgba(125,103,72,.2); border-radius:2rem;
-    background:rgba(255,255,255,.82); color:#66563f; cursor:pointer; font:700 .78rem 'DM Sans',Arial,sans-serif;
+    min-height:2.7rem; padding:.65rem 1.05rem; border:1px solid rgba(176,92,120,.22); border-radius:2rem;
+    background:rgba(255,255,255,.82); color:#9b4a66; cursor:pointer; font:700 .78rem 'DM Sans',Arial,sans-serif;
     box-shadow:0 5px 18px rgba(91,72,42,.06);
 }
 .love-card {
     width:min(100%,44rem); margin:auto; padding:clamp(1.5rem,5vw,3.2rem);
-    border:1px solid rgba(138,117,83,.15); border-radius:1.35rem; background:rgba(255,255,255,.78);
-    box-shadow:0 14px 38px rgba(91,72,42,.07); text-align:center;
+    border:1px solid rgba(176,92,120,.15); border-radius:1.35rem; background:rgba(255,255,255,.8);
+    box-shadow:0 14px 38px rgba(120,52,78,.08); text-align:center;
 }
 .love-heart { display:block; margin-bottom:.55rem; font-size:2.3rem; }
-.love-eyebrow { margin:0 0 .65rem; color:#a68a55; font:700 .65rem 'DM Sans',Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
-.love-card h2 { margin:0 auto 1.2rem; color:#51473c; font:500 clamp(1.9rem,5vw,2.8rem)/1.15 'Playfair Display',Georgia,serif; }
-.love-message { max-width:35rem; margin:0 auto 1.7rem; color:#82786c; font:400 clamp(.95rem,2.5vw,1.05rem)/1.85 'DM Sans',Arial,sans-serif; white-space:normal; }
-.together-counter { margin:0 auto; padding:1.2rem .8rem; border:1px solid rgba(138,117,83,.12); border-radius:1rem; background:#f7f0e2; }
-.together-label { margin:0 0 .5rem; color:#82786c; font:600 .8rem 'DM Sans',Arial,sans-serif; }
-.counter-value { margin:0; color:#bd9445; font:600 clamp(2.4rem,10vw,4rem) 'Playfair Display',Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:.04em; }
-.counter-caption { margin:.25rem 0 0; color:#9a8d7c; font:400 .75rem 'DM Sans',Arial,sans-serif; }
-.love-signature { margin:1.5rem 0 0; color:#a47e37; font:italic 500 1.05rem 'Playfair Display',Georgia,serif; }
+.love-eyebrow { margin:0 0 .65rem; color:#b4728a; font:700 .65rem 'DM Sans',Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+.love-card h2 { margin:0 auto 1.2rem; color:#4f3340; font:500 clamp(1.9rem,5vw,2.8rem)/1.15 'Playfair Display',Georgia,serif; }
+.love-message { max-width:35rem; margin:0 auto 1.7rem; color:#86707a; font:400 clamp(.95rem,2.5vw,1.05rem)/1.85 'DM Sans',Arial,sans-serif; white-space:normal; }
+.together-counter { margin:0 auto; padding:1.2rem .8rem; border:1px solid rgba(176,92,120,.14); border-radius:1rem; background:#fcecf0; }
+.together-label { margin:0 0 .5rem; color:#86707a; font:600 .8rem 'DM Sans',Arial,sans-serif; }
+.counter-value { margin:0; color:#c25b7c; font:600 clamp(2.4rem,10vw,4rem) 'Playfair Display',Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:.04em; }
+.counter-caption { margin:.25rem 0 0; color:#a58893; font:400 .75rem 'DM Sans',Arial,sans-serif; }
+.love-signature { margin:1.5rem 0 0; color:#a84a6a; font:italic 500 1.05rem 'Playfair Display',Georgia,serif; }
 .garden.love-page-open { visibility: hidden; }
 body.love-route-open { overflow: hidden; }
 
@@ -753,9 +753,10 @@ body.love-route-open { overflow: hidden; }
     overflow-y: auto;
     padding: max(5rem, calc(env(safe-area-inset-top) + 4rem)) 1.1rem max(2rem, env(safe-area-inset-bottom));
     background:
-        radial-gradient(ellipse at 10% 0%, rgba(255, 229, 145, .42), transparent 38%),
-        linear-gradient(145deg, #fffdf3, #f6edcf 55%, #f2e4bf);
-    color: #49391e;
+        radial-gradient(ellipse at 10% 0%, rgba(240, 170, 130, .38), transparent 38%),
+        radial-gradient(ellipse at 95% 100%, rgba(214, 150, 110, .25), transparent 42%),
+        linear-gradient(145deg, #fdf6f0, #f6e3d6 55%, #efd3c1);
+    color: #4e2f22;
 }
 .memories-page[hidden] { display: none; }
 .memories-back-button {
@@ -763,35 +764,35 @@ body.love-route-open { overflow: hidden; }
     top: max(1rem, env(safe-area-inset-top));
     left: max(1rem, env(safe-area-inset-left));
     padding: .65rem .95rem;
-    border: 1px solid rgba(117,85,10,.22);
+    border: 1px solid rgba(150,80,50,.22);
     border-radius: 2rem;
     background: rgba(255,255,255,.75);
-    color: #75550a;
+    color: #8a4a2e;
     cursor: pointer;
     font-weight: 700;
 }
 .memories-shell { width: min(58rem, 100%); margin: 0 auto; }
 .memories-header { margin: 0 auto 2rem; text-align: center; }
-.memories-eyebrow { color: #9a761e; font-size: .7rem; font-weight: 800; letter-spacing: .16em; }
-.memories-header h2 { margin: .55rem 0; color: #654b17; font-family: Georgia,serif; font-size: clamp(2rem,6vw,3rem); }
-.memories-header p { margin: 0; color: #806b48; line-height: 1.6; }
+.memories-eyebrow { color: #b0603f; font-size: .7rem; font-weight: 800; letter-spacing: .16em; }
+.memories-header h2 { margin: .55rem 0; color: #6e3b26; font-family: Georgia,serif; font-size: clamp(2rem,6vw,3rem); }
+.memories-header p { margin: 0; color: #8a6655; line-height: 1.6; }
 .memory-album-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem; }
 .memory-album-card {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     padding: .8rem .8rem .95rem;
-    border: 1px solid rgba(114,85,35,.12);
+    border: 1px solid rgba(140,75,45,.13);
     border-radius: .35rem;
-    background: #fffefa;
-    box-shadow: 0 .35rem 1rem rgba(88,65,23,.12);
-    color: #49391e;
+    background: #fffcfa;
+    box-shadow: 0 .35rem 1rem rgba(110,55,30,.13);
+    color: #4e2f22;
     text-align: center;
     transform: rotate(-.7deg);
     transition: transform .2s ease, box-shadow .2s ease;
 }
 .memory-album-card:nth-child(even) { transform: rotate(1deg); }
-.memory-album-card:hover { transform: translateY(-4px) rotate(0); box-shadow: 0 .7rem 1.4rem rgba(88,65,23,.18); }
+.memory-album-card:hover { transform: translateY(-4px) rotate(0); box-shadow: 0 .7rem 1.4rem rgba(110,55,30,.2); }
 .memory-album-open {
     display: flex; flex-direction: column; align-items: stretch; width: 100%;
     padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; text-align: center;
@@ -804,8 +805,8 @@ body.love-route-open { overflow: hidden; }
     min-height: 0;
     margin-bottom: .75rem;
     overflow: hidden;
-    background: linear-gradient(145deg,#f8e9b9,#e9d28d);
-    color: #987327;
+    background: linear-gradient(145deg,#f5ddcc,#e6bca2);
+    color: #a5583a;
     font-size: 3rem;
 }
 .memory-album-preview img {
@@ -817,7 +818,7 @@ body.love-route-open { overflow: hidden; }
     object-position: center;
 }
 .memory-album-title { font-family: Georgia,serif; font-size: 1.12rem; font-weight: 700; }
-.memory-album-date { margin-top: .3rem; color: #8b7549; font-size: .78rem; }
+.memory-album-date { margin-top: .3rem; color: #9a6a54; font-size: .78rem; }
 .garden.night-mode ~ .memories-page { background: linear-gradient(145deg,#171a2c,#282b43 60%,#3b3148); color: #fff1c4; }
 .garden.night-mode ~ .memories-page .memories-header h2 { color: #ffdf7a; }
 .garden.night-mode ~ .memories-page .memories-header p { color: #e5d4a1; }
