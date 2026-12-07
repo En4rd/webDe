@@ -139,5 +139,5 @@
         return copy;
     }
 
-    window.SpecialDates = { today, list: SPECIAL_DATES };
+    window.SpecialDates = { today, currentDate, list: SPECIAL_DATES };
 })();

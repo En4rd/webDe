@@ -371,6 +371,7 @@ function openGarden({ skipIntro = false } = {}) {
     if (skipIntro) intro.remove();
     garden.classList.add("show");
     createField();
+    GardenGrowth.plant({ field, garden, createFlower, startDate: relationshipStartDate });
     createInsects();
     startPetals();
     hideMessageButton.hidden = false;
