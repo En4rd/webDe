@@ -7,6 +7,8 @@ const ALBUMS_API_URL = "https://script.google.com/macros/s/AKfycbywgfc1XC3d_9J7d
 
 const ALBUMS_CACHE_KEY = "albumsDrive:v1";
 const ALBUMS_CACHE_MS = 5 * 60 * 1000;
+const ALBUMS_BACKUP_KEY = "albumsDrive:respaldo";
+const ALBUMS_TIMEOUT_MS = 10000;
 
 function readAlbumsCache() {
     try {
@@ -17,26 +19,78 @@ function readAlbumsCache() {
 }
 
 function writeAlbumsCache(albums) {
-    try { sessionStorage.setItem(ALBUMS_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), albums })); }
-    catch (error) { /* sin caché disponible */ }
+    const value = JSON.stringify({ savedAt: Date.now(), albums });
+    try { sessionStorage.setItem(ALBUMS_CACHE_KEY, value); } catch (error) { /* sin caché disponible */ }
+    // Respaldo duradero: se usa si Google Drive falla o tarda demasiado.
+    try { localStorage.setItem(ALBUMS_BACKUP_KEY, value); } catch (error) { /* sin respaldo disponible */ }
 }
 
-/** Devuelve todos los álbumes (incluidos los que aún no tienen fotos). */
-async function loadAlbumsFromDrive() {
-    const cached = readAlbumsCache();
-    if (cached) return cached;
+function readAlbumsBackup() {
+    try {
+        const backup = JSON.parse(localStorage.getItem(ALBUMS_BACKUP_KEY) || "null");
+        if (backup && Array.isArray(backup.albums)) return backup.albums;
+    } catch (error) { /* sin respaldo disponible */ }
+    return null;
+}
 
+async function fetchAlbums() {
     if (!/^https:\/\/script\.google\.com\//.test(ALBUMS_API_URL)) {
         throw new Error("Falta configurar la URL de Apps Script en albums-source.js.");
     }
     const url = ALBUMS_API_URL + (new URLSearchParams(window.location.search).has("actualizar") ? "?actualizar=1" : "");
-    const response = await fetch(url, { cache: "no-store" });
-    if (!response.ok) throw new Error("Google Drive respondió con el estado " + response.status + ".");
-    const data = await response.json();
-    if (data.error) throw new Error("Apps Script: " + data.error);
-    if (!Array.isArray(data.albums)) throw new Error("La respuesta de Drive no tiene álbumes.");
-    writeAlbumsCache(data.albums);
-    return data.albums;
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), ALBUMS_TIMEOUT_MS) : null;
+    try {
+        const response = await fetch(url, { cache: "no-store", signal: controller ? controller.signal : undefined });
+        if (!response.ok) throw new Error("Google Drive respondió con el estado " + response.status + ".");
+        const data = await response.json();
+        if (data.error) throw new Error("Apps Script: " + (data.message || data.error));
+        if (!Array.isArray(data.albums)) throw new Error("La respuesta de Drive no tiene álbumes.");
+        return data.albums;
+    } catch (error) {
+        if (error && error.name === "AbortError") throw new Error("Google Drive tardó demasiado en responder.");
+        throw error;
+    } finally {
+        if (timer) clearTimeout(timer);
+    }
+}
+
+let albumsRequest = null;
+
+/** Devuelve todos los álbumes (incluidos los que aún no tienen fotos). Si Drive falla, usa el último respaldo. */
+function loadAlbumsFromDrive() {
+    const cached = readAlbumsCache();
+    if (cached) return Promise.resolve(cached);
+    if (!albumsRequest) {
+        albumsRequest = fetchAlbums().then((albums) => {
+            writeAlbumsCache(albums);
+            return albums;
+        }).catch((error) => {
+            const backup = readAlbumsBackup();
+            if (backup) {
+                console.warn("Se usa el respaldo de álbumes porque Google Drive no respondió:", error);
+                return backup;
+            }
+            throw error;
+        }).finally(() => { albumsRequest = null; });
+    }
+    return albumsRequest;
+}
+
+/**
+ * Pide a Google Drive la imagen al ancho que realmente se necesita.
+ * Las URL de Apps Script terminan en "=w1200"; se cambia ese número.
+ */
+function driveImage(url, width) {
+    if (!url || !/^https:\/\/lh3\.googleusercontent\.com\//.test(url)) return url;
+    const clean = url.replace(/=w\d+(-h\d+)?$/, "");
+    return clean + "=w" + Math.round(width);
+}
+
+/** srcset para una imagen de Drive, en los anchos dados. */
+function driveSrcset(url, widths) {
+    if (!url || !/^https:\/\/lh3\.googleusercontent\.com\//.test(url)) return "";
+    return widths.map((width) => driveImage(url, width) + " " + width + "w").join(", ");
 }
 
 /** Tema de color según el nombre de la carpeta. */

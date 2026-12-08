@@ -70,7 +70,10 @@ function renderMemoryAlbums(albums) {
         const cover = album.cover || album.photos[0].src;
         if (cover) {
             const image = document.createElement("img");
-            image.src = cover;
+            image.src = driveImage(cover, 600);
+            const srcset = driveSrcset(cover, [400, 600, 900]);
+            if (srcset) { image.srcset = srcset; image.sizes = "(max-width: 640px) 90vw, 300px"; }
+            image.decoding = "async";
             image.alt = "";
             image.loading = "lazy";
             image.onerror = () => { image.remove(); preview.textContent = "📷"; };

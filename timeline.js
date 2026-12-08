@@ -65,7 +65,10 @@ function createEntry(entry, index) {
     media.className = "timeline-media";
     if (entry.cover) {
         const image = document.createElement("img");
-        image.src = entry.cover;
+        image.src = driveImage(entry.cover, 360);
+        const srcset = driveSrcset(entry.cover, [240, 360, 480]);
+        if (srcset) { image.srcset = srcset; image.sizes = "118px"; }
+        image.decoding = "async";
         image.alt = "";
         image.loading = "lazy";
         image.addEventListener("error", () => { image.remove(); media.classList.add("is-empty"); }, { once: true });
