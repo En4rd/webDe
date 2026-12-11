@@ -2,7 +2,7 @@
  * Línea del tiempo
  * Cada subcarpeta de la carpeta de Google Drive es un momento (ver albums-source.js).
  *   - Con fotos: la tarjeta abre su álbum.
- *   - Sin fotos todavía: aparece como "Fotos pronto" y no abre nada.
+ *   - Sin fotos todavía: aparece como momento, sin enlace ni leyenda.
  * La fecha sale del nombre de la carpeta (AAAA-MM-DD Título).
  */
 const list = document.getElementById("timelineList");
@@ -102,18 +102,16 @@ function createEntry(entry, index) {
         body.appendChild(description);
     }
 
-    const action = document.createElement("span");
-    action.className = "timeline-action";
+    // Solo los momentos con fotos llevan el enlace al álbum; los demás no muestran leyenda.
     if (entry.albumId) {
+        const action = document.createElement("span");
+        action.className = "timeline-action";
         action.innerHTML = "<span></span><b aria-hidden=\"true\">↗</b>";
         action.firstChild.textContent = entry.photoCount
             ? "Ver álbum · " + entry.photoCount + (entry.photoCount === 1 ? " foto" : " fotos")
             : "Ver álbum";
-    } else {
-        action.classList.add("is-pending");
-        action.textContent = "Fotos pronto ✧";
+        body.appendChild(action);
     }
-    body.appendChild(action);
 
     card.append(media, body);
     item.append(dot, card);

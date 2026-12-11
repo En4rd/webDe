@@ -45,7 +45,6 @@ a.timeline-card:hover .timeline-media img{transform:scale(1.05)}
 .timeline-body p{font-size:12px;line-height:1.7;color:var(--c-text);margin:0 0 12px}
 .timeline-action{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:11px;font-weight:700;color:var(--accent)}
 .timeline-action b{font-size:16px;font-weight:400}
-.timeline-action.is-pending{display:inline-block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted)}
 
 /* Momentos manuales (sin álbum todavía) */
 .timeline-item.is-manual .timeline-card{background:rgba(255,255,255,.5);border-style:dashed;border-color:var(--c-line);box-shadow:none}
@@ -75,3 +74,5 @@ a.timeline-card:hover .timeline-media img{transform:scale(1.05)}
 /* Momentos con fecha aproximada o lapso de tiempo */
 .timeline-item.is-approx .timeline-date{font-style:italic;letter-spacing:.1em}
 .timeline-item.is-approx .timeline-dot{border-style:dashed;border-color:var(--c-line);box-shadow:none}
+/* Momento sin fotos: el texto se centra porque no lleva enlace al álbum */
+.timeline-item.is-manual .timeline-body{display:flex;flex-direction:column;justify-content:center}

@@ -4,7 +4,7 @@ Las fotos ya no viven en el repositorio. El sitio las lee de una carpeta de Goog
 
 ```
 Nuestro pequeño universo · Álbumes/        ← carpeta principal (compartida con enlace)
-├── 2026-07-11 Nuestro comienzo/           ← sin fotos: sale en la línea del tiempo como "Fotos pronto"
+├── 2026-07-11 Nuestro comienzo/           ← sin fotos: sale en la línea del tiempo como momento, sin enlace
 ├── 2026-09-10 Boda/                       ← con fotos: es un álbum
 │   ├── 1 Que hermosa sonrisa.jpeg
 │   └── 2 Conexión.jpeg
