@@ -60,16 +60,16 @@ let albumsRequest = null;
 /** Devuelve todos los álbumes (incluidos los que aún no tienen fotos). Si Drive falla, usa el último respaldo. */
 function loadAlbumsFromDrive() {
     const cached = readAlbumsCache();
-    if (cached) return Promise.resolve(cached);
+    if (cached) return Promise.resolve(normalizeAlbums(cached));
     if (!albumsRequest) {
         albumsRequest = fetchAlbums().then((albums) => {
             writeAlbumsCache(albums);
-            return albums;
+            return normalizeAlbums(albums);
         }).catch((error) => {
             const backup = readAlbumsBackup();
             if (backup) {
                 console.warn("Se usa el respaldo de álbumes porque Google Drive no respondió:", error);
-                return backup;
+                return normalizeAlbums(backup);
             }
             throw error;
         }).finally(() => { albumsRequest = null; });
@@ -91,6 +91,111 @@ function driveImage(url, width) {
 function driveSrcset(url, widths) {
     if (!url || !/^https:\/\/lh3\.googleusercontent\.com\//.test(url)) return "";
     return widths.map((width) => driveImage(url, width) + " " + width + "w").join(", ");
+}
+
+/* ───────────── Fechas aproximadas en el nombre de la carpeta ─────────────
+ * Formatos aceptados al inicio del nombre (después va el título):
+ *   2026-09-10            un día exacto
+ *   2026-09               un mes
+ *   2026                  un año
+ *   2016-verano           temporada: primavera, verano, otoño, invierno,
+ *                         principios, mediados o finales
+ *   2015-11 a 2016-02     un lapso (también "al"); cada extremo en cualquier formato
+ *   ~2015-11              "~" o "aprox" al inicio: fecha aproximada
+ */
+const DATE_MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const DATE_PERIODS = {
+    principios: { month: 1, label: "principios de" },
+    primavera: { month: 3, label: "la primavera de", plain: "primavera de" },
+    mediados: { month: 6, label: "mediados de" },
+    verano: { month: 6, label: "el verano de", plain: "verano de" },
+    otono: { month: 9, label: "el otoño de", plain: "otoño de" },
+    finales: { month: 10, label: "finales de" },
+    invierno: { month: 12, label: "el invierno de", plain: "invierno de" }
+};
+const DATE_POINT = "(\\d{4})(?:-(\\d{1,2})(?:-(\\d{1,2}))?|-(principios|primavera|mediados|verano|otono|otoño|finales|invierno))?";
+const DATE_NAME = new RegExp("^\\s*(~|aprox\\.?\\s*)?" + DATE_POINT + "(?:\\s+(?:a|al|hasta)\\s+" + DATE_POINT + ")?(?=[\\s_-]|$)[\\s_-]*(.*)$", "i");
+
+function readDatePoint(year, month, day, period) {
+    const y = Number(year);
+    if (period) {
+        const key = period.toLowerCase().replace("ñ", "n");
+        return { year: y, month: DATE_PERIODS[key].month, day: 1, period: key, precision: "period" };
+    }
+    if (month) {
+        const m = Number(month);
+        if (m < 1 || m > 12) return null;
+        if (day) {
+            const d = Number(day);
+            if (d < 1 || d > 31) return null;
+            return { year: y, month: m, day: d, precision: "day" };
+        }
+        return { year: y, month: m, day: 1, precision: "month" };
+    }
+    return { year: y, month: 1, day: 1, precision: "year" };
+}
+
+function describeDatePoint(point, withYear = true, forRange = false) {
+    const yearText = withYear ? " de " + point.year : "";
+    if (point.precision === "day") return point.day + " de " + DATE_MONTHS[point.month - 1] + yearText;
+    if (point.precision === "month") return DATE_MONTHS[point.month - 1] + yearText;
+    if (point.precision === "period") {
+        const period = DATE_PERIODS[point.period];
+        return (forRange && period.plain ? period.plain : period.label) + " " + point.year;
+    }
+    return String(point.year);
+}
+
+function describeDateRange(start, end) {
+    const sameYear = start.year === end.year;
+    if (sameYear && start.precision === "day" && end.precision === "day" && start.month === end.month) {
+        return start.day + " al " + end.day + " de " + DATE_MONTHS[start.month - 1] + " de " + start.year;
+    }
+    if (sameYear && start.precision !== "year" && start.precision !== "period" && end.precision !== "year" && end.precision !== "period") {
+        return describeDatePoint(start, false) + " a " + describeDatePoint(end, true);
+    }
+    return describeDatePoint(start, true, true) + " a " + describeDatePoint(end, true, true);
+}
+
+function cleanFolderTitle(value) {
+    const text = String(value || "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    return text ? text.charAt(0).toLocaleUpperCase("es-MX") + text.slice(1) : "";
+}
+
+/** Interpreta el nombre de la carpeta. Devuelve null si no empieza con una fecha. */
+function parseFolderDate(folderName) {
+    const match = String(folderName || "").match(DATE_NAME);
+    if (!match) return null;
+    const start = readDatePoint(match[2], match[3], match[4], match[5]);
+    const end = match[6] ? readDatePoint(match[6], match[7], match[8], match[9]) : null;
+    if (!start || (match[6] && !end)) return null;
+    const approx = Boolean(match[1]);
+    let text = end ? describeDateRange(start, end) : describeDatePoint(start, true, !approx);
+    if (approx) {
+        text = end ? "Aproximadamente de " + text
+            : start.precision === "period" && DATE_PERIODS[start.period].label.startsWith("el ")
+                ? "Alrededor d" + text
+                : "Alrededor de " + text;
+    }
+    const pad = (n) => String(n).padStart(2, "0");
+    return {
+        title: cleanFolderTitle(match[10]),
+        isoDate: start.year + "-" + pad(start.month) + "-" + pad(start.day),
+        date: text.charAt(0).toLocaleUpperCase("es-MX") + text.slice(1),
+        exact: !approx && !end && start.precision === "day",
+        approx,
+        range: Boolean(end)
+    };
+}
+
+/** Aplica las fechas aproximadas y ordena cronológicamente (sin fecha al final). */
+function normalizeAlbums(albums) {
+    return albums.map((album) => {
+        const parsed = parseFolderDate(album.folderName);
+        if (!parsed) return album;
+        return { ...album, title: parsed.title || album.title || "Un momento especial", isoDate: parsed.isoDate,
+            date: parsed.date, dateExact: parsed.exact, dateApprox: parsed.approx, dateRange: parsed.range };
+    }).sort((a, b) => (a.isoDate || "9999").localeCompare(b.isoDate || "9999") || String(a.title).localeCompare(String(b.title), "es"));
 }
 
 /** Tema de color según el nombre de la carpeta. */

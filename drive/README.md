@@ -17,6 +17,9 @@ Nuestro pequeño universo · Álbumes/        ← carpeta principal (compartida 
 | Qué | Cómo |
 |---|---|
 | Nuevo álbum o momento | Crea una subcarpeta llamada `AAAA-MM-DD Título`. |
+| Fecha aproximada | En lugar del día puedes poner solo el mes (`2015-11 Título`), solo el año (`2016 Título`) o una temporada (`2016-verano Título`; también primavera, otoño, invierno, principios, mediados, finales). |
+| Lapso de tiempo | Dos fechas con "a": `2015-11 a 2016-02 Título`, o `2026-12-24 al 2026-12-26 Título`. |
+| "Más o menos" | Un `~` al inicio: `~2015-11 Título` se muestra como "Alrededor de noviembre de 2015". |
 | Fotos | Súbelas dentro. Se ordenan por nombre (`1 ...`, `2 ...`). El número del principio no aparece en el pie de foto. |
 | Pie de foto | El nombre del archivo sin el número ni la extensión: `3 Momento de descanso.jpeg` → "Momento de descanso". |
 | Portada | Nombra una foto `portada.jpeg`. Si no hay, se usa la primera. |

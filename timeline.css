@@ -72,3 +72,6 @@ a.timeline-card:hover .timeline-media img{transform:scale(1.05)}
   .timeline-item.is-manual .timeline-media{height:70px}
 }
 @media(prefers-reduced-motion:reduce){.timeline-item{opacity:1;transform:none;transition:none}}
+/* Momentos con fecha aproximada o lapso de tiempo */
+.timeline-item.is-approx .timeline-date{font-style:italic;letter-spacing:.1em}
+.timeline-item.is-approx .timeline-dot{border-style:dashed;border-color:var(--c-line);box-shadow:none}

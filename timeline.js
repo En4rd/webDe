@@ -31,6 +31,7 @@ function buildEntries(albums) {
         return {
             date: parseIsoDate(album.isoDate),
             dateText: album.date || "Un momento especial",
+            approx: Boolean(album.dateApprox || album.dateRange || (album.isoDate && album.dateExact === false)),
             title: album.title || "Un momento especial",
             description: album.description || "",
             icon: iconForTheme(theme),
@@ -46,6 +47,7 @@ function buildEntries(albums) {
 function createEntry(entry, index) {
     const item = document.createElement("li");
     item.className = "timeline-item " + (index % 2 ? "is-right" : "is-left") + (entry.manual ? " is-manual" : "");
+    if (entry.approx) item.classList.add("is-approx");
     item.dataset.theme = entry.theme;
     item.style.setProperty("--delay", Math.min(index, 10) * 70 + "ms");
 
