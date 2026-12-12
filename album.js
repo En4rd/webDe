@@ -216,7 +216,7 @@ document.addEventListener("keydown", (event) => {
     else if (event.key === "ArrowLeft") { event.preventDefault(); showPhoto(current - 1, -1); }
     else if (event.key === "Tab") {
         // Mantiene el foco dentro del visor.
-        const controls = [...lightbox.querySelectorAll("button:not([hidden])")];
+        const controls = [...lightbox.querySelectorAll("button:not([hidden]), iframe:not([hidden])")];
         const position = controls.indexOf(document.activeElement);
         event.preventDefault();
         controls[(position + (event.shiftKey ? -1 : 1) + controls.length) % controls.length].focus();

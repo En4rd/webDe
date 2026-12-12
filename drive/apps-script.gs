@@ -168,8 +168,8 @@ function readAlbums_() {
     photos.sort((a, b) => a.name.localeCompare(b.name, "es", { numeric: true }));
 
     // La portada prefiere una foto: "portada..." primero, luego la primera foto y, si no hay fotos, el primer video.
-    let coverIndex = photos.findIndex((photo) => !photo.isVideo && /^portada/i.test(photo.name));
-    if (coverIndex < 0) coverIndex = photos.findIndex((photo) => photo.isVideo && /^portada/i.test(photo.name));
+    const hasStills = photos.some((photo) => !photo.isVideo);
+    const coverIndex = photos.findIndex((photo) => photo.isVideo !== hasStills && /^portada/i.test(photo.name));
     const cover = coverIndex >= 0 ? photos[coverIndex] : (photos.find((photo) => !photo.isVideo) || photos[0]);
 
     albums.push({
