@@ -3,9 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#e8f7fb">
+    <meta name="description" content="Un jardín de girasoles que crece con nosotros.">
+    <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+    <link rel="icon" href="iconos/icono-192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="iconos/icono-180.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="Nuestro universo">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Nuestro pequeño universo">
+    <meta property="og:title" content="Nuestro jardín 🌻">
+    <meta property="og:description" content="Un jardín de girasoles que crece con nosotros.">
+    <meta property="og:url" content="https://www.nuestrouniverso.site/jardin.html">
+    <meta property="og:image" content="https://www.nuestrouniverso.site/iconos/vista-previa.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Un campo de girasoles bajo el sol con el texto Nuestro pequeño universo">
+    <meta name="twitter:card" content="summary_large_image">
 
     <title>Nuestro jardín | Para Mayra Luz 🌻</title>
 
+    <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><link rel="preconnect" href="https://lh3.googleusercontent.com">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -48,6 +70,7 @@
 
     <div class="insects" id="insects" aria-hidden="true"></div>
     <div class="petals" id="petals" aria-hidden="true"></div>
+    <div class="fireflies" id="fireflies" aria-hidden="true"></div>
 
     <!-- Mensaje -->
 
@@ -78,6 +101,10 @@
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activar modo nocturno" aria-pressed="false">
             🌙 <span>Modo nocturno</span>
         </button>
+        <button class="sky-auto-button" id="skyAutoButton" type="button" hidden>
+            🕒 <span>Seguir la hora real</span>
+        </button>
+        <p class="sky-status" id="skyStatus" aria-live="polite"></p>
 
         <button class="music-toggle" id="musicToggle" type="button" aria-label="Silenciar música" aria-pressed="false" title="Silenciar música">
             🔊 <span>Silenciar música</span>
@@ -161,17 +188,15 @@
                 <p>Pequeños momentos que quiero guardar contigo.</p>
             </header>
             <div class="memory-album-grid" id="memoryAlbumGrid" aria-live="polite"></div>
-            <section class="memory-gallery" id="memoryGallery" hidden aria-live="polite">
-                <button class="memory-gallery-back" id="memoryGalleryBack" type="button">← Todos nuestros recuerdos</button>
-                <h3 id="memoryGalleryTitle"></h3>
-                <p class="memory-gallery-date" id="memoryGalleryDate"></p>
-                <p class="memory-gallery-description" id="memoryGalleryDescription"></p>
-                <div class="memory-photo-grid" id="memoryPhotoGrid"></div>
-                <p class="memory-empty-note" id="memoryEmptyNote" hidden>Aquí iremos guardando las fotografías de este momento. 💛</p>
-            </section>
         </div>
     </section>
 
+    <script src="albums-source.js"></script>
+    <script src="fechas-especiales.js"></script>
+    <script src="jardin-fechas.js"></script>
+    <script src="jardin-cielo.js"></script>
+    <script src="jardin-crece.js"></script>
+    <script src="jardin-estrellas.js"></script>
     <script src="script.js"></script>
 
 </body>

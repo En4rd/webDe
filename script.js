@@ -10,13 +10,6 @@ const settingsToggle = document.getElementById("settingsToggle");
 const memoriesPage = document.getElementById("memoriesPage");
 const memoriesBackButton = document.getElementById("memoriesBackButton");
 const memoryAlbumGrid = document.getElementById("memoryAlbumGrid");
-const memoryGallery = document.getElementById("memoryGallery");
-const memoryGalleryBack = document.getElementById("memoryGalleryBack");
-const memoryGalleryTitle = document.getElementById("memoryGalleryTitle");
-const memoryGalleryDate = document.getElementById("memoryGalleryDate");
-const memoryGalleryDescription = document.getElementById("memoryGalleryDescription");
-const memoryPhotoGrid = document.getElementById("memoryPhotoGrid");
-const memoryEmptyNote = document.getElementById("memoryEmptyNote");
 const settingsMenu = document.getElementById("settingsMenu");
 const lovePage = document.getElementById("lovePage");
 const loveBackButton = document.getElementById("loveBackButton");
@@ -41,53 +34,29 @@ const messageLines = [...message.querySelectorAll("h2, p, span")].map((element) 
 }));
 
 
-/*
- * Álbumes locales:
- * En el servidor Node se descubren directamente las carpetas de recuerdos/.
- * En producción se utiliza el manifiesto generado por tools/publicar-albumes.js.
- */
-let memoryAlbums = [];
-
-async function loadMemoryAlbums() {
-    try {
-        const localResponse = await fetch("/__albums", { cache: "no-store" });
-        if (localResponse.ok) {
-            const localData = await localResponse.json();
-            if (Array.isArray(localData.albums)) return localData.albums;
-        }
-    } catch (error) {
-        // En GitHub Pages no existe la API local; se usa el manifiesto publicado.
-    }
-
-    const response = await fetch("recuerdos/albums.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("No se pudo leer recuerdos/albums.json (" + response.status + ")");
-    const data = await response.json();
-    if (!Array.isArray(data.albums)) throw new Error("El manifiesto debe contener un arreglo albums.");
-    return data.albums;
-}
-
+/* Álbumes desde Google Drive (albums-source.js). Aquí solo se muestran los que ya tienen fotos. */
 async function discoverMemoryAlbums() {
     memoryAlbumGrid.setAttribute("aria-busy", "true");
-    memoryAlbumGrid.textContent = "Buscando carpetas y fotografías...";
+    memoryAlbumGrid.textContent = "Buscando nuestros álbumes...";
     try {
-        memoryAlbums = await loadMemoryAlbums();
-        renderMemoryAlbums();
+        const albums = await loadAlbumsFromDrive();
+        renderMemoryAlbums(albums.filter((album) => Array.isArray(album.photos) && album.photos.length));
     } catch (error) {
         console.error("Error al cargar los álbumes:", error);
-        memoryAlbumGrid.textContent = "No pudimos cargar los recuerdos. Inicia el servidor local con: node tools/dev-server.js";
+        memoryAlbumGrid.textContent = "No pudimos cargar los recuerdos desde Google Drive. Inténtalo de nuevo en un momento.";
     } finally {
         memoryAlbumGrid.removeAttribute("aria-busy");
     }
 }
 
-function renderMemoryAlbums() {
+function renderMemoryAlbums(albums) {
     memoryAlbumGrid.replaceChildren();
-    if (!memoryAlbums.length) {
-        memoryAlbumGrid.textContent = "Todavía no hay álbumes. Crea una carpeta dentro de recuerdos/ y agrega tus fotografías.";
+    if (!albums.length) {
+        memoryAlbumGrid.textContent = "Todavía no hay álbumes con fotos. 💛";
         return;
     }
 
-    memoryAlbums.forEach((album) => {
+    albums.forEach((album) => {
         const card = document.createElement("article");
         card.className = "memory-album-card";
 
@@ -98,11 +67,13 @@ function renderMemoryAlbums() {
 
         const preview = document.createElement("span");
         preview.className = "memory-album-preview";
-        const photos = Array.isArray(album.photos) ? album.photos : [];
-        const cover = album.cover || (photos[0] && photos[0].src);
+        const cover = album.cover || album.photos[0].src;
         if (cover) {
             const image = document.createElement("img");
-            image.src = cover;
+            image.src = driveImage(cover, 600);
+            const srcset = driveSrcset(cover, [400, 600, 900]);
+            if (srcset) { image.srcset = srcset; image.sizes = "(max-width: 640px) 90vw, 300px"; }
+            image.decoding = "async";
             image.alt = "";
             image.loading = "lazy";
             image.onerror = () => { image.remove(); preview.textContent = "📷"; };
@@ -116,44 +87,15 @@ function renderMemoryAlbums() {
         title.textContent = album.title;
         const date = document.createElement("span");
         date.className = "memory-album-date";
-        date.textContent = album.date || (photos.length + " fotografías");
+        date.textContent = album.date || (album.photos.length + " fotografías");
         openButton.append(preview, title, date);
         openButton.addEventListener("click", () => {
             window.location.href = "album.html?album=" + encodeURIComponent(album.id);
         });
         card.appendChild(openButton);
 
-        if (album.local) {
-            const publishButton = document.createElement("button");
-            publishButton.type = "button";
-            publishButton.className = "memory-publish-toggle";
-            publishButton.textContent = album.published ? "✓ Publicado · Retirar" : "＋ Publicar álbum";
-            publishButton.setAttribute("aria-pressed", String(Boolean(album.published)));
-            publishButton.addEventListener("click", async () => {
-                publishButton.disabled = true;
-                try {
-                    const response = await fetch("/__albums/" + encodeURIComponent(album.id) + "/publication", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ published: !album.published })
-                    });
-                    if (!response.ok) throw new Error("No se pudo cambiar el estado de publicación.");
-                    await discoverMemoryAlbums();
-                } catch (error) {
-                    console.error(error);
-                    publishButton.textContent = "Error · Reintentar";
-                    publishButton.disabled = false;
-                }
-            });
-            card.appendChild(publishButton);
-        }
-
         memoryAlbumGrid.appendChild(card);
     });
-}
-
-function openMemoryAlbum(albumId) {
-    window.location.href = "album.html?album=" + encodeURIComponent(albumId);
 }
 
 function showMemoriesPage() {
@@ -162,8 +104,6 @@ function showMemoriesPage() {
     memoriesPage.hidden = false;
     garden.classList.add("memories-page-open");
     document.body.classList.add("memories-route-open");
-    memoryAlbumGrid.hidden = false;
-    memoryGallery.hidden = true;
     discoverMemoryAlbums();
     if (window.location.hash !== "#recuerdos") {
         history.pushState({ page: "memories" }, "", "#recuerdos");
@@ -182,7 +122,7 @@ function hideMemoriesPage(updateHistory = true) {
 }
 
 function syncMemoriesRoute() {
-    const isMemoriesRoute = window.location.hash === "#recuerdos" || window.location.hash.startsWith("#recuerdos/");
+    const isMemoriesRoute = window.location.hash === "#recuerdos";
     if (!isOpen || !isMemoriesRoute) {
         memoriesPage.hidden = true;
         garden.classList.remove("memories-page-open");
@@ -192,8 +132,6 @@ function syncMemoriesRoute() {
     memoriesPage.hidden = false;
     garden.classList.add("memories-page-open");
     document.body.classList.add("memories-route-open");
-    memoryAlbumGrid.hidden = false;
-    memoryGallery.hidden = true;
     discoverMemoryAlbums();
 }
 function randomBetween(min, max) {
@@ -330,15 +268,6 @@ function hideMessage() {
     hideMessageButton.textContent = isHidden ? "Mostrar mensaje" : "Ver el paisaje";
 }
 
-function toggleTheme() {
-    const isNightMode = garden.classList.toggle("night-mode");
-    lovePage.classList.toggle("night-mode", isNightMode);
-    themeToggle.setAttribute("aria-pressed", String(isNightMode));
-    themeToggle.setAttribute("aria-label", isNightMode ? "Activar modo de día" : "Activar modo nocturno");
-    themeToggle.querySelector("span").textContent = isNightMode ? "Modo de día" : "Modo nocturno";
-    themeToggle.firstChild.textContent = isNightMode ? "☀️ " : "🌙 ";
-}
-
 function updateMusicButton() {
     const isMuted = backgroundMusic.muted;
     musicToggle.firstChild.textContent = isMuted ? "🔇 " : "🔊 ";
@@ -445,6 +374,7 @@ function openGarden({ skipIntro = false } = {}) {
     if (skipIntro) intro.remove();
     garden.classList.add("show");
     createField();
+    GardenGrowth.plant({ field, garden, createFlower, startDate: relationshipStartDate });
     createInsects();
     startPetals();
     hideMessageButton.hidden = false;
@@ -471,14 +401,7 @@ window.addEventListener("hashchange", () => { syncPageWithRoute(); syncMemoriesR
 memoriesBackButton.addEventListener("click", () => {
     window.location.href = "index.html";
 });
-memoryGalleryBack.addEventListener("click", () => {
-    memoryGallery.hidden = true;
-    memoryAlbumGrid.hidden = false;
-    history.pushState({ page: "memories" }, "", "#recuerdos");
-    memoriesPage.scrollTo({ top: 0, behavior: "smooth" });
-});
 window.setInterval(updateRelationshipCounter, 60 * 60 * 1000);
-themeToggle.addEventListener("click", toggleTheme);
 musicToggle.addEventListener("click", toggleMusic);
 const songPlayerButton = document.getElementById("songPlayerButton");
 const songProgressFill = document.getElementById("songProgressFill");
@@ -561,11 +484,10 @@ window.addEventListener("pagehide", () => {
     backgroundMusic.pause();
 }, { once: true });
 createStars();
+GardenSky.init({ garden, lovePage, themeToggle });
 
 // Las rutas de recuerdos y nuestro tiempo abren directamente su sección.
 // La introducción queda reservada para entrar al jardín desde la página principal.
-if (window.location.hash === "#recuerdos" ||
-    window.location.hash.startsWith("#recuerdos/") ||
-    window.location.hash === "#nuestro-tiempo") {
+if (window.location.hash === "#recuerdos" || window.location.hash === "#nuestro-tiempo") {
     openGarden({ skipIntro: true });
 }

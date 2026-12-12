@@ -1,0 +1,78 @@
+/* Línea del tiempo: comparte tipografía, colores y fondo con home.css */
+.timeline-page{max-width:1060px;margin:auto;padding:0 28px}
+.timeline-hero{position:relative;padding:78px 0 46px;max-width:700px}
+.timeline-hero h1{margin-bottom:18px}
+.timeline-hero h1 em{font-weight:500;color:var(--c-accent)}
+.timeline-stats{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:4px}
+.timeline-stats span{font-size:11px;color:var(--c-text);padding:7px 13px;border-radius:30px;background:rgba(255,255,255,.66);border:1px solid var(--line)}
+.timeline-stats b{font-family:'Playfair Display',Georgia,serif;font-size:14px;color:var(--c-strong);font-weight:600}
+
+.timeline{position:relative;padding:10px 0 50px}
+.timeline-status{text-align:center;color:var(--c-text);font-size:13px;padding:40px 10px;border:1px dashed var(--c-line);border-radius:17px;background:rgba(255,255,255,.5)}
+.timeline-list{--line-x:50%;position:relative;list-style:none;margin:0;padding:0}
+.timeline-list:before{content:'';position:absolute;top:6px;bottom:6px;left:var(--line-x);width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--c-line) 6%,var(--c-line) 94%,transparent);border-radius:2px}
+
+/* Marcadores de año */
+.timeline-year{position:relative;display:flex;justify-content:center;margin:8px 0 26px;z-index:1}
+.timeline-year span{font-family:'Playfair Display',Georgia,serif;font-size:19px;font-style:italic;color:var(--c-strong);background:var(--cream);padding:6px 20px;border:1px solid var(--c-line);border-radius:30px}
+
+/* Momentos */
+.timeline-item{--accent:var(--c-accent);--soft:var(--c-soft);position:relative;width:50%;padding:0 46px 34px 0;opacity:0;transform:translateY(14px);transition:opacity .5s ease var(--delay,0ms),transform .5s ease var(--delay,0ms)}
+.timeline-item.is-right{margin-left:50%;padding:0 0 34px 46px}
+.timeline-list.is-ready .timeline-item{opacity:1;transform:none}
+.timeline-item[data-theme="travel"]{--accent:#397d70;--soft:#dcece5}
+.timeline-item[data-theme="birthday"]{--accent:#bd668d;--soft:#f8dce8}
+.timeline-item[data-theme="anniversary"]{--accent:#8a65ad;--soft:#e7ddf5}
+
+.timeline-dot{position:absolute;top:22px;right:-17px;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--accent);font-size:16px;border:3px solid var(--cream);box-shadow:0 0 0 1px var(--c-line)}
+.timeline-item.is-right .timeline-dot{right:auto;left:-17px}
+
+.timeline-card{display:flex;align-items:stretch;background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 9px 28px rgba(91,72,42,.045);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+a.timeline-card:hover{transform:translateY(-4px);box-shadow:0 16px 35px rgba(91,72,42,.10);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+a.timeline-card:focus-visible{outline:3px solid var(--c-mid);outline-offset:4px}
+.timeline-card:after{content:'';position:absolute;top:38px;right:17px;width:29px;height:2px;background:var(--c-line)}
+.timeline-item.is-right .timeline-card:after{right:auto;left:17px}
+
+.timeline-media{position:relative;flex:0 0 118px;min-height:132px;background:linear-gradient(145deg,var(--soft),var(--c-paper));overflow:hidden}
+.timeline-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+a.timeline-card:hover .timeline-media img{transform:scale(1.05)}
+.timeline-placeholder{position:absolute;inset:0;display:none;place-items:center;font-size:38px;color:var(--accent);opacity:.55}
+.timeline-media.is-empty .timeline-placeholder{display:grid}
+
+.timeline-body{flex:1;min-width:0;padding:17px 20px 17px}
+.timeline-date{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted);font-weight:700}
+.timeline-body h3{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;color:var(--c-heading);margin:7px 0 6px;line-height:1.2}
+.timeline-body p{font-size:12px;line-height:1.7;color:var(--c-text);margin:0 0 12px}
+.timeline-action{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:11px;font-weight:700;color:var(--accent)}
+.timeline-action b{font-size:16px;font-weight:400}
+
+/* Momentos manuales (sin álbum todavía) */
+.timeline-item.is-manual .timeline-card{background:rgba(255,255,255,.5);border-style:dashed;border-color:var(--c-line);box-shadow:none}
+.timeline-item.is-manual .timeline-media{flex-basis:84px;min-height:0}
+.timeline-item.is-manual .timeline-dot{background:var(--cream);box-shadow:0 0 0 1px var(--c-line)}
+
+@media(max-width:760px){
+  .timeline-page{padding:0 19px}
+  .timeline-hero{padding:56px 0 34px}
+  .timeline-list{--line-x:17px}
+  .timeline-item,.timeline-item.is-right{width:auto;margin-left:0;padding:0 0 22px 46px}
+  .timeline-dot,.timeline-item.is-right .timeline-dot{left:0;right:auto;top:18px;width:32px;height:32px;font-size:14px}
+  .timeline-card:after{display:none}
+  .timeline-year{justify-content:flex-start;margin:4px 0 20px}
+  .timeline-year span{font-size:16px;padding:4px 14px}
+  .timeline-media{flex-basis:96px;min-height:118px}
+  .timeline-item.is-manual .timeline-media{flex-basis:64px}
+  .timeline-body{padding:14px 15px}
+  .timeline-body h3{font-size:19px}
+}
+@media(max-width:380px){
+  .timeline-card{flex-direction:column}
+  .timeline-media,.timeline-item.is-manual .timeline-media{flex-basis:auto;height:130px;min-height:0}
+  .timeline-item.is-manual .timeline-media{height:70px}
+}
+@media(prefers-reduced-motion:reduce){.timeline-item{opacity:1;transform:none;transition:none}}
+/* Momentos con fecha aproximada o lapso de tiempo */
+.timeline-item.is-approx .timeline-date{font-style:italic;letter-spacing:.1em}
+.timeline-item.is-approx .timeline-dot{border-style:dashed;border-color:var(--c-line);box-shadow:none}
+/* Momento sin fotos: el texto se centra porque no lleva enlace al álbum */
+.timeline-item.is-manual .timeline-body{display:flex;flex-direction:column;justify-content:center}
