@@ -5,8 +5,11 @@
  *   - Cada subcarpeta es un álbum (o un momento de la línea del tiempo).
  *   - Nombre de la subcarpeta: AAAA-MM-DD Título   (ej. "2026-09-10 Boda")
  *   - Descripción del álbum: la descripción de la carpeta en Drive (clic derecho > Información de la carpeta).
- *   - Portada: la imagen cuyo nombre empiece con "portada"; si no hay, la primera en orden.
- *   - Una carpeta sin fotos aparece en la línea del tiempo como "Fotos pronto".
+ *   - Fotos y videos: se aceptan archivos image/* y video/*. Los videos llevan type: "video",
+ *     usan la miniatura que genera Drive y se reproducen con el reproductor de Drive.
+ *   - Portada: la foto cuyo nombre empiece con "portada"; si no hay, la primera foto en orden.
+ *     Solo si el álbum no tiene fotos se usa la miniatura de un video.
+ *   - Una carpeta sin fotos ni videos aparece en la línea del tiempo como momento sin enlace.
  *
  * También guarda "Lo que queremos hacer" (la lista de pendientes) en el archivo
  * _lista-de-deseos.json dentro de la misma carpeta. Para editarla se necesita la clave
@@ -25,7 +28,7 @@ function doGet(e) {
   const params = (e && e.parameter) || {};
   if (params.lista) return json_(JSON.stringify(safe_(readWishlist_)));
   const cache = CacheService.getScriptCache();
-  const cacheKey = "albums-v1";
+  const cacheKey = "albums-v2"; // cambia el número si cambia el formato de la respuesta
 
   if (!params.actualizar) {
     const cached = readCache_(cache, cacheKey);
@@ -157,13 +160,17 @@ function readAlbums_() {
     const files = folder.getFiles();
     while (files.hasNext()) {
       const file = files.next();
-      if (file.getMimeType().indexOf("image/") !== 0) continue;
-      photos.push({ fileId: file.getId(), name: file.getName() });
+      const mime = file.getMimeType();
+      const isVideo = mime.indexOf("video/") === 0;
+      if (!isVideo && mime.indexOf("image/") !== 0) continue;
+      photos.push({ fileId: file.getId(), name: file.getName(), isVideo: isVideo });
     }
     photos.sort((a, b) => a.name.localeCompare(b.name, "es", { numeric: true }));
 
-    const coverIndex = photos.findIndex((photo) => /^portada/i.test(photo.name));
-    const cover = coverIndex >= 0 ? photos[coverIndex] : photos[0];
+    // La portada prefiere una foto: "portada..." primero, luego la primera foto y, si no hay fotos, el primer video.
+    let coverIndex = photos.findIndex((photo) => !photo.isVideo && /^portada/i.test(photo.name));
+    if (coverIndex < 0) coverIndex = photos.findIndex((photo) => photo.isVideo && /^portada/i.test(photo.name));
+    const cover = coverIndex >= 0 ? photos[coverIndex] : (photos.find((photo) => !photo.isVideo) || photos[0]);
 
     albums.push({
       id: id,
@@ -175,11 +182,18 @@ function readAlbums_() {
       cover: cover ? imageUrl_(cover.fileId, 800) : "",
       photos: photos
         .filter((photo, index) => index !== coverIndex || photos.length === 1)
-        .map((photo) => ({
+        .map((photo) => photo.isVideo ? {
+          type: "video",
+          src: imageUrl_(photo.fileId, 1200), // miniatura generada por Drive
+          full: imageUrl_(photo.fileId, 2400),
+          video: videoUrl_(photo.fileId),
+          caption: captionFromFile_(photo.name)
+        } : {
+          type: "photo",
           src: imageUrl_(photo.fileId, 1200),
           full: imageUrl_(photo.fileId, 2400),
           caption: captionFromFile_(photo.name)
-        }))
+        })
     });
   }
 
@@ -220,6 +234,11 @@ function imageUrl_(fileId, width) {
   return "https://lh3.googleusercontent.com/d/" + fileId + "=w" + width;
 }
 
+// Reproductor de Drive para incrustar en un iframe (el archivo debe ser visible con el enlace).
+function videoUrl_(fileId) {
+  return "https://drive.google.com/file/d/" + fileId + "/preview";
+}
+
 function json_(text) {
   return ContentService.createTextOutput(text).setMimeType(ContentService.MimeType.JSON);
 }
@@ -247,7 +266,10 @@ function readCache_(cache, key) {
 function probar() {
   const albums = readAlbums_();
   Logger.log(albums.length + " álbumes encontrados");
-  albums.forEach((album) => Logger.log(album.date + " · " + album.title + " · " + album.photos.length + " fotos"));
+  albums.forEach((album) => {
+    const videos = album.photos.filter((item) => item.type === "video").length;
+    Logger.log(album.date + " · " + album.title + " · " + (album.photos.length - videos) + " fotos · " + videos + " videos");
+  });
 }
 
 // Ejecuta esta función una vez para crear el archivo de la lista y autorizar la escritura en Drive.

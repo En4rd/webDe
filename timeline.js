@@ -38,7 +38,8 @@ function buildEntries(albums) {
             theme,
             albumId: hasPhotos ? album.id : null,
             cover: hasPhotos ? (album.cover || photos[0].src) : "",
-            photoCount: photos.length,
+            photoCount: countMedia(photos).photos,
+            videoCount: countMedia(photos).videos,
             manual: !hasPhotos
         };
     });
@@ -107,9 +108,10 @@ function createEntry(entry, index) {
         const action = document.createElement("span");
         action.className = "timeline-action";
         action.innerHTML = "<span></span><b aria-hidden=\"true\">↗</b>";
-        action.firstChild.textContent = entry.photoCount
-            ? "Ver álbum · " + entry.photoCount + (entry.photoCount === 1 ? " foto" : " fotos")
-            : "Ver álbum";
+        const counts = [];
+        if (entry.photoCount) counts.push(entry.photoCount + (entry.photoCount === 1 ? " foto" : " fotos"));
+        if (entry.videoCount) counts.push(entry.videoCount + (entry.videoCount === 1 ? " video" : " videos"));
+        action.firstChild.textContent = counts.length ? "Ver álbum · " + counts.join(" y ") : "Ver álbum";
         body.appendChild(action);
     }
 
@@ -132,11 +134,13 @@ function renderStats(entries) {
     const dated = entries.filter((entry) => entry.date);
     const albumCount = entries.filter((entry) => entry.albumId).length;
     const photoCount = entries.reduce((sum, entry) => sum + entry.photoCount, 0);
+    const videoCount = entries.reduce((sum, entry) => sum + (entry.videoCount || 0), 0);
     const parts = [
         [entries.length, entries.length === 1 ? "momento" : "momentos"],
         [albumCount, albumCount === 1 ? "álbum" : "álbumes"],
         [photoCount, photoCount === 1 ? "fotografía" : "fotografías"]
     ];
+    if (videoCount) parts.push([videoCount, videoCount === 1 ? "video" : "videos"]);
     statsNode.replaceChildren(...parts.map(([value, label]) => {
         const stat = document.createElement("span");
         const number = document.createElement("b");

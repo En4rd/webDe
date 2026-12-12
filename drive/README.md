@@ -21,10 +21,11 @@ Nuestro pequeño universo · Álbumes/        ← carpeta principal (compartida 
 | Lapso de tiempo | Dos fechas con "a": `2015-11 a 2016-02 Título`, o `2026-12-24 al 2026-12-26 Título`. |
 | "Más o menos" | Un `~` al inicio: `~2015-11 Título` se muestra como "Alrededor de noviembre de 2015". |
 | Fotos | Súbelas dentro. Se ordenan por nombre (`1 ...`, `2 ...`). El número del principio no aparece en el pie de foto. |
+| Videos | Súbelos igual que las fotos (`.mp4`, `.mov`, etc.); se mezclan con las fotos según su nombre. En el álbum se ven con un botón ▶ y se reproducen dentro del visor con el reproductor de Google Drive. Recién subido, Drive tarda unos minutos en procesarlo: mientras tanto se ve un fondo oscuro sin miniatura y puede que todavía no se reproduzca. |
 | Pie de foto | El nombre del archivo sin el número ni la extensión: `3 Momento de descanso.jpeg` → "Momento de descanso". |
-| Portada | Nombra una foto `portada.jpeg`. Si no hay, se usa la primera. |
+| Portada | Nombra una foto `portada.jpeg`. Si no hay, se usa la primera foto. Un video solo es portada si el álbum no tiene fotos (se usa su miniatura). |
 | Descripción | En Drive: clic derecho en la carpeta → **Información de la carpeta** → **Descripción**. |
-| Momento sin fotos | Una carpeta vacía. Cuando subas fotos, se convierte en álbum sola. |
+| Momento sin fotos | Una carpeta vacía. Cuando subas fotos o videos, se convierte en álbum sola. |
 | Ocultar una carpeta | Empieza su nombre con `_` (por ejemplo `_borradores`). |
 | Colores | Si el nombre incluye *viaje*, *cumple* o *aniversario*, el álbum usa ese tema de color. |
 
@@ -69,5 +70,5 @@ Cuando cambie `drive/apps-script.gs`, pega el código nuevo en el editor y guard
 ## Privacidad
 
 - El script se ejecuta con tu cuenta. Solo **lee** los álbumes; lo único que escribe es el archivo `_lista-de-deseos.json` de la lista.
-- Las fotos son visibles para quien tenga el enlace de cada una. No aparecen en buscadores, pero tampoco son privadas.
+- Las fotos y videos son visibles para quien tenga el enlace de cada uno. No aparecen en buscadores, pero tampoco son privadas.
 - Las fotos que antes estaban en el repositorio se quitaron, pero siguen en el historial de Git de commits anteriores.
