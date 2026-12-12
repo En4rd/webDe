@@ -7,6 +7,7 @@ const grid = document.getElementById("photoGrid");
 const empty = document.getElementById("emptyState");
 const lightbox = document.getElementById("albumLightbox");
 const lightboxImage = document.getElementById("lightboxImage");
+const lightboxVideo = document.getElementById("lightboxVideo");
 const lightboxCaption = document.getElementById("lightboxCaption");
 const lightboxCounter = document.getElementById("lightboxCounter");
 const lightboxPrev = document.getElementById("lightboxPrev");
@@ -38,16 +39,43 @@ function fullSrc(photo) {
 }
 
 function preload(index) {
-    if (index < 0 || index >= photos.length) return;
+    if (index < 0 || index >= photos.length || isVideoItem(photos[index])) return;
     const image = new Image();
     image.decoding = "async";
     image.src = fullSrc(photos[index]);
+}
+
+// Detiene el video quitando el reproductor de Drive (no hay otra forma de pausar el iframe).
+function stopVideo() {
+    lightboxVideo.hidden = true;
+    if (lightboxVideo.getAttribute("src")) lightboxVideo.src = "about:blank";
+}
+
+function showVideo(item) {
+    lightboxImage.hidden = true;
+    lightboxImage.removeAttribute("src");
+    lightboxVideo.hidden = false;
+    lightboxVideo.src = item.video;
 }
 
 function showPhoto(index, direction) {
     if (!photos.length) return;
     current = (index + photos.length) % photos.length;
     const photo = photos[current];
+    stopVideo();
+    lightbox.setAttribute("aria-label", isVideoItem(photo) ? "Video ampliado" : "Fotografía ampliada");
+    lightboxCaption.textContent = photo.caption || "";
+    lightboxCounter.textContent = (current + 1) + " de " + photos.length;
+    const single = photos.length < 2;
+    lightboxPrev.hidden = single;
+    lightboxNext.hidden = single;
+    if (isVideoItem(photo)) {
+        showVideo(photo);
+        preload(current + 1);
+        preload(current - 1);
+        return;
+    }
+    lightboxImage.hidden = false;
     lightboxImage.classList.remove("is-loaded", "from-left", "from-right");
     // Mientras baja la versión grande se muestra la miniatura que ya está en caché.
     lightboxImage.src = driveImage(photo.src, THUMB_WIDTHS[THUMB_WIDTHS.length - 1]);
@@ -59,11 +87,6 @@ function showPhoto(index, direction) {
     if (direction) lightboxImage.classList.add(direction > 0 ? "from-right" : "from-left");
     requestAnimationFrame(() => lightboxImage.classList.add("is-loaded"));
     lightboxImage.alt = photo.caption || "Fotografía del álbum";
-    lightboxCaption.textContent = photo.caption || "";
-    lightboxCounter.textContent = (current + 1) + " de " + photos.length;
-    const single = photos.length < 2;
-    lightboxPrev.hidden = single;
-    lightboxNext.hidden = single;
     preload(current + 1);
     preload(current - 1);
 }
@@ -83,6 +106,7 @@ function closeLightbox() {
     lightbox.setAttribute("aria-hidden", "true");
     document.body.classList.remove("lightbox-open");
     lightboxImage.removeAttribute("src");
+    stopVideo();
     current = -1;
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
 }
@@ -110,13 +134,14 @@ async function loadAlbum() {
         descNode.textContent = album.description || "Cada fotografía guarda un pedacito de nuestra historia. 💛";
         document.title = titleNode.textContent + " | Nuestros recuerdos";
         empty.hidden = false;
-        empty.textContent = "Cargando fotografías...";
+        empty.textContent = "Cargando recuerdos...";
         photos = Array.isArray(album.photos) ? album.photos : [];
         grid.replaceChildren();
 
         photos.forEach((photo, index) => {
+            const video = isVideoItem(photo);
             const figure = document.createElement("figure");
-            figure.className = "polaroid";
+            figure.className = "polaroid" + (video ? " is-video" : "");
             const image = document.createElement("img");
             image.src = driveImage(photo.src, 540);
             const srcset = driveSrcset(photo.src, THUMB_WIDTHS);
@@ -124,7 +149,7 @@ async function loadAlbum() {
                 image.srcset = srcset;
                 image.sizes = THUMB_SIZES;
             }
-            image.alt = photo.caption || album.title || album.id;
+            image.alt = (video ? "Video: " : "") + (photo.caption || album.title || album.id);
             image.loading = index < 3 ? "eager" : "lazy";
             image.decoding = "async";
             image.tabIndex = 0;
@@ -136,6 +161,13 @@ async function loadAlbum() {
                 }
             });
             image.addEventListener("error", () => {
+                // Drive tarda un rato en generar la miniatura de un video recién subido: se deja el video con un fondo.
+                if (video) {
+                    image.removeAttribute("srcset");
+                    image.src = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+                    figure.classList.add("no-thumb");
+                    return;
+                }
                 figure.remove();
                 photos = photos.filter((item) => item !== photo);
                 if (!grid.children.length) {
@@ -145,12 +177,23 @@ async function loadAlbum() {
             }, { once: true });
             const caption = document.createElement("figcaption");
             caption.textContent = photo.caption || "";
-            figure.append(image, caption);
+            if (video) {
+                // La miniatura y el botón de reproducir van juntos para centrar el botón sobre la imagen.
+                const media = document.createElement("span");
+                media.className = "polaroid-media";
+                const play = document.createElement("span");
+                play.className = "play-badge";
+                play.setAttribute("aria-hidden", "true");
+                media.append(image, play);
+                figure.append(media, caption);
+            } else {
+                figure.append(image, caption);
+            }
             grid.appendChild(figure);
         });
 
         empty.hidden = photos.length > 0;
-        if (!photos.length) empty.textContent = "Aún no hay fotografías de este momento. Pronto llenaremos este espacio. 💛";
+        if (!photos.length) empty.textContent = "Aún no hay fotografías ni videos de este momento. Pronto llenaremos este espacio. 💛";
     } catch (error) {
         console.error("Error al cargar el álbum:", error);
         empty.hidden = false;
@@ -173,7 +216,7 @@ document.addEventListener("keydown", (event) => {
     else if (event.key === "ArrowLeft") { event.preventDefault(); showPhoto(current - 1, -1); }
     else if (event.key === "Tab") {
         // Mantiene el foco dentro del visor.
-        const controls = [...lightbox.querySelectorAll("button:not([hidden])")];
+        const controls = [...lightbox.querySelectorAll("button:not([hidden]), iframe:not([hidden])")];
         const position = controls.indexOf(document.activeElement);
         event.preventDefault();
         controls[(position + (event.shiftKey ? -1 : 1) + controls.length) % controls.length].focus();

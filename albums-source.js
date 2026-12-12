@@ -5,7 +5,7 @@
  */
 const ALBUMS_API_URL = "https://script.google.com/macros/s/AKfycbywgfc1XC3d_9J7d_5nNDHCzVXXHQqpgQmk_bizdyX7hSUWH0uqrTcRjFHzI0Bfgx4/exec";
 
-const ALBUMS_CACHE_KEY = "albumsDrive:v1";
+const ALBUMS_CACHE_KEY = "albumsDrive:v2";
 const ALBUMS_CACHE_MS = 5 * 60 * 1000;
 const ALBUMS_BACKUP_KEY = "albumsDrive:respaldo";
 const ALBUMS_TIMEOUT_MS = 10000;
@@ -91,6 +91,27 @@ function driveImage(url, width) {
 function driveSrcset(url, widths) {
     if (!url || !/^https:\/\/lh3\.googleusercontent\.com\//.test(url)) return "";
     return widths.map((width) => driveImage(url, width) + " " + width + "w").join(", ");
+}
+
+/** true si el elemento del álbum es un video (Apps Script lo marca con type: "video"). */
+function isVideoItem(item) {
+    return Boolean(item && item.type === "video" && item.video);
+}
+
+/** Cuenta fotos y videos: {photos, videos}. */
+function countMedia(items) {
+    const list = Array.isArray(items) ? items : [];
+    const videos = list.filter(isVideoItem).length;
+    return { photos: list.length - videos, videos };
+}
+
+/** Texto como "12 fotografías y 2 videos". */
+function describeMediaCount(items) {
+    const { photos, videos } = countMedia(items);
+    const parts = [];
+    if (photos || !videos) parts.push(photos + (photos === 1 ? " fotografía" : " fotografías"));
+    if (videos) parts.push(videos + (videos === 1 ? " video" : " videos"));
+    return parts.join(" y ");
 }
 
 /* ───────────── Fechas aproximadas en el nombre de la carpeta ─────────────
