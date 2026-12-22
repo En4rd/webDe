@@ -16,6 +16,18 @@
         inicio: "2026-12-23T00:00:00-07:00",
         fin: "2026-12-24T00:00:00-07:00",
 
+        // Carta que aparece antes de los regalos y explica cómo abrirlos.
+        carta: {
+            titulo: "Antes de abrir tus regalos",
+            inicio: "Mi amor, aquí hay dos regalos, y los mismos dos están contigo de verdad. La idea es abrirlos al mismo tiempo:",
+            pasos: [
+                "Elige un regalo de la pantalla y busca el de verdad que tiene la misma forma.",
+                "Tócalo aquí y abre el de verdad al mismo tiempo.",
+                "Mira el video que aparece: ahí te cuento por qué lo elegí para ti. Después sigue con el otro."
+            ],
+            firma: "Feliz cumpleaños, mi girasol. 🌻"
+        },
+
         // video: enlace de Google Drive (compartido como "Cualquier persona con el enlace"),
         //        enlace de YouTube, o la ruta de un archivo .mp4.
         // vertical: true si el video se grabó con el teléfono parado.

@@ -34,6 +34,31 @@
 .gift-video-frame.is-empty{display:grid;place-items:center;width:min(calc(100vw - 24px),420px);aspect-ratio:4/3;padding:24px;background:none;font-size:17px;text-align:center}
 .gift-video-frame :is(iframe,video){display:block;width:100%;height:100%;border:0;object-fit:contain}
 .cumple-confetti{position:fixed;z-index:3}
+/* Sobre y carta */
+.gifts-page [hidden]{display:none}
+.gifts-page>section>.fiesta-link{margin-top:40px}
+.letter-stage h1{margin-bottom:56px}
+.envelope{padding:0 0 10px;border:0;border-radius:14px;background:none;font-family:inherit;cursor:pointer}
+.envelope:focus-visible{outline:3px solid #e0a92e;outline-offset:12px}
+.envelope-art{position:relative;display:block;width:min(74vw,340px);aspect-ratio:34/22;margin-bottom:26px;border-radius:10px;background:#d99a2b;filter:drop-shadow(0 14px 20px rgba(150,100,30,.2))}
+.envelope-art i{position:absolute;font-style:normal}
+.envelope-paper{inset:8% 6% 10%;border-radius:5px;background:#fffdf6;transition:transform .7s ease .5s}
+.envelope-front{inset:0;background:center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 220' preserveAspectRatio='none'%3E%3Cpath d='M0 6q0-6 6-3l164 122L334 3q6-3 6 3v204q0 10-10 10H10q-10 0-10-10z' fill='%23f3bd3a'/%3E%3C/svg%3E")}
+.envelope-flap{inset:0 0 36%;background:#ffd267;border-radius:10px 10px 0 0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .45s ease}
+.envelope-seal{left:50%;top:60%;display:grid;place-items:center;width:58px;height:58px;margin:-29px;border-radius:50%;background:#c9405a;font-size:28px;transition:opacity .2s}
+.envelope:hover .envelope-seal{transform:scale(1.07)}
+.envelope-art{transition:transform .45s ease}.envelope.is-open .envelope-art{transform:translateY(96px)}
+.envelope.is-open .gift-action{visibility:hidden}
+.envelope.is-open .envelope-seal{opacity:0}
+.envelope.is-open .envelope-flap{transform:scaleY(-1);z-index:-1}
+.envelope.is-open .envelope-paper{transform:translateY(-46%)}
+.letter{max-width:560px;margin:auto;padding:clamp(28px,6vw,50px) clamp(22px,6vw,52px);background:#fffdf6;border-radius:8px;box-shadow:0 20px 50px rgba(150,100,30,.16);text-align:left;outline:0;animation:video-in .5s ease}
+.letter h2{margin-bottom:18px;font-size:29px;line-height:1.2;color:#c9405a}
+.letter p,.letter li{font-size:17px;line-height:1.65;color:#5d5346}
+.letter ol{margin:22px 0 26px;padding:0;list-style:none;counter-reset:paso}
+.letter li{position:relative;margin-bottom:16px;padding-left:50px;counter-increment:paso}
+.letter li:before{content:counter(paso);position:absolute;left:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffe3a0;color:#7a4b1c;font-weight:700;font-size:16px}
+.letter .letter-signature{margin-bottom:28px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:20px}
 @keyframes gift-wiggle{0%,86%,100%{transform:none}89%{transform:rotate(-3deg)}92%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}98%{transform:rotate(1deg)}}
 @keyframes gift-shake{20%{transform:rotate(-5deg)}40%{transform:rotate(5deg) scale(1.03)}60%{transform:rotate(-5deg) scale(1.05)}80%{transform:rotate(4deg) scale(1.04)}}
 @keyframes lid-off{from{transform:none}}

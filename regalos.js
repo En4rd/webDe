@@ -9,6 +9,11 @@
     const gifts = Cumple.config.regalos;
     const opened = gifts.map((_, index) => Cumple.remembers("regalo-" + index));
     const OPENING_MS = CumpleArt.reduceMotion ? 200 : 1700;
+    const letterStage = document.getElementById("letterStage");
+    const giftsStage = document.getElementById("giftsStage");
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const letterAgain = document.getElementById("letterAgain");
     let locked = null;
     let opening = false;
 
@@ -19,6 +24,48 @@
                 ? "Ya abriste los dos. Puedes volver a ver los videos cuando quieras. Feliz cumpleaños, mi girasol."
                 : "Toca un regalo aquí y abre el de verdad al mismo tiempo.";
     }
+
+    /* ───────────── Carta ───────────── */
+
+    function fillLetter() {
+        const text = Cumple.config.carta;
+        const add = (parent, tag, content) => {
+            const node = document.createElement(tag);
+            node.textContent = content || "";
+            parent.appendChild(node);
+            return node;
+        };
+        add(letter, "h2", text.titulo);
+        add(letter, "p", text.inicio);
+        const steps = add(letter, "ol");
+        text.pasos.forEach((step) => add(steps, "li", step));
+        add(letter, "p", text.firma).className = "letter-signature";
+        const next = add(letter, "button", "Ver mis regalos");
+        next.type = "button";
+        next.className = "fiesta-button";
+        next.addEventListener("click", () => {
+            Cumple.remember("carta");
+            showStage("regalos");
+            giftsStage.querySelector(".gift").focus({ preventScroll: true });
+        });
+    }
+
+    /** Etapas de la página: "sobre" (cerrado), "carta" (para leer) o "regalos". */
+    function showStage(stage) {
+        letterStage.hidden = stage === "regalos";
+        giftsStage.hidden = stage !== "regalos";
+        envelope.hidden = stage !== "sobre";
+        letter.hidden = stage !== "carta";
+        envelope.classList.remove("is-open");
+        window.scrollTo(0, 0);
+    }
+
+    envelope.addEventListener("click", () => {
+        if (envelope.classList.contains("is-open")) return;
+        envelope.classList.add("is-open");
+        window.setTimeout(() => { showStage("carta"); letter.focus({ preventScroll: true }); }, CumpleArt.reduceMotion ? 100 : 1250);
+    });
+    letterAgain.addEventListener("click", () => { showStage("carta"); letter.focus({ preventScroll: true }); });
 
     /** Convierte el enlace configurado en un reproductor, o null si aún no hay video. */
     function createPlayer(link) {
@@ -99,6 +146,9 @@
         if (next === locked) return;
         locked = next;
         render();
+        letterAgain.hidden = locked;
+        // Con candado se ven los regalos cerrados; al desbloquearse, primero va la carta.
+        showStage(locked || Cumple.remembers("carta") ? "regalos" : "sobre");
     }
 
     document.getElementById("giftVideoClose").addEventListener("click", () => dialog.close());
@@ -106,6 +156,7 @@
     // Quitar el reproductor es la única forma segura de detener el video.
     dialog.addEventListener("close", () => frame.replaceChildren());
 
+    fillLetter();
     sync();
     window.setInterval(sync, 500);
 })();

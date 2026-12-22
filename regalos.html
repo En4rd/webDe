@@ -29,9 +29,20 @@
   </header>
 
   <main class="gifts-page">
-    <h1>Tus <em>regalos</em></h1>
-    <p class="gifts-copy" id="giftsCopy" aria-live="polite"></p>
-    <div class="gifts" id="gifts"></div>
+    <section class="letter-stage" id="letterStage" aria-labelledby="letterTitle" hidden>
+      <h1 id="letterTitle">Primero, <em>una carta</em></h1>
+      <button class="envelope" id="envelope" type="button">
+        <span class="envelope-art" aria-hidden="true"><i class="envelope-paper"></i><i class="envelope-front"></i><i class="envelope-flap"></i><i class="envelope-seal">🌻</i></span>
+        <span class="gift-action">Abrir la carta</span>
+      </button>
+      <article class="letter" id="letter" tabindex="-1" hidden></article>
+    </section>
+    <section id="giftsStage">
+      <h1>Tus <em>regalos</em></h1>
+      <p class="gifts-copy" id="giftsCopy" aria-live="polite"></p>
+      <div class="gifts" id="gifts"></div>
+      <button class="fiesta-link" id="letterAgain" type="button" hidden>Leer la carta otra vez</button>
+    </section>
   </main>
 
   <dialog class="gift-video" id="giftVideo" aria-labelledby="giftVideoTitle">
