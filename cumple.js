@@ -10,6 +10,8 @@
 (function () {
     const CONFIG = {
         nombre: "Mayra Luz",
+        // Cómo la saluda la animación del pastel: "¡Feliz cumpleaños, mi amor!"
+        nombrePastel: "mi amor",
 
         // Cuándo termina el contador y cuándo se quita la decoración del inicio.
         // El "-07:00" es la hora de Hermosillo, así termina en el mismo instante en cualquier teléfono.
@@ -18,14 +20,16 @@
 
         // Carta que aparece antes de los regalos y explica cómo abrirlos.
         carta: {
-            titulo: "Antes de abrir tus regalos",
-            inicio: "Mi amor, aquí hay dos regalos, y los mismos dos están contigo de verdad. La idea es abrirlos al mismo tiempo:",
-            pasos: [
-                "Elige un regalo de la pantalla y busca el de verdad que tiene la misma forma.",
-                "Tócalo aquí y abre el de verdad al mismo tiempo.",
-                "Mira el video que aparece: ahí te cuento por qué lo elegí para ti. Después sigue con el otro."
+            fecha: "23 de diciembre de 2026",
+            saludo: "Mi amor:",
+            parrafos: [
+                "Hoy es tu día, y quise que abrir tus regalos fuera algo de los dos.",
+                "Aquí vas a ver dos regalos, y los mismos dos están contigo de verdad. Elige uno en la pantalla, busca el que tiene la misma forma y ábrelos al mismo tiempo: tócalo aquí mientras abres el tuyo.",
+                "Cuando se abra, va a salir un video mío donde te cuento por qué lo elegí para ti. Míralo con calma y después sigue con el otro.",
+                "Feliz cumpleaños, mi girasol."
             ],
-            firma: "Feliz cumpleaños, mi girasol. 🌻"
+            despedida: "Con todo mi amor,",
+            firma: "Enard"
         },
 
         // video: enlace de Google Drive (compartido como "Cualquier persona con el enlace"),

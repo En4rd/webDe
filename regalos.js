@@ -13,6 +13,7 @@
     const giftsStage = document.getElementById("giftsStage");
     const envelope = document.getElementById("envelope");
     const letter = document.getElementById("letter");
+    const letterTitle = document.getElementById("letterTitle");
     const letterAgain = document.getElementById("letterAgain");
     let locked = null;
     let opening = false;
@@ -35,11 +36,14 @@
             parent.appendChild(node);
             return node;
         };
-        add(letter, "h2", text.titulo);
-        add(letter, "p", text.inicio);
-        const steps = add(letter, "ol");
-        text.pasos.forEach((step) => add(steps, "li", step));
-        add(letter, "p", text.firma).className = "letter-signature";
+        const paper = add(letter, "article");
+        paper.className = "letter-paper";
+        paper.innerHTML = `<svg class="letter-flowers" viewBox="0 0 120 120" aria-hidden="true"><path d="M44 44q22 26 22 72M80 74q-12 14-14 42" fill="none" stroke="#7f9a63" stroke-width="3" stroke-linecap="round"/><path d="M64 92q-20-2-24-16 20-2 24 16z" fill="#8fab72"/>${CumpleArt.sunflower(42, 40, 1.35)}${CumpleArt.sunflower(84, 66, .95)}</svg>`;
+        add(paper, "p", text.fecha).className = "letter-date";
+        add(paper, "p", text.saludo);
+        text.parrafos.forEach((paragraph) => add(paper, "p", paragraph).className = "letter-text");
+        add(paper, "p", text.despedida).className = "letter-bye";
+        add(paper, "p", text.firma).className = "letter-signature";
         const next = add(letter, "button", "Ver mis regalos");
         next.type = "button";
         next.className = "fiesta-button";
@@ -56,6 +60,7 @@
         giftsStage.hidden = stage !== "regalos";
         envelope.hidden = stage !== "sobre";
         letter.hidden = stage !== "carta";
+        letterTitle.hidden = stage === "carta";
         envelope.classList.remove("is-open");
         window.scrollTo(0, 0);
     }

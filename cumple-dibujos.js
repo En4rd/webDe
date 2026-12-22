@@ -116,5 +116,5 @@
         requestAnimationFrame(frame);
     }
 
-    window.CumpleArt = { COLORS, balloon, cake, gift, confetti, reduceMotion };
+    window.CumpleArt = { COLORS, sunflower, balloon, cake, gift, confetti, reduceMotion };
 })();

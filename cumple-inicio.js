@@ -90,7 +90,7 @@
             ${balloons("party-balloons", 12)}
             <button class="party-close" type="button" aria-label="Cerrar">×</button>
             <div class="party-stage">
-                <h2 id="partyTitle"><span>¡Feliz cumpleaños,</span> <em>${name}!</em></h2>
+                <h2 id="partyTitle"><span>¡Feliz cumpleaños,</span> <em>${Cumple.config.nombrePastel}!</em></h2>
                 ${CumpleArt.cake()}
                 <div class="party-next" aria-live="polite">
                     <p>Cierra los ojos y pide un deseo.</p>
