@@ -12,8 +12,8 @@
 (function () {
     const CONFIG = {
         nombre: "Mayra Luz",
-        // Cómo la saluda la animación del pastel: "¡Feliz cumpleaños, mi amor!"
-        nombrePastel: "mi amor",
+        // Cómo le dices en el contador y en el pastel: "¡Feliz cumpleaños, mi amor!"
+        apodo: "mi amor",
 
         // Cuándo termina el contador y cuándo se quita la decoración del inicio.
         // El "-07:00" es la hora de Hermosillo, así termina en el mismo instante en cualquier teléfono.

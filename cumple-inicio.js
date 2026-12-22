@@ -20,7 +20,7 @@
                 <p class="eyebrow"><span></span> FALTA MUY POCO</p>
                 <h1>Se acerca<br><em>tu día.</em></h1>
                 ${CuentaRegresiva.html("Tiempo que falta para tu cumpleaños")}
-                <p class="welcome-copy">El 23 de diciembre es tu cumpleaños, ${name}. Cuando el contador llegue a cero, aquí se va a abrir algo para ti.</p>
+                <p class="welcome-copy">El 23 de diciembre es tu cumpleaños, ${Cumple.config.apodo}. Cuando el contador llegue a cero, aquí se va a abrir algo para ti.</p>
             </div>${balloons("fiesta-balloons", 5)}`;
     }
 
