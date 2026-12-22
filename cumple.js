@@ -29,7 +29,7 @@
                 "Feliz cumpleaños, mi girasol."
             ],
             despedida: "Con todo mi amor,",
-            firma: "Enard"
+            firma: "Carlos"
         },
 
         // video: enlace de Google Drive (compartido como "Cualquier persona con el enlace"),
