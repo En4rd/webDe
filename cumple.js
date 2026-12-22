@@ -19,12 +19,12 @@
         // video: enlace de Google Drive (compartido como "Cualquier persona con el enlace"),
         //        enlace de YouTube, o la ruta de un archivo .mp4.
         // vertical: true si el video se grabó con el teléfono parado.
-        // forma: "libro" (caja en forma de libro) o "caja" (rectangular con tapa cuadrada),
+        // forma: "cuadrada" (plana) o "alargada" (tapa cuadrada y lados rectangulares),
         //        como el regalo de verdad, para que sepa cuál es cuál.
         // papel y liston: colores del regalo.
         regalos: [
-            { titulo: "Regalo 1", forma: "libro", papel: "#f3bd3a", liston: "#d9546a", video: "", vertical: true },
-            { titulo: "Regalo 2", forma: "caja", papel: "#e98a8f", liston: "#fff3d0", video: "", vertical: true }
+            { titulo: "Regalo 1", forma: "cuadrada", papel: "#f3bd3a", liston: "#d9546a", video: "", vertical: true },
+            { titulo: "Regalo 2", forma: "alargada", papel: "#e98a8f", liston: "#fff3d0", video: "", vertical: true }
         ]
     };
 
