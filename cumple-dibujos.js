@@ -36,14 +36,33 @@
             ${candles}</svg>`;
     }
 
-    function gift(paper, ribbon) {
-        return `<svg class="gift-art" viewBox="0 0 220 230" aria-hidden="true">
-            <ellipse cx="110" cy="216" rx="92" ry="9" fill="#5b4636" opacity=".13"/>
-            <path class="gift-light" d="M46 104L4 0h212l-42 104z" fill="url(#giftLight)"/>
-            <g><rect x="28" y="98" width="164" height="116" rx="7" fill="${paper}"/><path d="M28 98h164v15H28z" fill="#000" opacity=".12"/><path d="M160 98h32v109q0 7-7 7h-25z" fill="#000" opacity=".06"/><rect x="96" y="98" width="28" height="116" fill="${ribbon}"/></g>
-            <g class="gift-lid"><rect x="18" y="70" width="184" height="36" rx="7" fill="${paper}"/><path d="M18 96h184v3q0 7-7 7H25q-7 0-7-7z" fill="#000" opacity=".09"/><rect x="96" y="70" width="28" height="36" fill="${ribbon}"/>
-            <g fill="${ribbon}"><path d="M110 68C92 26 48 18 46 42c-2 20 36 28 64 26z"/><path d="M110 68c18-42 62-50 64-26 2 20-36 28-64 26z"/><path d="M106 66l-34 28 18-1 5 11 19-36z"/><path d="M114 66l34 28-18-1-5 11-19-36z"/><rect x="98" y="54" width="24" height="20" rx="8"/></g>
-            <g fill="#000" opacity=".13"><path d="M102 62C88 42 64 34 60 43c-2 10 22 18 42 19z"/><path d="M118 62c14-20 38-28 42-19 2 10-22 18-42 19z"/></g></g>
+    const BOW = `<path d="M0 0C-14-32-49-39-51-20c-2 16 29 22 51 20z"/><path d="M0 0c14-32 49-39 51-20 2 16-29 22-51 20z"/><path d="M-3-2l-27 23 15-1 4 9L4 0z"/><path d="M3-2l27 23-15-1-4 9L-4 0z"/><rect x="-10" y="-11" width="20" height="17" rx="7"/><path d="M-6-5c-11-16-30-23-34-15-1 8 18 14 34 15zM6-5c11-16 30-23 34-15 1 8-18 14-34 15z" fill="#000" opacity=".13"/>`;
+
+    // Caja en forma de libro: la tapa gira sobre el lomo.
+    function bookBox({ papel, liston }) {
+        return `<path d="M44 34h136q8 0 8 8v156q0 8-8 8H44z" fill="${papel}"/><path d="M44 34h136q8 0 8 8v156q0 8-8 8H44z" fill="#000" opacity=".2"/>
+            <path d="M44 42h136v156H44z" fill="#fff8e4"/><path d="M174 42v156M177.500 42v156M44 192h136M44 195.500h136" stroke="#d9c493" stroke-width="1"/>
+            <rect x="54" y="52" width="112" height="132" rx="3" fill="#6b4630"/><rect x="54" y="52" width="112" height="132" rx="3" class="gift-light" fill="#ffe08a"/>
+            <g class="gift-lid"><path d="M44 28h130q8 0 8 8v156q0 8-8 8H44z" fill="${papel}"/><rect x="64" y="42" width="106" height="144" rx="4" fill="none" stroke="#fff3cf" stroke-width="2" opacity=".75"/>
+            <g class="gift-front"><path d="M104 28h22v172h-22zM56 103h126v22H56z" fill="${liston}"/><g transform="translate(115 114)" fill="${liston}">${BOW}</g></g></g>
+            <path d="M44 28h6q8 0 8 8v164q0 6-6 6h-8q-10 0-10-10V38q0-10 10-10z" fill="${papel}"/><path d="M44 28h6q8 0 8 8v164q0 6-6 6h-8q-10 0-10-10V38q0-10 10-10z" fill="#000" opacity=".16"/><path d="M34 54h24M34 60h24M34 174h24M34 180h24" stroke="#fff3cf" stroke-width="2" opacity=".75"/>`;
+    }
+
+    // Caja rectangular: la tapa es cuadrada y los lados son rectángulos.
+    function tallBox({ papel, liston }) {
+        return `<path d="M44 82l66 28v104l-66-28z" fill="${papel}"/><path d="M176 82l-66 28v104l66-28z" fill="${papel}"/><path d="M176 82l-66 28v104l66-28z" fill="#000" opacity=".13"/>
+            <path d="M67 91.800l20 8.500v104l-20-8.500zM153 91.800l-20 8.500v104l20-8.500z" fill="${liston}"/><path d="M153 91.800l-20 8.500v104l20-8.500z" fill="#000" opacity=".1"/>
+            <path d="M110 54l66 28-66 28-66-28z" fill="#6b4630"/><path class="gift-light" d="M44 82L8-20h204l-36 102-66 28z" fill="url(#giftLight)"/>
+            <g class="gift-lid"><path d="M39 76l71 30v24l-71-30z" fill="${papel}"/><path d="M181 76l-71 30v24l71-30z" fill="${papel}"/><path d="M181 76l-71 30v24l71-30z" fill="#000" opacity=".17"/><path d="M39 76l71 30v24l-71-30z" fill="#000" opacity=".05"/>
+            <path d="M110 46l71 30-71 30-71-30z" fill="${papel}"/><path d="M110 46l71 30-71 30-71-30z" fill="#fff" opacity=".17"/>
+            <path d="M64 86.600l71-30 22 9.300-71 30v24l-22-9.300zM156 86.600l-71-30-22 9.300 71 30v24l22-9.300z" fill="${liston}"/><g transform="translate(110 74)" fill="${liston}">${BOW}</g></g>`;
+    }
+
+    /** Dibuja un regalo de cumple.js según su forma: "libro" o "caja". */
+    function gift(item) {
+        const book = item.forma === "libro";
+        return `<svg class="gift-art gift-${book ? "libro" : "caja"}" viewBox="0 0 220 230" aria-hidden="true">
+            <ellipse cx="110" cy="${book ? 210 : 200}" rx="${book ? 88 : 84}" ry="${book ? 8 : 20}" fill="#5b4636" opacity=".13"/>${book ? bookBox(item) : tallBox(item)}
             <defs><linearGradient id="giftLight" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffe08a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></linearGradient></defs></svg>`;
     }
 

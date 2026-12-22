@@ -85,7 +85,7 @@
             button.type = "button";
             button.className = "gift" + (locked ? " is-locked" : opened[index] ? " is-open" : "");
             button.disabled = locked;
-            button.innerHTML = CumpleArt.gift(gift.papel, gift.liston) + '<span class="gift-name"></span><span class="gift-action"></span>';
+            button.innerHTML = CumpleArt.gift(gift) + '<span class="gift-name"></span><span class="gift-action"></span>';
             button.querySelector(".gift-name").textContent = gift.titulo;
             button.querySelector(".gift-action").textContent = locked ? "Cerrado" : opened[index] ? "Ver el video otra vez" : "Abrir";
             button.addEventListener("click", () => openGift(index, button));

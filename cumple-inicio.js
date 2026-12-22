@@ -52,7 +52,7 @@
         card.id = "giftCard";
         card.className = "space-card space-card-wide gift-card" + (unlocked ? "" : " is-locked");
         if (unlocked) card.href = Cumple.giftsUrl();
-        const gifts = Cumple.config.regalos.map((gift) => CumpleArt.gift(gift.papel, gift.liston)).join("");
+        const gifts = Cumple.config.regalos.map((gift) => CumpleArt.gift(gift)).join("");
         card.innerHTML = `
             <div class="card-art gift-card-art" aria-hidden="true">${gifts}</div>
             <div class="card-content"><span class="card-kicker">${unlocked ? "UN LUGAR NUEVO PARA TI" : "TODAVÍA NO SE PUEDE ABRIR"}</span>
