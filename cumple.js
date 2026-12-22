@@ -11,8 +11,7 @@
  */
 (function () {
     const CONFIG = {
-        nombre: "Mayra Luz",
-        // Cómo le dices en el contador y en el pastel: "¡Feliz cumpleaños, mi amor!"
+        // Cómo le dices en los contadores, los saludos y el pastel: "¡Feliz cumpleaños, mi amor!"
         apodo: "mi amor",
 
         // Cuándo termina el contador y cuándo se quita la decoración del inicio.

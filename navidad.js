@@ -49,7 +49,7 @@
         welcome.innerHTML = arrived
             ? `<div class="fiesta-copy">
                 <p class="eyebrow"><span></span> 25 DE DICIEMBRE</p>
-                <h1>¡Feliz Navidad,<br><em>${Cumple.config.nombre}!</em></h1>
+                <h1>¡Feliz Navidad,<br><em>${Cumple.config.apodo}!</em></h1>
                 <p class="welcome-copy">Nuestra primera Navidad en este universo. En el jardín está nevando.</p>
                 <div class="fiesta-actions"><a class="fiesta-button" href="jardin.html${preview}">Ver nevar en el jardín</a></div>
             </div>${ornaments()}`

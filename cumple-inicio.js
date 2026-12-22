@@ -11,7 +11,7 @@
     if (!Cumple || !CumpleArt || !CumplePastel || !welcome || !grid) return;
 
     const { balloons } = CumpleArt;
-    const name = Cumple.config.nombre;
+    const nickname = Cumple.config.apodo;
     let phase = null;
 
     function renderCountdown() {
@@ -20,7 +20,7 @@
                 <p class="eyebrow"><span></span> FALTA MUY POCO</p>
                 <h1>Se acerca<br><em>tu día.</em></h1>
                 ${CuentaRegresiva.html("Tiempo que falta para tu cumpleaños")}
-                <p class="welcome-copy">El 23 de diciembre es tu cumpleaños, ${Cumple.config.apodo}. Cuando el contador llegue a cero, aquí se va a abrir algo para ti.</p>
+                <p class="welcome-copy">El 23 de diciembre es tu cumpleaños, ${nickname}. Cuando el contador llegue a cero, aquí se va a abrir algo para ti.</p>
             </div>${balloons("fiesta-balloons", 5)}`;
     }
 
@@ -28,7 +28,7 @@
         welcome.innerHTML = `
             <div class="fiesta-copy">
                 <p class="eyebrow"><span></span> HOY ES TU DÍA</p>
-                <h1>¡Feliz cumpleaños,<br><em>${name}!</em></h1>
+                <h1>¡Feliz cumpleaños,<br><em>${nickname}!</em></h1>
                 <p class="welcome-copy">Hoy este universo está de fiesta por ti. Tus regalos ya se pueden abrir.</p>
                 <div class="fiesta-actions">
                     <a class="fiesta-button" href="${Cumple.link("regalos.html")}">Ir a tus regalos</a>
