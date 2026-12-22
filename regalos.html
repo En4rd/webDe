@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="icon" href="iconos/icono-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#fff8e6">
+  <meta name="description" content="Un lugar para abrir tus regalos.">
+  <title>Tus regalos | Nuestro pequeño universo 💛</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="cumple.css">
+  <link rel="stylesheet" href="regalos.css">
+  <script src="cumple.js" defer></script>
+  <script src="cumple-dibujos.js" defer></script>
+  <script src="regalos.js" defer></script>
+</head>
+<body class="fiesta">
+  <div class="page-glow glow-one" aria-hidden="true"></div>
+  <div class="page-glow glow-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Inicio">
+      <span class="brand-mark">✿</span><span>nuestro pequeño universo</span>
+    </a>
+    <a class="top-back" href="index.html">← Volver al inicio</a>
+  </header>
+
+  <main class="gifts-page">
+    <h1>Tus <em>regalos</em></h1>
+    <p class="gifts-copy" id="giftsCopy" aria-live="polite"></p>
+    <div class="gifts" id="gifts"></div>
+  </main>
+
+  <dialog class="gift-video" id="giftVideo" aria-labelledby="giftVideoTitle">
+    <div class="gift-video-bar"><h2 id="giftVideoTitle"></h2><button type="button" id="giftVideoClose">Cerrar</button></div>
+    <div class="gift-video-frame" id="giftVideoFrame"></div>
+  </dialog>
+</body>
+</html>
