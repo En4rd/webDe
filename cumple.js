@@ -6,6 +6,7 @@
  *   index.html?contador=10          el contador empieza a 10 segundos de terminar
  *   index.html?fecha=2026-12-23     el día del cumpleaños
  *   regalos.html?fecha=2026-12-23   los regalos ya desbloqueados
+ *   index.html?fecha=2026-12-24     el día siguiente, con todo guardado en "Nuestras celebraciones"
  */
 (function () {
     const CONFIG = {
@@ -69,8 +70,11 @@
         },
         /** Milisegundos que faltan para que termine el contador. */
         remaining: () => Math.max(0, start - now()),
-        /** Enlace a los regalos; en vista previa conserva la fecha desbloqueada. */
-        giftsUrl: () => "regalos.html" + (isPreview ? "?fecha=" + CONFIG.inicio.slice(0, 10) : ""),
+        /** Enlace a otra página de la sorpresa; en vista previa conserva la etapa desbloqueada. */
+        link(page) {
+            if (!isPreview) return page;
+            return page + "?fecha=" + (now() < end ? CONFIG.inicio : CONFIG.fin).slice(0, 10);
+        },
         /** Recuerda algo en este navegador. La vista previa no deja rastro. */
         remember(key) {
             if (isPreview) return;

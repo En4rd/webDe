@@ -27,6 +27,9 @@
 /* Tarjeta de los regalos */
 .gift-card-art{display:flex;align-items:flex-end;justify-content:center;gap:16px;background:linear-gradient(135deg,#ffe9b0,#fff5d9 55%,#fbd5d0)}
 .gift-card-art svg{width:128px;margin-bottom:12px;overflow:visible}
+.gift-card-art .cake{align-self:center;width:170px;margin:0}
+/* Fuera de la escena, el pastel se dibuja quieto y con las velas encendidas. */
+:is(.gift-card-art,.party-card-art) .cake *{animation:none}
 .gift-light{opacity:0}
 .gift-card.is-locked .gift-card-art svg{filter:saturate(.35) opacity(.6)}
 .gift-card.is-locked .card-action{color:#7d6f5c}

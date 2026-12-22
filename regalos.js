@@ -161,6 +161,13 @@
     // Quitar el reproductor es la única forma segura de detener el video.
     dialog.addEventListener("close", () => frame.replaceChildren());
 
+    // Pasado el cumpleaños se llega aquí desde "Nuestras celebraciones".
+    if (Cumple.phase() === "despues") {
+        const back = document.getElementById("backLink");
+        back.href = Cumple.link("celebraciones.html");
+        back.textContent = "← Celebraciones";
+    }
+
     fillLetter();
     sync();
     window.setInterval(sync, 500);

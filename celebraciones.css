@@ -1,0 +1,13 @@
+.party-list-page{max-width:1000px;margin:auto;padding:84px 28px 80px}
+.party-list-page h1 em{color:#c9405a}
+.party-list-page>.welcome-copy{margin-bottom:44px;font-size:16px}
+.party-list{display:grid;gap:26px}
+.party-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);overflow:hidden;background:#fffdf8;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(91,72,42,.07)}
+.party-card-art{display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#ffe9b0,#fff5d9 55%,#fbd5d0)}
+.party-card-art svg{width:min(100%,270px)}
+.party-card-body{align-self:center;padding:36px 40px}
+.party-card h2{margin-bottom:10px;font-size:34px}
+.party-date{margin-bottom:8px;font-size:14px;font-weight:700;color:#8a6426}
+.party-text{margin-bottom:24px;font-size:16px;line-height:1.7;color:#6f6558}
+.party-empty{font-size:16px;color:#6f6558}
+@media(max-width:700px){.party-list-page{padding:56px 19px 60px}.party-list-page h1{font-size:clamp(36px,10.5vw,60px)}.party-card{grid-template-columns:1fr}.party-card-art svg{width:210px}.party-card-body{padding:26px 24px 28px}.party-card h2{font-size:30px}}

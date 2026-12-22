@@ -6,6 +6,12 @@
         return `<svg viewBox="0 0 80 190" aria-hidden="true"><path d="M40 98c-9 26 10 42 0 88" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".45"/><path d="M34 101l6-9 6 9z" fill="${color}"/><path d="M40 3c21 0 35 17 35 41 0 27-22 51-35 51S5 71 5 44C5 20 19 3 40 3z" fill="${color}"/><path d="M64 26c8 24-6 52-24 69 13 0 35-24 35-51 0-8-4-14-11-18z" fill="#000" opacity=".08"/><ellipse cx="25" cy="29" rx="7" ry="13" fill="#fff" opacity=".5" transform="rotate(24 25 29)"/></svg>`;
     }
 
+    function balloons(className, count) {
+        const items = Array.from({ length: count }, (_, i) =>
+            `<span style="--i:${i}">${balloon(COLORS[i % 4])}</span>`).join("");
+        return `<div class="${className}" aria-hidden="true">${items}</div>`;
+    }
+
     function sunflower(x, y, size) {
         const petals = Array.from({ length: 14 }, (_, i) =>
             `<ellipse cx="0" cy="-15" rx="4.6" ry="10" fill="${i % 2 ? "#f5c542" : "#ffd95e"}" transform="rotate(${(i * 360) / 14})"/>`).join("");
@@ -116,5 +122,5 @@
         requestAnimationFrame(frame);
     }
 
-    window.CumpleArt = { COLORS, sunflower, balloon, cake, gift, confetti, reduceMotion };
+    window.CumpleArt = { COLORS, sunflower, balloons, cake, gift, confetti, reduceMotion };
 })();
