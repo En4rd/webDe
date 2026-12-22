@@ -7,6 +7,7 @@
  *   index.html?fecha=2026-12-23     el día del cumpleaños
  *   regalos.html?fecha=2026-12-23   los regalos ya desbloqueados
  *   index.html?fecha=2026-12-24     el día siguiente, con todo guardado en "Nuestras celebraciones"
+ *   index.html?navidad=10           el contador de Navidad empieza a 10 segundos de terminar
  */
 (function () {
     const CONFIG = {
@@ -18,6 +19,10 @@
         // El "-07:00" es la hora de Hermosillo, así termina en el mismo instante en cualquier teléfono.
         inicio: "2026-12-23T00:00:00-07:00",
         fin: "2026-12-24T00:00:00-07:00",
+
+        // Contador de Navidad (navidad.js): cuándo llega a cero y cuándo se quita del inicio.
+        navidad: "2026-12-25T00:00:00-07:00",
+        navidadFin: "2026-12-26T00:00:00-07:00",
 
         // Carta que aparece antes de los regalos y explica cómo abrirlos.
         carta: {
@@ -54,6 +59,7 @@
     const seconds = params.get("contador");
     const date = (params.get("fecha") || "").match(/^(\d{4}-\d{2}-\d{2})$/);
     if (/^\d+$/.test(seconds || "")) offset = start - Number(seconds) * 1000 - Date.now();
+    else if (/^\d+$/.test(params.get("navidad") || "")) offset = Date.parse(CONFIG.navidad) - Number(params.get("navidad")) * 1000 - Date.now();
     else if (date) offset = Date.parse(date[1] + "T12:00:00-07:00") - Date.now();
     const isPreview = Number.isFinite(offset) && offset !== 0;
     if (!isPreview) offset = 0;
@@ -63,6 +69,7 @@
     window.Cumple = {
         config: CONFIG,
         isPreview,
+        now,
         /** "antes" (contador), "fiesta" (el día) o "despues" (solo quedan los regalos). */
         phase() {
             const time = now();

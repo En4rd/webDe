@@ -5,14 +5,13 @@
  * Los textos y fechas que se editan están en cumple.js.
  */
 (function () {
-    const { Cumple, CumpleArt, CumplePastel } = window;
+    const { Cumple, CumpleArt, CumplePastel, CuentaRegresiva } = window;
     const welcome = document.querySelector(".welcome");
     const grid = document.querySelector(".space-grid");
     if (!Cumple || !CumpleArt || !CumplePastel || !welcome || !grid) return;
 
     const { balloons } = CumpleArt;
     const name = Cumple.config.nombre;
-    const UNITS = [["días", 86400], ["horas", 3600], ["minutos", 60], ["segundos", 1]];
     let phase = null;
 
     function renderCountdown() {
@@ -20,9 +19,7 @@
             <div class="fiesta-copy">
                 <p class="eyebrow"><span></span> FALTA MUY POCO</p>
                 <h1>Se acerca<br><em>tu día.</em></h1>
-                <div class="countdown" role="timer" aria-label="Tiempo que falta para tu cumpleaños">
-                    ${UNITS.map(([label]) => `<div><b data-unit="${label}">0</b><span>${label}</span></div>`).join("")}
-                </div>
+                ${CuentaRegresiva.html("Tiempo que falta para tu cumpleaños")}
                 <p class="welcome-copy">El 23 de diciembre es tu cumpleaños, ${name}. Cuando el contador llegue a cero, aquí se va a abrir algo para ti.</p>
             </div>${balloons("fiesta-balloons", 5)}`;
     }
@@ -73,17 +70,6 @@
         grid.insertBefore(card, grid.querySelector(".future-card"));
     }
 
-    function updateCountdown() {
-        let left = Math.ceil(Cumple.remaining() / 1000);
-        welcome.querySelector(".countdown").classList.toggle("is-final", left <= 10);
-        UNITS.forEach(([label, size]) => {
-            const value = String(Math.floor(left / size)).padStart(label === "días" ? 1 : 2, "0");
-            left %= size;
-            const node = welcome.querySelector(`[data-unit="${label}"]`);
-            if (node.textContent !== value) node.textContent = value;
-        });
-    }
-
     /* ───────────── Cambio de etapa ───────────── */
 
     function tick() {
@@ -103,7 +89,7 @@
                 if (wasCounting || !Cumple.remembers("pastel")) CumplePastel.open();
             }
         }
-        if (phase === "antes") updateCountdown();
+        if (phase === "antes") CuentaRegresiva.update(welcome, Cumple.remaining());
     }
 
     tick();
