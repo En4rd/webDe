@@ -1,0 +1,71 @@
+.gifts-page{max-width:860px;margin:auto;padding:104px 24px 70px;text-align:center}
+.gifts-page h1{margin-bottom:14px}
+.gifts-copy{max-width:460px;min-height:54px;margin:0 auto 74px;text-wrap:balance;font-size:16px;line-height:1.7;color:#6f6558}
+.gifts{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:clamp(14px,6vw,70px)}
+.gift{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0 0 10px;border:0;border-radius:18px;background:none;color:inherit;font-family:inherit;cursor:pointer}
+.gift:focus-visible{outline:3px solid #e0a92e;outline-offset:8px}
+.gift-art{display:block;width:100%;overflow:visible}
+.gift-lid{transform-box:fill-box;transform-origin:85% 100%}
+.gift-name{margin-top:12px;font-family:'Playfair Display',Georgia,serif;font-size:25px;color:var(--c-heading)}
+.gift-action{margin-top:6px;font-size:14px;font-weight:700;color:#b5334c}
+.gift:not(.is-open,.is-locked) .gift-art{animation:gift-wiggle 4.5s ease-in-out infinite}
+.gift:nth-child(2):not(.is-open,.is-locked) .gift-art{animation-delay:2.2s}
+.gift:not(.is-locked):hover .gift-name{color:#b5334c}
+.gift.is-locked{cursor:default}
+.gift.is-locked .gift-art{filter:saturate(.35) opacity(.6)}
+.gift.is-locked .gift-action{color:#7d6f5c}
+.gift-cuadrada .gift-lid{transform-origin:0 50%}
+.gift.is-open .gift-alargada .gift-lid{transform:translate(20%,-40%) rotate(20deg)}
+.gift.is-open .gift-cuadrada .gift-lid{transform:translateX(9px) skewY(-14deg) scaleX(-.3)}
+.gift.is-open .gift-front{opacity:0;transition:opacity .1s linear .95s}
+.gift.is-open .gift-light{opacity:.85}
+.gift.is-opening .gift-art{animation:gift-shake .65s ease-in-out}
+.gift.is-opening .gift-lid{animation:lid-off .8s cubic-bezier(.3,1.3,.5,1) .6s backwards}
+.gift.is-opening .gift-light{animation:light-on .9s ease .7s backwards}
+.gift-video{width:max-content;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:18px;overflow:hidden;background:#2c1b2e;color:#fff3d6;box-shadow:0 30px 80px rgba(44,27,46,.5)}
+.gift-video[open]{animation:video-in .45s ease}
+.gift-video::backdrop{background:rgba(44,27,46,.72)}
+.gift-video-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 10px 10px 20px}
+.gift-video-bar h2{font-size:21px;color:inherit}
+.gift-video-bar button{min-height:44px;padding:0 18px;border:0;border-radius:24px;background:rgba(255,255,255,.14);color:inherit;font:700 14px 'DM Sans',Arial,sans-serif;cursor:pointer}
+.gift-video-bar button:focus-visible{outline:3px solid #ffd15c;outline-offset:-3px}
+.gift-video-frame{width:min(calc(100vw - 24px),880px,calc((100dvh - 100px)*16/9));aspect-ratio:16/9;background:#000}
+.gift-video-frame.is-vertical{width:min(calc(100vw - 24px),calc((100dvh - 100px)*9/16));aspect-ratio:9/16}
+.gift-video-frame.is-empty{display:grid;place-items:center;width:min(calc(100vw - 24px),420px);aspect-ratio:4/3;padding:24px;background:none;font-size:17px;text-align:center}
+.gift-video-frame :is(iframe,video){display:block;width:100%;height:100%;border:0;object-fit:contain}
+.cumple-confetti{position:fixed;z-index:3}
+/* Sobre y carta */
+.gifts-page [hidden]{display:none}
+.gifts-page>section>.fiesta-link{margin-top:40px}
+.letter-stage h1{margin-bottom:56px}
+.envelope{padding:0 0 10px;border:0;border-radius:14px;background:none;font-family:inherit;cursor:pointer}
+.envelope:focus-visible{outline:3px solid #e0a92e;outline-offset:12px}
+.envelope-art{position:relative;display:block;width:min(74vw,340px);aspect-ratio:34/22;margin-bottom:26px;border-radius:10px;background:#d99a2b;filter:drop-shadow(0 14px 20px rgba(150,100,30,.2))}
+.envelope-art i{position:absolute;font-style:normal}
+.envelope-paper{inset:8% 6% 10%;border-radius:5px;background:#fffdf6;transition:transform .7s ease .5s}
+.envelope-front{inset:0;background:center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 220' preserveAspectRatio='none'%3E%3Cpath d='M0 6q0-6 6-3l164 122L334 3q6-3 6 3v204q0 10-10 10H10q-10 0-10-10z' fill='%23f3bd3a'/%3E%3C/svg%3E")}
+.envelope-flap{inset:0 0 36%;background:#ffd267;border-radius:10px 10px 0 0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .45s ease}
+.envelope-seal{left:50%;top:60%;display:grid;place-items:center;width:58px;height:58px;margin:-29px;border-radius:50%;background:#c9405a;font-size:28px;transition:opacity .2s}
+.envelope:hover .envelope-seal{transform:scale(1.07)}
+.envelope-art{transition:transform .45s ease}.envelope.is-open .envelope-art{transform:translateY(96px)}
+.envelope.is-open .gift-action{visibility:hidden}
+.envelope.is-open .envelope-seal{opacity:0}
+.envelope.is-open .envelope-flap{transform:scaleY(-1);z-index:-1}
+.envelope.is-open .envelope-paper{transform:translateY(-46%)}
+/* Hoja rayada: cada renglón mide --row y todo el texto se acomoda a ese paso. */
+.letter{--row:36px;max-width:600px;margin:auto;outline:0;animation:video-in .5s ease}
+.letter-paper{position:relative;margin-bottom:38px;padding:calc(var(--row)*2) clamp(26px,8vw,64px);text-align:left;transform:rotate(-.7deg);font:500 26px/var(--row) Caveat,'Segoe Print','Bradley Hand',cursive;color:#34406b;
+background:linear-gradient(rgba(120,90,40,0) 33%,rgba(120,90,40,.09) 33.200%,rgba(255,255,255,.5) 33.600%,rgba(255,255,255,0) 35%),linear-gradient(rgba(120,90,40,0) 66%,rgba(120,90,40,.09) 66.200%,rgba(255,255,255,.5) 66.600%,rgba(255,255,255,0) 68%),repeating-linear-gradient(transparent 0 calc(var(--row) - 1px),rgba(110,130,170,.25) calc(var(--row) - 1px) var(--row)) 0 -5px,#fffaea;
+box-shadow:0 1px 2px rgba(120,80,20,.2),0 22px 46px rgba(150,100,30,.2)}
+.letter-paper p{margin:0}
+.letter-paper .letter-date{margin-bottom:var(--row);text-align:right}
+.letter-paper .letter-text{text-indent:1.6em}
+.letter-paper .letter-bye{margin-top:var(--row)}
+.letter-paper .letter-signature{font-size:38px;font-weight:600}
+.letter-flowers{position:absolute;right:clamp(14px,5vw,40px);bottom:14px;width:118px;transform:rotate(8deg)}
+@keyframes gift-wiggle{0%,86%,100%{transform:none}89%{transform:rotate(-3deg)}92%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}98%{transform:rotate(1deg)}}
+@keyframes gift-shake{20%{transform:rotate(-5deg)}40%{transform:rotate(5deg) scale(1.03)}60%{transform:rotate(-5deg) scale(1.05)}80%{transform:rotate(4deg) scale(1.04)}}
+@keyframes lid-off{from{transform:none}}
+@keyframes light-on{from{opacity:0}}
+@keyframes video-in{from{opacity:0;transform:scale(.85)}}
+@media(max-width:650px){.letter{--row:33px}.letter-paper{font-size:24px}.letter-flowers{width:98px}.gifts-page{padding:82px 18px 50px}.gift-name{font-size:21px}}
