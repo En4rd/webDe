@@ -1174,3 +1174,60 @@ body.love-route-open { overflow: hidden; }
     .message p { margin-bottom: .3rem; font-size: .84rem; line-height: 1.5; }
     .message span { margin-top: .3rem; font-size: .95rem; }
 }
+
+/* ───── Campo nevado de Navidad (los días en que nieva: "navidad" en fechas-especiales.js) ───── */
+.garden.special-navidad { --snow: #fbfdff; --snow-mid: #e3eef8; --snow-low: #c4d8ea; --leaf: #2f6b42; --pines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 80'%3E%3Cpath d='M34 47.3L47.8 74.0H20.2z' fill='%234f8069'/%3E%3Cpath d='M34 47.3L42.6 63.9q-4.1 -2.8 -7.6 1.4t-9.5 -1.4z' fill='%23f4faff'/%3E%3Cpath d='M34 37.2L45.0 60.2H23.0z' fill='%234f8069'/%3E%3Cpath d='M34 37.2L40.8 51.5q-3.3 -2.8 -6.1 1.4t-7.6 -1.4z' fill='%23f4faff'/%3E%3Cpath d='M34 28.0L42.0 47.3H26.0z' fill='%234f8069'/%3E%3Cpath d='M34 28.0L39.0 40.0q-2.4 -2.8 -4.4 1.4t-5.5 -1.4z' fill='%23f4faff'/%3E%3Cpath d='M66 36.9L85.2 74.0H46.8z' fill='%234f8069'/%3E%3Cpath d='M66 36.9L77.9 59.9q-5.8 -3.8 -10.6 1.9t-13.2 -1.9z' fill='%23f4faff'/%3E%3Cpath d='M66 22.8L81.4 54.8H50.6z' fill='%234f8069'/%3E%3Cpath d='M66 22.8L75.5 42.6q-4.6 -3.8 -8.4 1.9t-10.6 -1.9z' fill='%23f4faff'/%3E%3Cpath d='M66 10.0L77.1 36.9H54.9z' fill='%234f8069'/%3E%3Cpath d='M66 10.0L72.9 26.7q-3.3 -3.8 -6.1 1.9t-7.7 -1.9z' fill='%23f4faff'/%3E%3Cpath d='M96 50.8L108.0 74.0H84.0z' fill='%234f8069'/%3E%3Cpath d='M96 50.8L103.4 65.2q-3.6 -2.4 -6.6 1.2t-8.3 -1.2z' fill='%23f4faff'/%3E%3Cpath d='M96 42.0L105.6 62.0H86.4z' fill='%234f8069'/%3E%3Cpath d='M96 42.0L102.0 54.4q-2.9 -2.4 -5.3 1.2t-6.6 -1.2z' fill='%23f4faff'/%3E%3Cpath d='M96 34.0L103.0 50.8H89.0z' fill='%234f8069'/%3E%3Cpath d='M96 34.0L100.3 44.4q-2.1 -2.4 -3.8 1.2t-4.8 -1.2z' fill='%23f4faff'/%3E%3Cpath d='M190 43.8L205.6 74.0H174.4z' fill='%234f8069'/%3E%3Cpath d='M190 43.8L199.7 62.5q-4.7 -3.1 -8.6 1.6t-10.8 -1.6z' fill='%23f4faff'/%3E%3Cpath d='M190 32.4L202.5 58.4H177.5z' fill='%234f8069'/%3E%3Cpath d='M190 32.4L197.7 48.5q-3.7 -3.1 -6.9 1.6t-8.6 -1.6z' fill='%23f4faff'/%3E%3Cpath d='M190 22.0L199.0 43.8H181.0z' fill='%234f8069'/%3E%3Cpath d='M190 22.0L195.6 35.5q-2.7 -3.1 -5.0 1.6t-6.2 -1.6z' fill='%23f4faff'/%3E%3Cpath d='M222 54.3L232.2 74.0H211.8z' fill='%234f8069'/%3E%3Cpath d='M222 54.3L228.3 66.5q-3.1 -2.0 -5.6 1.0t-7.0 -1.0z' fill='%23f4faff'/%3E%3Cpath d='M222 46.8L230.2 63.8H213.8z' fill='%234f8069'/%3E%3Cpath d='M222 46.8L227.1 57.3q-2.4 -2.0 -4.5 1.0t-5.6 -1.0z' fill='%23f4faff'/%3E%3Cpath d='M222 40.0L227.9 54.3H216.1z' fill='%234f8069'/%3E%3Cpath d='M222 40.0L225.7 48.9q-1.8 -2.0 -3.3 1.0t-4.1 -1.0z' fill='%23f4faff'/%3E%3Cpath d='M330 48.5L343.2 74.0H316.8z' fill='%234f8069'/%3E%3Cpath d='M330 48.5L338.2 64.3q-4.0 -2.6 -7.3 1.3t-9.1 -1.3z' fill='%23f4faff'/%3E%3Cpath d='M330 38.8L340.6 60.8H319.4z' fill='%234f8069'/%3E%3Cpath d='M330 38.8L336.5 52.4q-3.2 -2.6 -5.8 1.3t-7.3 -1.3z' fill='%23f4faff'/%3E%3Cpath d='M330 30.0L337.7 48.5H322.3z' fill='%234f8069'/%3E%3Cpath d='M330 30.0L334.7 41.5q-2.3 -2.6 -4.2 1.3t-5.3 -1.3z' fill='%23f4faff'/%3E%3Cpath d='M362 33.4L383.0 74.0H341.0z' fill='%234f8069'/%3E%3Cpath d='M362 33.4L375.0 58.6q-6.3 -4.2 -11.6 2.1t-14.5 -2.1z' fill='%23f4faff'/%3E%3Cpath d='M362 18.0L378.8 53.0H345.2z' fill='%234f8069'/%3E%3Cpath d='M362 18.0L372.4 39.7q-5.0 -4.2 -9.2 2.1t-11.6 -2.1z' fill='%23f4faff'/%3E%3Cpath d='M362 4.0L374.2 33.4H349.8z' fill='%234f8069'/%3E%3Cpath d='M362 4.0L369.6 22.2q-3.7 -4.2 -6.7 2.1t-8.4 -2.1z' fill='%23f4faff'/%3E%3Cpath d='M396 45.0L411.0 74.0H381.0z' fill='%234f8069'/%3E%3Cpath d='M396 45.0L405.3 63.0q-4.5 -3.0 -8.2 1.5t-10.3 -1.5z' fill='%23f4faff'/%3E%3Cpath d='M396 34.0L408.0 59.0H384.0z' fill='%234f8069'/%3E%3Cpath d='M396 34.0L403.4 49.5q-3.6 -3.0 -6.6 1.5t-8.3 -1.5z' fill='%23f4faff'/%3E%3Cpath d='M396 24.0L404.7 45.0H387.3z' fill='%234f8069'/%3E%3Cpath d='M396 24.0L401.4 37.0q-2.6 -3.0 -4.8 1.5t-6.0 -1.5z' fill='%23f4faff'/%3E%3Cpath d='M428 53.1L438.8 74.0H417.2z' fill='%234f8069'/%3E%3Cpath d='M428 53.1L434.7 66.1q-3.2 -2.2 -5.9 1.1t-7.5 -1.1z' fill='%23f4faff'/%3E%3Cpath d='M428 45.2L436.6 63.2H419.4z' fill='%234f8069'/%3E%3Cpath d='M428 45.2L433.4 56.4q-2.6 -2.2 -4.8 1.1t-6.0 -1.1z' fill='%23f4faff'/%3E%3Cpath d='M428 38.0L434.3 53.1H421.7z' fill='%234f8069'/%3E%3Cpath d='M428 38.0L431.9 47.4q-1.9 -2.2 -3.4 1.1t-4.3 -1.1z' fill='%23f4faff'/%3E%3C/svg%3E"); }
+.garden.special-navidad.night-mode { --snow: #b9c8e6; --snow-mid: #7f93c0; --snow-low: #4a5d8e; --leaf: #1d4a35; --pines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 80'%3E%3Cpath d='M34 47.3L47.8 74.0H20.2z' fill='%231f3b45'/%3E%3Cpath d='M34 47.3L42.6 63.9q-4.1 -2.8 -7.6 1.4t-9.5 -1.4z' fill='%239db0d6'/%3E%3Cpath d='M34 37.2L45.0 60.2H23.0z' fill='%231f3b45'/%3E%3Cpath d='M34 37.2L40.8 51.5q-3.3 -2.8 -6.1 1.4t-7.6 -1.4z' fill='%239db0d6'/%3E%3Cpath d='M34 28.0L42.0 47.3H26.0z' fill='%231f3b45'/%3E%3Cpath d='M34 28.0L39.0 40.0q-2.4 -2.8 -4.4 1.4t-5.5 -1.4z' fill='%239db0d6'/%3E%3Cpath d='M66 36.9L85.2 74.0H46.8z' fill='%231f3b45'/%3E%3Cpath d='M66 36.9L77.9 59.9q-5.8 -3.8 -10.6 1.9t-13.2 -1.9z' fill='%239db0d6'/%3E%3Cpath d='M66 22.8L81.4 54.8H50.6z' fill='%231f3b45'/%3E%3Cpath d='M66 22.8L75.5 42.6q-4.6 -3.8 -8.4 1.9t-10.6 -1.9z' fill='%239db0d6'/%3E%3Cpath d='M66 10.0L77.1 36.9H54.9z' fill='%231f3b45'/%3E%3Cpath d='M66 10.0L72.9 26.7q-3.3 -3.8 -6.1 1.9t-7.7 -1.9z' fill='%239db0d6'/%3E%3Cpath d='M96 50.8L108.0 74.0H84.0z' fill='%231f3b45'/%3E%3Cpath d='M96 50.8L103.4 65.2q-3.6 -2.4 -6.6 1.2t-8.3 -1.2z' fill='%239db0d6'/%3E%3Cpath d='M96 42.0L105.6 62.0H86.4z' fill='%231f3b45'/%3E%3Cpath d='M96 42.0L102.0 54.4q-2.9 -2.4 -5.3 1.2t-6.6 -1.2z' fill='%239db0d6'/%3E%3Cpath d='M96 34.0L103.0 50.8H89.0z' fill='%231f3b45'/%3E%3Cpath d='M96 34.0L100.3 44.4q-2.1 -2.4 -3.8 1.2t-4.8 -1.2z' fill='%239db0d6'/%3E%3Cpath d='M190 43.8L205.6 74.0H174.4z' fill='%231f3b45'/%3E%3Cpath d='M190 43.8L199.7 62.5q-4.7 -3.1 -8.6 1.6t-10.8 -1.6z' fill='%239db0d6'/%3E%3Cpath d='M190 32.4L202.5 58.4H177.5z' fill='%231f3b45'/%3E%3Cpath d='M190 32.4L197.7 48.5q-3.7 -3.1 -6.9 1.6t-8.6 -1.6z' fill='%239db0d6'/%3E%3Cpath d='M190 22.0L199.0 43.8H181.0z' fill='%231f3b45'/%3E%3Cpath d='M190 22.0L195.6 35.5q-2.7 -3.1 -5.0 1.6t-6.2 -1.6z' fill='%239db0d6'/%3E%3Cpath d='M222 54.3L232.2 74.0H211.8z' fill='%231f3b45'/%3E%3Cpath d='M222 54.3L228.3 66.5q-3.1 -2.0 -5.6 1.0t-7.0 -1.0z' fill='%239db0d6'/%3E%3Cpath d='M222 46.8L230.2 63.8H213.8z' fill='%231f3b45'/%3E%3Cpath d='M222 46.8L227.1 57.3q-2.4 -2.0 -4.5 1.0t-5.6 -1.0z' fill='%239db0d6'/%3E%3Cpath d='M222 40.0L227.9 54.3H216.1z' fill='%231f3b45'/%3E%3Cpath d='M222 40.0L225.7 48.9q-1.8 -2.0 -3.3 1.0t-4.1 -1.0z' fill='%239db0d6'/%3E%3Cpath d='M330 48.5L343.2 74.0H316.8z' fill='%231f3b45'/%3E%3Cpath d='M330 48.5L338.2 64.3q-4.0 -2.6 -7.3 1.3t-9.1 -1.3z' fill='%239db0d6'/%3E%3Cpath d='M330 38.8L340.6 60.8H319.4z' fill='%231f3b45'/%3E%3Cpath d='M330 38.8L336.5 52.4q-3.2 -2.6 -5.8 1.3t-7.3 -1.3z' fill='%239db0d6'/%3E%3Cpath d='M330 30.0L337.7 48.5H322.3z' fill='%231f3b45'/%3E%3Cpath d='M330 30.0L334.7 41.5q-2.3 -2.6 -4.2 1.3t-5.3 -1.3z' fill='%239db0d6'/%3E%3Cpath d='M362 33.4L383.0 74.0H341.0z' fill='%231f3b45'/%3E%3Cpath d='M362 33.4L375.0 58.6q-6.3 -4.2 -11.6 2.1t-14.5 -2.1z' fill='%239db0d6'/%3E%3Cpath d='M362 18.0L378.8 53.0H345.2z' fill='%231f3b45'/%3E%3Cpath d='M362 18.0L372.4 39.7q-5.0 -4.2 -9.2 2.1t-11.6 -2.1z' fill='%239db0d6'/%3E%3Cpath d='M362 4.0L374.2 33.4H349.8z' fill='%231f3b45'/%3E%3Cpath d='M362 4.0L369.6 22.2q-3.7 -4.2 -6.7 2.1t-8.4 -2.1z' fill='%239db0d6'/%3E%3Cpath d='M396 45.0L411.0 74.0H381.0z' fill='%231f3b45'/%3E%3Cpath d='M396 45.0L405.3 63.0q-4.5 -3.0 -8.2 1.5t-10.3 -1.5z' fill='%239db0d6'/%3E%3Cpath d='M396 34.0L408.0 59.0H384.0z' fill='%231f3b45'/%3E%3Cpath d='M396 34.0L403.4 49.5q-3.6 -3.0 -6.6 1.5t-8.3 -1.5z' fill='%239db0d6'/%3E%3Cpath d='M396 24.0L404.7 45.0H387.3z' fill='%231f3b45'/%3E%3Cpath d='M396 24.0L401.4 37.0q-2.6 -3.0 -4.8 1.5t-6.0 -1.5z' fill='%239db0d6'/%3E%3Cpath d='M428 53.1L438.8 74.0H417.2z' fill='%231f3b45'/%3E%3Cpath d='M428 53.1L434.7 66.1q-3.2 -2.2 -5.9 1.1t-7.5 -1.1z' fill='%239db0d6'/%3E%3Cpath d='M428 45.2L436.6 63.2H419.4z' fill='%231f3b45'/%3E%3Cpath d='M428 45.2L433.4 56.4q-2.6 -2.2 -4.8 1.1t-6.0 -1.1z' fill='%239db0d6'/%3E%3Cpath d='M428 38.0L434.3 53.1H421.7z' fill='%231f3b45'/%3E%3Cpath d='M428 38.0L431.9 47.4q-1.9 -2.2 -3.4 1.1t-4.3 -1.1z' fill='%239db0d6'/%3E%3C/svg%3E"); }
+.garden.special-navidad .field,
+.garden.special-navidad.night-mode .field {
+    background:
+        radial-gradient(ellipse 46% 62% at 16% 74%, var(--snow) 0 55%, transparent 100%),
+        radial-gradient(ellipse 50% 58% at 82% 70%, var(--snow) 0 50%, transparent 100%),
+        linear-gradient(to bottom, var(--snow) 0%, var(--snow-mid) 45%, var(--snow-low) 100%);
+}
+/* Pinos en el horizonte, detrás de los girasoles. */
+.garden.special-navidad .field::before {
+    right: 0;
+    bottom: calc(100% - 14px);
+    left: 0;
+    z-index: 0;
+    height: 80px;
+    border-radius: 0;
+    background: var(--pines) repeat-x 50% 100% / 520px 80px;
+    filter: none;
+}
+/* Montículo del frente: los tallos salen de la nieve. */
+.garden.special-navidad .field::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    height: 34%;
+    background:
+        radial-gradient(ellipse 34% 100% at 14% 100%, var(--snow) 0 99%, transparent 100%),
+        radial-gradient(ellipse 40% 74% at 50% 100%, var(--snow-mid) 0 99%, transparent 100%),
+        radial-gradient(ellipse 36% 96% at 88% 100%, var(--snow) 0 99%, transparent 100%),
+        linear-gradient(to top, var(--snow-mid) 46%, transparent 46%);
+    content: "";
+    pointer-events: none;
+}
+/* Menos girasoles para que se vea la nieve; los de cada mes juntos se quedan todos. */
+.garden.special-navidad .flower:not(.is-milestone):nth-child(3n),
+.garden.special-navidad .flower:not(.is-milestone):nth-child(3n + 1) { display: none; }
+.garden.special-navidad .flower-leaf { background: linear-gradient(to bottom, var(--snow) 40%, var(--leaf) 50%); opacity: 1; }
+.garden.special-navidad .flower-leaf.right { background: linear-gradient(to top, var(--snow) 40%, var(--leaf) 50%); }
+.garden.special-navidad .flower-head::after {
+    position: absolute;
+    top: -.55rem;
+    left: 1.15rem;
+    width: 3.45rem;
+    height: 1.35rem;
+    border-radius: 50% 50% 42% 58% / 88% 88% 26% 34%;
+    background: var(--snow);
+    box-shadow: inset 0 -.3rem .25rem -.12rem var(--snow-mid);
+    transform: rotate(-3deg);
+    content: "";
+}
+.garden.special-navidad .insects,
+.garden.special-navidad .petals { display: none; }
