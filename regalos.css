@@ -25,8 +25,10 @@
 .gift-video{width:max-content;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:18px;overflow:hidden;background:#2c1b2e;color:#fff3d6;box-shadow:0 30px 80px rgba(44,27,46,.5)}
 .gift-video[open]{animation:video-in .45s ease}
 .gift-video::backdrop{background:rgba(44,27,46,.72)}
-.gift-video-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 10px 10px 20px}
-.gift-video-bar h2{font-size:21px;color:inherit}
+.gift-video-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 20px}
+.gift-video-bar h2{font-size:21px;white-space:nowrap;color:inherit}
+.gift-video-bar a{margin-left:auto;padding:12px 0;font-size:13px;color:#ffe3a0;text-underline-offset:4px}
+.gift-video-bar [hidden]{display:none}
 .gift-video-bar button{min-height:44px;padding:0 18px;border:0;border-radius:24px;background:rgba(255,255,255,.14);color:inherit;font:700 14px 'DM Sans',Arial,sans-serif;cursor:pointer}
 .gift-video-bar button:focus-visible{outline:3px solid #ffd15c;outline-offset:-3px}
 .gift-video-frame{width:min(calc(100vw - 24px),880px,calc((100dvh - 100px)*16/9));aspect-ratio:16/9;background:#000}

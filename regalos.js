@@ -99,6 +99,10 @@
         const gift = gifts[index];
         const player = createPlayer(gift.video);
         title.textContent = gift.titulo;
+        // Respaldo por si el reproductor de Drive o YouTube no carga dentro de la página.
+        const link = document.getElementById("giftVideoLink");
+        link.hidden = !(player instanceof HTMLIFrameElement);
+        if (!link.hidden) link.href = gift.video;
         frame.className = "gift-video-frame" + (gift.vertical ? " is-vertical" : "") + (player ? "" : " is-empty");
         if (player) {
             player.title = "Video de " + gift.titulo;
