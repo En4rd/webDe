@@ -891,6 +891,7 @@ body.love-route-open { overflow: hidden; }
 
 /* ───── Fechas especiales (fechas-especiales.js + jardin-fechas.js) ───── */
 .intro.is-special h1 { filter: drop-shadow(0 6px 18px rgba(255, 170, 190, .55)); }
+.garden-fireworks { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 .celebration { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
 .celebration-piece { position: absolute; top: -40px; display: block; line-height: 1; will-change: transform; }
 .celebration-corazones .celebration-piece { animation: celebrate-fall linear forwards; text-shadow: 0 2px 8px rgba(255, 255, 255, .5); }
