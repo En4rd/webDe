@@ -44,8 +44,8 @@
         //        como el regalo de verdad, para que sepa cuál es cuál.
         // papel y liston: colores del regalo.
         regalos: [
-            { titulo: "Regalo 1", forma: "cuadrada", papel: "#f3bd3a", liston: "#d9546a", video: "", vertical: true },
-            { titulo: "Regalo 2", forma: "alargada", papel: "#e98a8f", liston: "#fff3d0", video: "", vertical: true }
+            { titulo: "Regalo 1", forma: "cuadrada", papel: "#f3bd3a", liston: "#d9546a", video: "https://drive.google.com/file/d/1z31BpCHvqWUTJKS5oLjFTvFQqgFZCcME/view", vertical: true },
+            { titulo: "Regalo 2", forma: "alargada", papel: "#e98a8f", liston: "#fff3d0", video: "https://drive.google.com/file/d/1MDp70KHmqhRq6tXCfP-9uWN8btHk00MN/view", vertical: true }
         ]
     };
 
