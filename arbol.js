@@ -348,7 +348,7 @@
 
     // Pasada la Navidad se llega aquí desde "Nuestras celebraciones".
     if (Cumple.now() >= Date.parse(Cumple.config.navidadFin)) {
-        byId("backLink").href = Cumple.link("celebraciones.html");
+        byId("backLink").href = "celebraciones.html" + (Cumple.isPreview ? window.location.search : "");
         byId("backLink").textContent = "← Celebraciones";
     }
 
