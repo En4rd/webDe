@@ -29,22 +29,9 @@
     /* ───────────── Carta ───────────── */
 
     function fillLetter() {
-        const text = Cumple.config.carta;
-        const add = (parent, tag, content) => {
-            const node = document.createElement(tag);
-            node.textContent = content || "";
-            parent.appendChild(node);
-            return node;
-        };
-        const paper = add(letter, "article");
-        paper.className = "letter-paper";
-        paper.innerHTML = `<svg class="letter-flowers" viewBox="0 0 120 120" aria-hidden="true"><path d="M44 44q22 26 22 72M80 74q-12 14-14 42" fill="none" stroke="#7f9a63" stroke-width="3" stroke-linecap="round"/><path d="M64 92q-20-2-24-16 20-2 24 16z" fill="#8fab72"/>${CumpleArt.sunflower(42, 40, 1.35)}${CumpleArt.sunflower(84, 66, .95)}</svg>`;
-        add(paper, "p", text.fecha).className = "letter-date";
-        add(paper, "p", text.saludo);
-        text.parrafos.forEach((paragraph) => add(paper, "p", paragraph).className = "letter-text");
-        add(paper, "p", text.despedida).className = "letter-bye";
-        add(paper, "p", text.firma).className = "letter-signature";
-        const next = add(letter, "button", "Ver mis regalos");
+        letter.appendChild(CumpleArt.letterPaper(Cumple.config.carta));
+        const next = letter.appendChild(document.createElement("button"));
+        next.textContent = "Ver mis regalos";
         next.type = "button";
         next.className = "fiesta-button";
         next.addEventListener("click", () => {

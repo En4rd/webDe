@@ -8,6 +8,7 @@
  *   regalos.html?fecha=2026-12-23   los regalos ya desbloqueados
  *   index.html?fecha=2026-12-24     el día siguiente, con todo guardado en "Nuestras celebraciones"
  *   index.html?navidad=10           el contador de Navidad empieza a 10 segundos de terminar
+ *   arbol.html?fecha=2026-12-25     la carta y el árbol de Navidad, como si fuera la primera vez
  *   index.html?anio=10              el contador de Año Nuevo empieza a 10 segundos de terminar
  */
 (function () {
@@ -40,6 +41,39 @@
             ],
             despedida: "Con todo mi amor,",
             firma: "Carlos"
+        },
+
+        // Árbol de nuestra primera Navidad (arbol.html): primero la carta y después el árbol.
+        // Se puede abrir cuando el contador de Navidad llega a cero.
+        arbol: {
+            carta: {
+                fecha: "Navidad de 2026",
+                saludo: "Mi amor:",
+                parrafos: [
+                    "Esta es nuestra primera Navidad juntos, y quería que tuviera su propio árbol.",
+                    "Lo que vas a ver ahora es eso: el árbol de nuestra primera Navidad. En cada esfera guardé un vale: un regalito mío que puedes cobrar cuando tú quieras. Tócalas una por una, sin prisa.",
+                    "Cuando las hayas abierto todas, mira hasta arriba: la punta se va a encender para ti.",
+                    "Ojalá sea el primero de muchos árboles."
+                ],
+                despedida: "Con todo mi amor,",
+                firma: "Carlos"
+            },
+            // Un vale por esfera (hasta 8). El texto va después de "Vale por"; el icono se queda en la esfera ya abierta.
+            vales: [
+                { icono: "🍽️", texto: "una cena donde tú elijas" },
+                { icono: "🎬", texto: "una noche de películas, tú escoges todas" },
+                { icono: "🤗", texto: "un abrazo sin límite de tiempo" },
+                { icono: "🍳", texto: "un desayuno hecho por mí" },
+                { icono: "🌹", texto: "una cita sorpresa" },
+                { icono: "😄", texto: "un “tienes razón”, sin discutir" },
+                { icono: "⭐", texto: "un deseo, el que tú quieras" }
+            ],
+            valeNota: "No vence nunca. Enséñamelo cuando lo quieras cobrar.",
+            // La punta del árbol, que se enciende al abrir todas las esferas.
+            punta: {
+                titulo: "Feliz Navidad, mi girasol",
+                texto: "En la punta de otros árboles va una estrella. En el nuestro va un girasol, porque la luz de mi vida eres tú."
+            }
         },
 
         // video: enlace de Google Drive (compartido como "Cualquier persona con el enlace"),
