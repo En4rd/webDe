@@ -122,5 +122,32 @@
         requestAnimationFrame(frame);
     }
 
-    window.CumpleArt = { COLORS, sunflower, balloons, cake, gift, confetti, reduceMotion };
+    /** Arbolito para la tarjeta de "Nuestras celebraciones" (el grande se dibuja en arbol.js). */
+    function tree() {
+        const balls = [[150, 92, "#e0a92e"], [176, 128, "#c9405a"], [128, 146, "#f3dfb0"], [160, 186, "#c9405a"], [204, 200, "#e0a92e"], [108, 212, "#e0a92e"], [144, 246, "#f3dfb0"], [190, 256, "#c9405a"]];
+        return `<svg viewBox="0 0 300 330" aria-hidden="true"><ellipse cx="150" cy="306" rx="92" ry="11" fill="#5b4636" opacity=".13"/><path d="M138 268h24v36h-24z" fill="#7a5236"/>
+            <path d="M150 128l92 144q-92 26-184 0z" fill="#25573f"/><path d="M150 82l72 122q-72 22-144 0z" fill="#2f6b4f"/><path d="M150 38l52 100q-52 18-104 0z" fill="#3d7f5f"/>
+            ${balls.map(([x, y, color]) => `<circle cx="${x}" cy="${y}" r="9" fill="${color}"/>`).join("")}${sunflower(150, 36, 1.1)}</svg>`;
+    }
+
+    /** Hoja de una carta con los textos de cumple.js: fecha, saludo, párrafos, despedida y firma. */
+    function letterPaper(text) {
+        const paper = document.createElement("article");
+        paper.className = "letter-paper";
+        paper.innerHTML = `<svg class="letter-flowers" viewBox="0 0 120 120" aria-hidden="true"><path d="M44 44q22 26 22 72M80 74q-12 14-14 42" fill="none" stroke="#7f9a63" stroke-width="3" stroke-linecap="round"/><path d="M64 92q-20-2-24-16 20-2 24 16z" fill="#8fab72"/>${sunflower(42, 40, 1.35)}${sunflower(84, 66, .95)}</svg>`;
+        const add = (content, className) => {
+            const node = document.createElement("p");
+            node.className = className;
+            node.textContent = content || "";
+            paper.appendChild(node);
+        };
+        add(text.fecha, "letter-date");
+        add(text.saludo, "letter-hello");
+        text.parrafos.forEach((paragraph) => add(paragraph, "letter-text"));
+        add(text.despedida, "letter-bye");
+        add(text.firma, "letter-signature");
+        return paper;
+    }
+
+    window.CumpleArt = { COLORS, letterPaper, tree, sunflower, balloons, cake, gift, confetti, reduceMotion };
 })();

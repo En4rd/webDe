@@ -1,8 +1,8 @@
 /*
  * Contador de Navidad. Convive con el del cumpleaños:
  *   hasta el 23   una franja discreta debajo del cumpleaños, que sigue siendo lo principal
- *   el 24         ocupa la portada del inicio
- *   el 25         la portada dice "Feliz Navidad" y lleva al jardín, donde está nevando
+ *   el 24         ocupa la portada del inicio y lleva a la carta y el árbol (arbol.html)
+ *   el 25         la portada dice "Feliz Navidad", con los mismos enlaces
  *   desde el 26   el inicio vuelve a la normalidad
  * Las fechas se editan en cumple.js.
  */
@@ -50,15 +50,15 @@
             ? `<div class="fiesta-copy">
                 <p class="eyebrow"><span></span> 25 DE DICIEMBRE</p>
                 <h1>¡Feliz Navidad,<br><em>${Cumple.config.apodo}!</em></h1>
-                <p class="welcome-copy">Nuestra primera Navidad en este universo. En el jardín está nevando.</p>
-                <div class="fiesta-actions"><a class="fiesta-button" href="jardin.html${preview}">Ver nevar en el jardín</a></div>
+                <p class="welcome-copy">Es nuestra primera Navidad juntos, y tengo algo que enseñarte. Empieza con una carta.</p>
+                <div class="fiesta-actions"><a class="fiesta-button" href="arbol.html${preview}">Abrir la carta</a><a class="fiesta-link" href="jardin.html${preview}">Ver nevar en el jardín</a></div>
             </div>${ornaments()}`
             : `<div class="fiesta-copy">
                 <p class="eyebrow"><span></span> HOY ES NOCHEBUENA</p>
                 <h1>Ya casi es<br><em>Navidad.</em></h1>
                 ${CuentaRegresiva.html(LABEL)}
-                <p class="welcome-copy">Falta muy poquito para el 25. Mientras tanto, en el jardín ya empezó a nevar.</p>
-                <div class="fiesta-actions"><a class="fiesta-button" href="jardin.html${preview}">Ver nevar en el jardín</a></div>
+                <p class="welcome-copy">Falta muy poquito para el 25. Mientras tanto, te dejé una carta.</p>
+                <div class="fiesta-actions"><a class="fiesta-button" href="arbol.html${preview}">Abrir la carta</a><a class="fiesta-link" href="jardin.html${preview}">Ver nevar en el jardín</a></div>
             </div>${ornaments()}`;
     }
 

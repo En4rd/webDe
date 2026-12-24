@@ -8,6 +8,7 @@
  *   regalos.html?fecha=2026-12-23   los regalos ya desbloqueados
  *   index.html?fecha=2026-12-24     el día siguiente, con todo guardado en "Nuestras celebraciones"
  *   index.html?navidad=10           el contador de Navidad empieza a 10 segundos de terminar
+ *   arbol.html?fecha=2026-12-24     la carta y el árbol de Navidad, como si fuera la primera vez
  *   index.html?anio=10              el contador de Año Nuevo empieza a 10 segundos de terminar
  */
 (function () {
@@ -40,6 +41,38 @@
             ],
             despedida: "Con todo mi amor,",
             firma: "Carlos"
+        },
+
+        // Árbol de nuestra primera Navidad (arbol.html): primero la carta y después el árbol.
+        arbol: {
+            carta: {
+                fecha: "Navidad de 2026",
+                saludo: "Mi amor:",
+                parrafos: [
+                    "Esta es nuestra primera Navidad juntos, y quería que tuviera su propio árbol.",
+                    "Lo que vas a ver ahora es eso: el árbol de nuestra primera Navidad. En cada esfera guardé un pedacito de nosotros. Tócalas una por una, sin prisa.",
+                    "Cuando las hayas abierto todas, mira hasta arriba: la punta se va a encender para ti.",
+                    "Ojalá sea el primero de muchos árboles."
+                ],
+                despedida: "Con todo mi amor,",
+                firma: "Carlos"
+            },
+            // Una esfera por cada frase (hasta 8). La foto sale sola de los álbumes de Drive;
+            // para elegirla, agrega foto: "enlace de Drive" (compartido como "Cualquier persona con el enlace").
+            esferas: [
+                { frase: "Mi parte favorita de este año eres tú." },
+                { frase: "Contigo hasta los días normales se vuelven recuerdos." },
+                { frase: "Gracias por cada risa que me has regalado." },
+                { frase: "Me gusta quien soy cuando estoy contigo." },
+                { frase: "Volvería a vivir este día contigo, una y otra vez." },
+                { frase: "Guardo este momento entre mis favoritos." },
+                { frase: "Y todavía nos falta tanto por vivir." }
+            ],
+            // La punta del árbol, que se enciende al abrir todas las esferas.
+            punta: {
+                titulo: "Feliz Navidad, mi girasol",
+                texto: "En la punta de otros árboles va una estrella. En el nuestro va un girasol, porque la luz de mi vida eres tú."
+            }
         },
 
         // video: enlace de Google Drive (compartido como "Cualquier persona con el enlace"),
