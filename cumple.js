@@ -51,24 +51,24 @@
                 saludo: "Mi amor:",
                 parrafos: [
                     "Esta es nuestra primera Navidad juntos, y quería que tuviera su propio árbol.",
-                    "Lo que vas a ver ahora es eso: el árbol de nuestra primera Navidad. En cada esfera guardé un pedacito de nosotros. Tócalas una por una, sin prisa.",
+                    "Lo que vas a ver ahora es eso: el árbol de nuestra primera Navidad. En cada esfera guardé un vale: un regalito mío que puedes cobrar cuando tú quieras. Tócalas una por una, sin prisa.",
                     "Cuando las hayas abierto todas, mira hasta arriba: la punta se va a encender para ti.",
                     "Ojalá sea el primero de muchos árboles."
                 ],
                 despedida: "Con todo mi amor,",
                 firma: "Carlos"
             },
-            // Una esfera por cada frase (hasta 8). La foto sale sola de los álbumes de Drive;
-            // para elegirla, agrega foto: "enlace de Drive" (compartido como "Cualquier persona con el enlace").
-            esferas: [
-                { frase: "Mi parte favorita de este año eres tú." },
-                { frase: "Contigo hasta los días normales se vuelven recuerdos." },
-                { frase: "Gracias por cada risa que me has regalado." },
-                { frase: "Me gusta quien soy cuando estoy contigo." },
-                { frase: "Volvería a vivir este día contigo, una y otra vez." },
-                { frase: "Guardo este momento entre mis favoritos." },
-                { frase: "Y todavía nos falta tanto por vivir." }
+            // Un vale por esfera (hasta 8). El texto va después de "Vale por"; el icono se queda en la esfera ya abierta.
+            vales: [
+                { icono: "🍽️", texto: "una cena donde tú elijas" },
+                { icono: "🎬", texto: "una noche de películas, tú escoges todas" },
+                { icono: "🤗", texto: "un abrazo sin límite de tiempo" },
+                { icono: "🍳", texto: "un desayuno hecho por mí" },
+                { icono: "🌹", texto: "una cita sorpresa" },
+                { icono: "😄", texto: "un “tienes razón”, sin discutir" },
+                { icono: "⭐", texto: "un deseo, el que tú quieras" }
             ],
+            valeNota: "No vence nunca. Enséñamelo cuando lo quieras cobrar.",
             // La punta del árbol, que se enciende al abrir todas las esferas.
             punta: {
                 titulo: "Feliz Navidad, mi girasol",

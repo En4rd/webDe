@@ -1,6 +1,6 @@
 /*
  * El árbol de nuestra primera Navidad: primero la carta y después el árbol.
- * Cada esfera guarda una frase (se editan en cumple.js) y una foto de los álbumes de Drive.
+ * Cada esfera guarda un vale; los textos se editan en cumple.js.
  * Todo está cerrado hasta que el contador de Navidad llega a cero.
  * Al abrirlas todas se enciende el girasol de la punta.
  */
@@ -12,7 +12,8 @@
     const letter = byId("letter");
     const tree = byId("tree");
     const top = byId("treeTop");
-    const memory = byId("memory");
+    const voucher = byId("voucher");
+    const topMessage = byId("topMessage");
     const WIDTH = 400;
     const HEIGHT = 520;
     const CENTER = WIDTH / 2;
@@ -20,12 +21,8 @@
     // Dónde cuelga cada esfera, de arriba hacia abajo, en las medidas del dibujo.
     const PLACES = [[194, 132], [238, 192], [152, 214], [206, 268], [276, 300], [120, 312], [184, 356], [250, 372]];
     const COLORS = ["#d8a02a", "#c23550", "#e9d3a2", "#c23550", "#d8a02a", "#c23550", "#d8a02a", "#e9d3a2"];
-    const memories = config.esferas.slice(0, PLACES.length);
-    const opened = memories.map((_, index) => Cumple.remembers("esfera-" + index));
-    const photos = memories.map((item) => {
-        const id = (item.foto || "").match(/(?:\/d\/|[?&]id=)([\w-]+)/);
-        return id ? { src: "https://lh3.googleusercontent.com/d/" + id[1] + "=w1200", caption: "" } : null;
-    });
+    const vouchers = config.vales.slice(0, PLACES.length);
+    const opened = vouchers.map((_, index) => Cumple.remembers("esfera-" + index));
     let drawnScale = 0;
     let justCompleted = false;
 
@@ -185,98 +182,37 @@
         button.type = "button";
         button.className = "ball" + (opened[index] ? " is-open" : "");
         button.style.cssText = `left:${(PLACES[index][0] / WIDTH) * 100}%;top:${(PLACES[index][1] / HEIGHT) * 100}%;--i:${index}`;
-        button.innerHTML = `<svg viewBox="0 0 60 76" aria-hidden="true"><path d="M30 0v11" stroke="#e8cf92" stroke-width="1.500"/><rect x="24" y="9" width="12" height="9" rx="2" fill="#e8c25a"/><circle cx="30" cy="43" r="27" fill="${color}"/><path d="M51 26a27 27 0 0 1-36 39 27 27 0 0 0 36-39z" fill="#000" opacity=".15"/><path class="ball-heart" d="M30 57C10 44 18 31 25 33c3 1 5 5 5 5s2-4 5-5c7-2 15 11-5 24z" fill="#fff8e6"/><ellipse cx="20" cy="31" rx="5" ry="8" fill="#fff" opacity=".5" transform="rotate(35 20 31)"/></svg>`;
-        button.addEventListener("click", () => openMemory(index));
+        button.innerHTML = `<svg viewBox="0 0 60 76" aria-hidden="true"><path d="M30 0v11" stroke="#e8cf92" stroke-width="1.500"/><rect x="24" y="9" width="12" height="9" rx="2" fill="#e8c25a"/><circle cx="30" cy="43" r="27" fill="${color}"/><path d="M51 26a27 27 0 0 1-36 39 27 27 0 0 0 36-39z" fill="#000" opacity=".15"/><ellipse cx="20" cy="31" rx="5" ry="8" fill="#fff" opacity=".5" transform="rotate(35 20 31)"/></svg><span class="ball-icon" aria-hidden="true"></span>`;
+        button.querySelector(".ball-icon").textContent = vouchers[index].icono;
+        button.addEventListener("click", () => openVoucher(index));
         return button;
     }
 
     function labelBall(index) {
-        byId("treeBalls").children[index].setAttribute("aria-label", `Esfera ${index + 1} de ${memories.length}` + (opened[index] ? ", ya abierta" : ""));
-    }
-
-    /** Pone la foto en miniatura dentro de la esfera que ya se abrió. */
-    function fillBall(index) {
-        const button = byId("treeBalls").children[index];
-        if (!opened[index] || !photos[index] || button.querySelector("img")) return;
-        const image = document.createElement("img");
-        image.alt = "";
-        image.addEventListener("load", () => image.classList.add("is-ready"));
-        image.src = driveImage(photos[index].src, 240);
-        button.appendChild(image);
+        byId("treeBalls").children[index].setAttribute("aria-label", `Esfera ${index + 1} de ${vouchers.length}` + (opened[index] ? `, abierta: vale por ${vouchers[index].texto}` : ""));
     }
 
     function updateHint() {
         const count = opened.filter(Boolean).length;
-        const done = count === memories.length;
+        const done = count === vouchers.length;
         byId("treeHint").textContent = done
             ? "Ya las abriste todas. Ahora toca el girasol de la punta."
-            : count ? `Llevas ${count} de ${memories.length} esferas abiertas.` : "Toca una esfera para ver lo que guarda.";
+            : count ? `Llevas ${count} de ${vouchers.length} vales.` : "Toca una esfera para ver lo que guarda.";
         top.classList.toggle("is-on", done);
         top.disabled = !done;
     }
 
-    function showDialog({ photo, title, text }) {
-        const image = byId("memoryImage");
-        byId("memoryPhoto").hidden = !photo;
-        byId("memoryFlower").hidden = Boolean(photo);
-        byId("memoryTitle").hidden = !title;
-        byId("memoryTitle").textContent = title || "";
-        byId("memoryText").textContent = text;
-        image.removeAttribute("src");
-        if (photo) {
-            byId("memoryCaption").textContent = photo.caption;
-            byId("memoryCaption").hidden = !photo.caption;
-            image.alt = photo.caption ? "Foto de " + photo.caption : "Una foto de nosotros";
-            image.src = driveImage(photo.src, 900);
-        }
-        memory.showModal();
-        memory.scrollTop = 0;
-    }
-
-    function openMemory(index) {
+    function openVoucher(index) {
         const wasDone = opened.every(Boolean);
         opened[index] = true;
         justCompleted = !wasDone && opened.every(Boolean);
         Cumple.remember("esfera-" + index);
         byId("treeBalls").children[index].classList.add("is-open");
         labelBall(index);
-        fillBall(index);
-        showDialog({ photo: photos[index], text: memories[index].frase });
-    }
-
-    /** Reparte las fotos: primero una portada por álbum y, si faltan, más fotos de cada uno. */
-    function choosePhotos(albums, count) {
-        const lists = albums.map((album) => {
-            const stills = (album.photos || []).filter((item) => !isVideoItem(item)).map((item) => item.src);
-            const id = (src) => String(src).replace(/=w\d+.*$/, "");
-            // La portada puede ser la miniatura de un video cuando el álbum no tiene fotos: ese álbum se salta.
-            const onlyVideos = !stills.length && (album.photos || []).length;
-            const cover = album.cover && !onlyVideos ? [album.cover] : [];
-            const caption = [album.title, album.date].filter(Boolean).join(", ");
-            return [...cover, ...stills.filter((src) => !cover.some((other) => id(other) === id(src)))].map((src) => ({ src, caption }));
-        }).filter((list) => list.length);
-        if (!lists.length) return [];
-        if (lists.length >= count) {
-            return Array.from({ length: count }, (_, i) => lists[count === 1 ? 0 : Math.round((i * (lists.length - 1)) / (count - 1))][0]);
-        }
-        // Cuántas fotos aporta cada álbum, sin pasarse de las que tiene.
-        const share = lists.map(() => 0);
-        for (let left = count, moved = true; left && moved;) {
-            moved = false;
-            lists.forEach((list, i) => {
-                if (left && share[i] < list.length) { share[i] += 1; left -= 1; moved = true; }
-            });
-        }
-        return lists.flatMap((list, i) => Array.from({ length: share[i] }, (_, n) => list[Math.floor((n * list.length) / share[i])]));
-    }
-
-    function loadPhotos() {
-        const missing = photos.filter((photo) => !photo).length;
-        if (!missing) return Promise.resolve();
-        return loadAlbumsFromDrive().then((albums) => {
-            const chosen = choosePhotos(albums, missing);
-            photos.forEach((photo, index) => { if (!photo) photos[index] = chosen.shift() || null; });
-        }).catch((error) => console.warn("Las esferas se muestran sin fotos:", error));
+        byId("voucherIcon").textContent = vouchers[index].icono;
+        byId("voucherNumber").textContent = `${index + 1} de ${vouchers.length}`;
+        byId("voucherText").textContent = vouchers[index].texto;
+        voucher.showModal();
     }
 
     /* ───────────── Etapas: sobre, carta y árbol ───────────── */
@@ -322,22 +258,23 @@
 
     const flower = `<svg viewBox="-26 -26 52 52" aria-hidden="true">${CumpleArt.sunflower(0, 0, 1)}</svg>`;
     top.innerHTML = flower;
-    byId("memoryFlower").innerHTML = flower;
+    byId("topFlower").innerHTML = flower;
+    byId("topTitle").textContent = config.punta.titulo;
+    byId("topText").textContent = config.punta.texto;
+    byId("voucherNote").textContent = config.valeNota;
+    byId("voucherFrom").textContent = `Para ${Cumple.config.apodo}, de ${config.carta.firma}`;
     byId("treeCanvas").insertAdjacentHTML("afterend", gifts());
     byId("treeLights").innerHTML = lights();
-    byId("treeBalls").append(...memories.map((_, index) => ball(index)));
-    memories.forEach((_, index) => labelBall(index));
+    byId("treeBalls").append(...vouchers.map((_, index) => ball(index)));
+    vouchers.forEach((_, index) => labelBall(index));
     updateHint();
 
-    top.addEventListener("click", () => showDialog({ title: config.punta.titulo, text: config.punta.texto }));
-    byId("memoryClose").addEventListener("click", () => memory.close());
-    memory.addEventListener("click", (event) => { if (event.target === memory) memory.close(); });
-    // Si una foto no carga, queda la frase con el girasol.
-    byId("memoryImage").addEventListener("error", () => {
-        byId("memoryPhoto").hidden = true;
-        byId("memoryFlower").hidden = false;
+    top.addEventListener("click", () => topMessage.showModal());
+    [voucher, topMessage].forEach((dialog) => {
+        dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
     });
-    memory.addEventListener("close", () => {
+    voucher.addEventListener("close", () => {
         updateHint();
         if (justCompleted) CumpleArt.confetti(document.body, { y: .35, count: 150 });
         justCompleted = false;
@@ -354,7 +291,6 @@
     }
 
     window.addEventListener("resize", drawTree);
-    loadPhotos().then(() => memories.forEach((_, index) => fillBall(index)));
     /** Antes de Navidad solo se ve el sobre cerrado; al llegar la hora se puede abrir sin recargar. */
     function unlock() {
         const ready = Cumple.now() >= Date.parse(Cumple.config.navidad);

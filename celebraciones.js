@@ -13,7 +13,7 @@
         {
             titulo: "Nuestra primera Navidad",
             fecha: "25 de diciembre de 2026",
-            texto: "Una carta y nuestro primer árbol, con un pedacito de nosotros en cada esfera.",
+            texto: "Una carta y nuestro primer árbol, con un vale en cada esfera.",
             visible: () => Cumple.now() >= Date.parse(Cumple.config.navidad),
             dibujo: () => CumpleArt.tree(),
             acciones: [{ texto: "Ver la carta y el árbol", enlace: "arbol.html" + (Cumple.isPreview ? "?fecha=2026-12-26" : "") }]

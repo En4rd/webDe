@@ -41,10 +41,8 @@ html:has(.tree-night){background:#1b3049}
 .ball svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 5px rgba(3,14,12,.5))}
 .ball:hover svg{transform:scale(1.07)}
 .ball:focus-visible,.tree-top:focus-visible{outline:3px solid #ffe3a0;outline-offset:3px;border-radius:50%}
-.ball img{position:absolute;left:10%;top:24.500%;width:80%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;opacity:0;transition:opacity .6s ease;pointer-events:none}
-.ball.is-open img.is-ready{opacity:1}
-.ball-heart{opacity:0;transition:opacity .4s ease}
-.ball.is-open .ball-heart{opacity:1}
+.ball-icon{position:absolute;left:0;right:0;top:36%;font-size:calc(var(--w)*.058);line-height:1.25;text-align:center;opacity:0;transform:scale(.4);transition:opacity .4s ease,transform .4s cubic-bezier(.3,1.5,.5,1)}
+.ball.is-open .ball-icon{opacity:1;transform:none}
 @keyframes ball-in{from{opacity:0;transform:translateY(-26px)}}
 @keyframes ball-swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .tree-top{position:absolute;left:50%;top:-1.500%;width:19%;aspect-ratio:1;margin-left:-9.500%;padding:0;border:0;border-radius:50%;background:none;filter:brightness(.62) saturate(.7);transition:filter 1.4s ease}
@@ -53,20 +51,29 @@ html:has(.tree-night){background:#1b3049}
 .tree-top.is-on{cursor:pointer;filter:none}
 .tree-top.is-on:before{opacity:1;animation:top-glow 2.4s ease-in-out 1.4s infinite}
 @keyframes top-glow{50%{opacity:.6;transform:scale(1.12)}}
-/* Recuerdo dentro de cada esfera */
-.memory{width:min(calc(100vw - 32px),410px);max-height:calc(100dvh - 24px);padding:26px 26px 28px;border:0;border-radius:18px;overflow-y:auto;background:#fffaee;color:#4b4338;text-align:center;box-shadow:0 30px 80px rgba(4,10,22,.6)}
+/* Vale de cada esfera y mensaje de la punta */
+.memory{width:min(calc(100vw - 28px),500px);max-height:calc(100dvh - 24px);padding:0 0 6px;border:0;overflow:hidden auto;background:none;color:#4b4338;text-align:center}
 .memory[open]{animation:video-in .45s ease}
-.memory::backdrop{background:rgba(8,15,28,.72)}
-.memory-photo{margin:0 0 20px;padding:10px 10px 0;background:#fff;box-shadow:0 8px 24px rgba(80,60,30,.2);transform:rotate(-1.2deg)}
-.memory-photo img{display:block;width:100%;height:min(44dvh,360px);object-fit:cover;background:#ece4d2}
-.memory-photo figcaption{padding:11px 4px 13px;font-size:14px;line-height:1.4;color:#6f6558}
+.memory::backdrop{background:rgba(8,15,28,.76)}
+/* Las muescas del boleto son recortes a la altura de la línea punteada. */
+.voucher{--stub:118px;--cut:radial-gradient(circle 11px at var(--stub) 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at var(--stub) 100%,transparent 98%,#000) bottom/100% 51% no-repeat;display:grid;grid-template-columns:var(--stub) minmax(0,1fr);margin-bottom:22px;border-radius:14px;background:#fffaee;-webkit-mask:var(--cut);mask:var(--cut)}
+.voucher-stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#b5334c;color:#fff3d6;border-radius:14px 0 0 14px}
+.voucher-stub span{font-size:50px;line-height:1.15}
+.voucher-stub small{font-size:14px;font-weight:600}
+.voucher-body{padding:34px 26px 28px;border-left:2px dashed #d9b56a;text-align:left}
+.voucher h2{margin-bottom:18px;font-size:29px;line-height:1.22;color:#2b4a3b;text-wrap:balance}
+.voucher h2 small{display:block;margin-bottom:5px;font-size:20px;font-style:italic;color:#b5334c}
+.voucher p{margin:0;font-size:15px;line-height:1.55;color:#6f6558}
+.voucher .voucher-from{margin-top:14px;font:600 25px/1.2 Caveat,'Segoe Print','Bradley Hand',cursive;color:#34406b}
+.memory-top{width:min(calc(100vw - 32px),410px);padding:26px 26px 28px;border-radius:18px;background:#fffaee}
 .memory-flower svg{display:block;width:128px;margin:0 auto 12px}
-.memory h2{margin-bottom:12px;font-size:29px;line-height:1.2;color:#2b5a44}
-.memory p{margin:0 0 22px;font:500 28px/1.25 Caveat,'Segoe Print','Bradley Hand',cursive;color:#34406b;text-wrap:balance}
+.memory-top h2{margin-bottom:12px;font-size:29px;line-height:1.2;color:#2b5a44}
+.memory-top p{margin:0 0 22px;font:500 28px/1.25 Caveat,'Segoe Print','Bradley Hand',cursive;color:#34406b;text-wrap:balance}
 /* Nieve */
 .snow{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .snow i{position:absolute;top:-12px;left:calc(var(--x)*1%);width:calc(var(--s)*1px);height:calc(var(--s)*1px);border-radius:50%;background:#fff;opacity:calc(var(--s)*.12);animation:snow-fall calc(var(--t)*1s) linear calc(var(--t)*var(--p)*-1s) infinite}
 @keyframes snow-fall{50%{transform:translate(18px,52vh)}100%{transform:translate(-6px,calc(100vh + 24px))}}
 @media(max-width:760px),(max-aspect-ratio:1/1){.tree-stage{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 0 0;text-align:center}.tree-copy{flex:none;align-self:auto;padding:0 20px}.tree-copy h1{font-size:clamp(29px,8vw,46px);margin-bottom:8px}.tree-copy p{min-height:26px;margin:0 auto;font-size:15px}.tree-copy .fiesta-link{padding:9px 2px 12px}.tree{--w:min(100vw,600px,calc((100dvh - 262px)*400/520));min-width:min(100vw,300px);margin-top:auto}.tree-stage .tree{--w:max(300px,min(100vw,600px,calc((100dvh - 262px)*400/520)))}}
+@media(max-width:480px){.voucher{--stub:86px}.voucher-stub span{font-size:40px}.voucher-body{padding:28px 18px 24px 20px}.voucher h2{font-size:25px}}
 @media(max-width:380px){.tree-night .top-back{font-size:0}.tree-night .top-back:before{content:'← Inicio';font-size:11px}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.tree.is-lit #treeLights i{opacity:1}}
