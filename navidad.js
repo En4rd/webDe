@@ -1,8 +1,8 @@
 /*
  * Contador de Navidad. Convive con el del cumpleaños:
  *   hasta el 23   una franja discreta debajo del cumpleaños, que sigue siendo lo principal
- *   el 24         ocupa la portada del inicio y lleva a la carta y el árbol (arbol.html)
- *   el 25         la portada dice "Feliz Navidad", con los mismos enlaces
+ *   el 24         ocupa la portada del inicio
+ *   el 25         la portada dice "Feliz Navidad" y lleva a la carta y el árbol (arbol.html)
  *   desde el 26   el inicio vuelve a la normalidad
  * Las fechas se editan en cumple.js.
  */
@@ -57,8 +57,8 @@
                 <p class="eyebrow"><span></span> HOY ES NOCHEBUENA</p>
                 <h1>Ya casi es<br><em>Navidad.</em></h1>
                 ${CuentaRegresiva.html(LABEL)}
-                <p class="welcome-copy">Falta muy poquito para el 25. Mientras tanto, te dejé una carta.</p>
-                <div class="fiesta-actions"><a class="fiesta-button" href="arbol.html${preview}">Abrir la carta</a><a class="fiesta-link" href="jardin.html${preview}">Ver nevar en el jardín</a></div>
+                <p class="welcome-copy">Falta muy poquito para el 25. Cuando el contador llegue a cero, aquí se va a abrir algo para ti.</p>
+                <div class="fiesta-actions"><a class="fiesta-button" href="jardin.html${preview}">Ver nevar en el jardín</a></div>
             </div>${ornaments()}`;
     }
 

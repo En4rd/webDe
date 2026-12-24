@@ -1,6 +1,7 @@
 /*
  * El árbol de nuestra primera Navidad: primero la carta y después el árbol.
  * Cada esfera guarda una frase (se editan en cumple.js) y una foto de los álbumes de Drive.
+ * Todo está cerrado hasta que el contador de Navidad llega a cero.
  * Al abrirlas todas se enciende el girasol de la punta.
  */
 (function () {
@@ -354,5 +355,19 @@
 
     window.addEventListener("resize", drawTree);
     loadPhotos().then(() => memories.forEach((_, index) => fillBall(index)));
-    showStage(Cumple.remembers("carta-arbol") ? "arbol" : "sobre");
+    /** Antes de Navidad solo se ve el sobre cerrado; al llegar la hora se puede abrir sin recargar. */
+    function unlock() {
+        const ready = Cumple.now() >= Date.parse(Cumple.config.navidad);
+        envelope.disabled = !ready;
+        byId("letterTitle").innerHTML = ready ? "Primero, <em>una carta</em>" : "Todavía <em>no se abre</em>";
+        byId("envelopeAction").textContent = ready ? "Abrir la carta" : "Se abre cuando llegue Navidad";
+        return ready;
+    }
+
+    if (unlock()) {
+        showStage(Cumple.remembers("carta-arbol") ? "arbol" : "sobre");
+    } else {
+        showStage("sobre");
+        const timer = window.setInterval(() => { if (unlock()) window.clearInterval(timer); }, 500);
+    }
 })();

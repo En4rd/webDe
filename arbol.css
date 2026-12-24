@@ -17,6 +17,8 @@ html:has(.tree-night){background:#1b3049}
 .tree-night .envelope-flap{background:#3b8565}
 .tree-night .gift-action{font-size:16px;color:#ffe3a0}
 .tree-night .letter-paper{box-shadow:0 24px 54px rgba(4,10,22,.45)}
+.envelope:disabled{cursor:default}
+.envelope:disabled .envelope-art{filter:saturate(.45) brightness(.7)}
 /* Árbol */
 .tree-stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 40px;width:100%;max-width:1160px;margin:auto;padding:20px 28px 0}
 .tree-copy{position:relative;z-index:1;align-self:center;padding-bottom:40px}

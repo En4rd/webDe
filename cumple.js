@@ -8,7 +8,7 @@
  *   regalos.html?fecha=2026-12-23   los regalos ya desbloqueados
  *   index.html?fecha=2026-12-24     el día siguiente, con todo guardado en "Nuestras celebraciones"
  *   index.html?navidad=10           el contador de Navidad empieza a 10 segundos de terminar
- *   arbol.html?fecha=2026-12-24     la carta y el árbol de Navidad, como si fuera la primera vez
+ *   arbol.html?fecha=2026-12-25     la carta y el árbol de Navidad, como si fuera la primera vez
  *   index.html?anio=10              el contador de Año Nuevo empieza a 10 segundos de terminar
  */
 (function () {
@@ -44,6 +44,7 @@
         },
 
         // Árbol de nuestra primera Navidad (arbol.html): primero la carta y después el árbol.
+        // Se puede abrir cuando el contador de Navidad llega a cero.
         arbol: {
             carta: {
                 fecha: "Navidad de 2026",
