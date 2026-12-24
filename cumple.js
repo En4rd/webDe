@@ -8,6 +8,7 @@
  *   regalos.html?fecha=2026-12-23   los regalos ya desbloqueados
  *   index.html?fecha=2026-12-24     el día siguiente, con todo guardado en "Nuestras celebraciones"
  *   index.html?navidad=10           el contador de Navidad empieza a 10 segundos de terminar
+ *   index.html?anio=10              el contador de Año Nuevo empieza a 10 segundos de terminar
  */
 (function () {
     const CONFIG = {
@@ -22,6 +23,10 @@
         // Contador de Navidad (navidad.js): cuándo llega a cero y cuándo se quita del inicio.
         navidad: "2026-12-25T00:00:00-07:00",
         navidadFin: "2026-12-26T00:00:00-07:00",
+
+        // Contador de Año Nuevo (anio-nuevo.js): cuándo llega a cero y cuándo se quita del inicio.
+        anioNuevo: "2027-01-01T00:00:00-07:00",
+        anioNuevoFin: "2027-01-02T00:00:00-07:00",
 
         // Carta que aparece antes de los regalos y explica cómo abrirlos.
         carta: {
@@ -59,6 +64,7 @@
     const date = (params.get("fecha") || "").match(/^(\d{4}-\d{2}-\d{2})$/);
     if (/^\d+$/.test(seconds || "")) offset = start - Number(seconds) * 1000 - Date.now();
     else if (/^\d+$/.test(params.get("navidad") || "")) offset = Date.parse(CONFIG.navidad) - Number(params.get("navidad")) * 1000 - Date.now();
+    else if (/^\d+$/.test(params.get("anio") || "")) offset = Date.parse(CONFIG.anioNuevo) - Number(params.get("anio")) * 1000 - Date.now();
     else if (date) offset = Date.parse(date[1] + "T12:00:00-07:00") - Date.now();
     const isPreview = Number.isFinite(offset) && offset !== 0;
     if (!isPreview) offset = 0;

@@ -6,6 +6,7 @@
  * Para editar: cambia los textos de cada fecha. En los mensajes, {años} se reemplaza
  * por los años que llevan juntos (contando desde START_YEAR).
  * Efectos disponibles: "corazones", "confeti", "nieve", "destellos".
+ * Con "fuegos: true" también hay fuegos artificiales en el cielo (jardin-fuegos.js).
  *
  * Para ver cómo se ve una fecha sin esperar: abre jardin.html?fecha=2027-07-11
  * (o index.html?fecha=2027-07-11 para el listón del inicio).
@@ -93,6 +94,7 @@
             id: "anio-nuevo",
             from: [12, 31], to: [1, 1],
             effect: "destellos",
+            fuegos: true,
             ribbon: "¡Feliz Año Nuevo! ✨",
             intro: { eyebrow: "UN AÑO NUEVO POR DELANTE", small: "Brindemos por lo que viene...", emoji: "🥂", title: "¡Feliz Año Nuevo!", button: "Abrir ✨" },
             message: {
