@@ -11,6 +11,14 @@
 
     const EVENTOS = [
         {
+            titulo: "Nuestro 2026",
+            fecha: "1 de enero de 2027",
+            texto: "Los momentos de nuestro año, uno por uno, y un brindis por el que empieza.",
+            visible: () => Cumple.now() >= Date.parse(Cumple.config.anioNuevo),
+            dibujo: () => CumpleArt.toast(),
+            acciones: [{ texto: "Volver a verlo", enlace: "recuerdo.html" + (Cumple.isPreview ? "?fecha=2027-01-02" : "") }]
+        },
+        {
             titulo: "Nuestra primera Navidad",
             fecha: "25 de diciembre de 2026",
             texto: "Una carta y nuestro primer árbol, con un vale en cada esfera.",

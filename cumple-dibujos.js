@@ -130,6 +130,12 @@
             ${balls.map(([x, y, color]) => `<circle cx="${x}" cy="${y}" r="9" fill="${color}"/>`).join("")}${sunflower(150, 36, 1.1)}</svg>`;
     }
 
+    /** Copas para la tarjeta de "Nuestras celebraciones" (las del brindis se dibujan en recuerdo.js). */
+    function toast() {
+        const glass = (turn) => `<g transform="rotate(${turn} 150 330) translate(${turn > 0 ? -46 : 46} 0)"><path d="M126 96l6 78q2 26 18 26t18-26l6-78z" fill="#fffdf6"/><path d="M128 122l4 52q2 23 18 23t18-23l4-52z" fill="#f0b93c"/><path d="M150 200v76M124 280q26-10 52 0z" fill="#26375f" stroke="#26375f" stroke-width="4" stroke-linecap="round"/><path d="M126 96l6 78q2 26 18 26t18-26l6-78z" fill="none" stroke="#26375f" stroke-width="4" stroke-linejoin="round"/></g>`;
+        return `<svg viewBox="0 0 300 310" aria-hidden="true">${glass(9)}${glass(-9)}<path d="M150 62V34M122 68l-13-24M178 68l13-24" stroke="#c9405a" stroke-width="5" stroke-linecap="round"/></svg>`;
+    }
+
     /** Hoja de una carta con los textos de cumple.js: fecha, saludo, párrafos, despedida y firma. */
     function letterPaper(text) {
         const paper = document.createElement("article");
@@ -149,5 +155,5 @@
         return paper;
     }
 
-    window.CumpleArt = { COLORS, letterPaper, tree, sunflower, balloons, cake, gift, confetti, reduceMotion };
+    window.CumpleArt = { COLORS, letterPaper, tree, toast, sunflower, balloons, cake, gift, confetti, reduceMotion };
 })();

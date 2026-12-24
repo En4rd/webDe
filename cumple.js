@@ -10,6 +10,7 @@
  *   index.html?navidad=10           el contador de Navidad empieza a 10 segundos de terminar
  *   arbol.html?fecha=2026-12-25     la carta y el árbol de Navidad, como si fuera la primera vez
  *   index.html?anio=10              el contador de Año Nuevo empieza a 10 segundos de terminar
+ *   recuerdo.html?fecha=2027-01-01  "Nuestro 2026" ya abierto, con los momentos del año y el brindis
  */
 (function () {
     const CONFIG = {
@@ -73,6 +74,41 @@
             punta: {
                 titulo: "Feliz Navidad, mi girasol",
                 texto: "En la punta de otros árboles va una estrella. En el nuestro va un girasol, porque la luz de mi vida eres tú."
+            }
+        },
+
+        // Nuestro 2026 (recuerdo.html): se abre cuando el contador de Año Nuevo llega a cero.
+        recuerdo: {
+            juntosDesde: "2026-07-11",
+            portada: {
+                titulo: "Nuestro *2026*", // lo que va entre *asteriscos* sale en dorado
+                parrafos: [
+                    "Mi amor, antes de empezar el año nuevo quiero que volvamos a pasar por este.",
+                    "Cada momento va a encender una estrella. Ve despacio, son nuestras."
+                ]
+            },
+            // Un momento por fecha (AAAA-MM-DD). Si hay un álbum de Drive de ese día, salen sus fotos.
+            // fotos: nombres de las que quieres mostrar, sin el número; sin esta línea se eligen solas.
+            // Los álbumes de 2026 que no estén aquí se agregan solos, con fraseNueva.
+            momentos: [
+                { fecha: "2026-06-09", titulo: "Te mandé mi nuevo número", frase: "Era solo un mensaje. No tenía idea de todo lo que venía detrás." },
+                { fecha: "2026-06-15", titulo: "Nos volvimos a hablar", frase: "Y desde ese día ya no quise que se acabara la plática." },
+                { fecha: "2026-06-25", titulo: "Nuestra primera cita", frase: "Ese día supe que quería una segunda, una tercera y todas las que siguieran." },
+                { fecha: "2026-07-11", titulo: "Nuestro comienzo", frase: "El día en que tú y yo volvimos a ser nosotros." },
+                { fecha: "2026-09-10", titulo: "La boda", frase: "Fuimos a celebrar el amor de otros y yo no podía dejar de mirar el mío.", fotos: ["Solo Nosotros", "Reflejo", "Instante Feliz"] },
+                { fecha: "2026-10-08", titulo: "Noche de pizza", frase: "Gorros de colores, harina y tú. No me hacía falta nada más.", fotos: ["Noche de Pizza", "Modo chef"] },
+                { fecha: "2026-11-06", titulo: "Nuestro primer viaje", frase: "El mar estaba precioso, y aun así la mejor vista eras tú.", fotos: ["Beso De Mar", "En La Orilla", "Detras De Camaras"] },
+                { fecha: "2026-11-28", titulo: "El zoológico, nuestro segundo viaje", frase: "Vimos linces, osos y un tigre blanco, y mis fotos favoritas son en las que sales tú.", fotos: ["Besito en la mejilla", "Juntos bajo la palapa", "Beso de despedida"] },
+                { fecha: "2026-12-23", titulo: "Tu cumpleaños", frase: "Un día entero para celebrar que existes." },
+                { fecha: "2026-12-25", titulo: "Nuestra primera Navidad", frase: "El primero de muchos árboles." }
+            ],
+            fraseNueva: "Otro día que quiero guardar para siempre.",
+            cielo: { titulo: "Mira lo que dibujamos", texto: "Todo eso cupo en un año que ni siquiera empezamos juntos." },
+            brindis: {
+                titulo: "Levanta tu copa",
+                final: "¡Feliz 2027, mi amor!",
+                texto: "Por lo que vivimos, por lo que nos falta y porque el próximo lo empezamos juntos desde el primer día.",
+                firma: "Carlos"
             }
         },
 
