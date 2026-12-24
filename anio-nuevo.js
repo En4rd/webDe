@@ -2,7 +2,7 @@
  * Contador de Año Nuevo. Toma el relevo del de Navidad:
  *   24 y 25 dic   una franja discreta debajo de la Navidad, que sigue siendo lo principal
  *   26 al 31 dic  ocupa la portada del inicio
- *   1 de enero    la portada dice "Feliz Año Nuevo" y lleva al jardín, que ese día tiene destellos
+ *   1 de enero    la portada dice "Feliz Año Nuevo" y abre "Nuestro 2026" (recuerdo.html); también lleva al jardín
  *   desde el 2    el inicio vuelve a la normalidad
  * Las fechas se editan en cumple.js.
  */
@@ -60,8 +60,8 @@
             ? `<div class="fiesta-copy">
                 <p class="eyebrow"><span></span> 1 DE ENERO DE ${year}</p>
                 <h1>¡Feliz Año Nuevo,<br><em>${config.apodo}!</em></h1>
-                <p class="welcome-copy">Empieza el ${year} y quiero vivirlo contigo. En el jardín te dejé un mensaje.</p>
-                <div class="fiesta-actions"><a class="fiesta-button" href="jardin.html${preview}">Ver el mensaje en el jardín</a></div>
+                <p class="welcome-copy">Empieza el ${year} y quiero vivirlo contigo. Pero antes, mira todo lo que nos dejó el ${year - 1}.</p>
+                <div class="fiesta-actions"><a class="fiesta-button" href="recuerdo.html${preview}">Abrir nuestro ${year - 1}</a><a class="fiesta-link" href="jardin.html${preview}">Ver los fuegos en el jardín</a></div>
             </div>${fireworks()}`
             : `<div class="fiesta-copy">
                 <p class="eyebrow"><span></span> LOS ÚLTIMOS DÍAS DEL AÑO</p>

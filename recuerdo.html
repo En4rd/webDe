@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="icon" href="iconos/icono-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f1a36">
+  <meta name="description" content="Los momentos de nuestro 2026 y un brindis por lo que viene.">
+  <title>Nuestro 2026 | Nuestro pequeño universo 💛</title>
+  <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><link rel="preconnect" href="https://lh3.googleusercontent.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="cumple.css">
+  <link rel="stylesheet" href="recuerdo.css">
+  <script src="albums-source.js" defer></script>
+  <script src="cumple.js" defer></script>
+  <script src="cumple-dibujos.js" defer></script>
+  <script src="cuenta-regresiva.js" defer></script>
+  <script src="recuerdo.js" defer></script>
+</head>
+<body class="year-night">
+  <div class="year-sky" id="sky" aria-hidden="true"></div>
+  <canvas class="year-fireworks" id="fireworks" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Inicio">
+      <span class="brand-mark">✿</span><span>nuestro pequeño universo</span>
+    </a>
+    <a class="top-back" id="backLink" href="index.html">← Volver al inicio</a>
+  </header>
+
+  <main class="year-page" id="page">
+    <!-- Cada momento enciende una estrella; al final forman un corazón. -->
+    <svg class="constellation" id="constellation" viewBox="0 0 200 180" aria-hidden="true"></svg>
+
+    <section class="year-stage year-center" data-stage="cerrado" aria-labelledby="lockedTitle" hidden>
+      <h1 id="lockedTitle" tabindex="-1">Todavía <em>no se abre</em></h1>
+      <p class="year-text">Aquí hay algo guardado para cuando termine el año.</p>
+      <div id="lockedCountdown"></div>
+    </section>
+
+    <section class="year-stage year-center" data-stage="portada" aria-labelledby="introTitle" hidden>
+      <h1 id="introTitle" tabindex="-1"></h1>
+      <div class="year-text" id="introText"></div>
+      <button class="fiesta-button" id="start" type="button">Empezar</button>
+    </section>
+
+    <section class="year-stage moment" data-stage="momento" aria-labelledby="momentTitle" hidden>
+      <button class="photos" id="photos" type="button"></button>
+      <div class="moment-copy">
+        <p class="moment-date" id="momentDate"></p>
+        <h2 id="momentTitle" tabindex="-1"></h2>
+        <p class="moment-text" id="momentText"></p>
+      </div>
+      <nav class="moment-nav" aria-label="Momentos">
+        <button class="fiesta-link" id="previous" type="button">Atrás</button>
+        <button class="fiesta-button" id="next" type="button">Siguiente</button>
+      </nav>
+    </section>
+
+    <section class="year-stage year-center" data-stage="cielo" aria-labelledby="skyTitle" hidden>
+      <h2 id="skyTitle" tabindex="-1"></h2>
+      <p class="year-text" id="skyText"></p>
+      <button class="fiesta-button" id="toToast" type="button"></button>
+    </section>
+
+    <section class="year-stage year-center toast" data-stage="brindis" aria-labelledby="toastTitle" hidden>
+      <h2 id="toastTitle" tabindex="-1" aria-live="polite"></h2>
+      <button class="glasses" id="glasses" type="button" aria-label="Chocar las copas"></button>
+      <div class="toast-before"><button class="fiesta-button" id="cheers" type="button">¡Salud!</button></div>
+      <div class="toast-after" id="toastAfter">
+        <p class="toast-text" id="toastText"></p>
+        <p class="toast-sign" id="toastSign"></p>
+        <button class="fiesta-link" id="again" type="button">Verlo otra vez</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
