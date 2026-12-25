@@ -60,14 +60,15 @@
                 firma: "Carlos"
             },
             // Un vale por esfera (hasta 8). El texto va después de "Vale por"; el icono se queda en la esfera ya abierta.
+            // El id identifica al vale en Drive cuando se usa: no lo cambies aunque cambies el texto.
             vales: [
-                { icono: "🍽️", texto: "una cena donde tú elijas" },
-                { icono: "🎬", texto: "una noche de películas, tú escoges todas" },
-                { icono: "🤗", texto: "un abrazo sin límite de tiempo" },
-                { icono: "🍳", texto: "un desayuno hecho por mí" },
-                { icono: "🌹", texto: "una cita sorpresa" },
-                { icono: "😄", texto: "un “tienes razón”, sin discutir" },
-                { icono: "⭐", texto: "un deseo, el que tú quieras" }
+                { id: "cena", icono: "🍽️", texto: "una cena donde tú elijas" },
+                { id: "peliculas", icono: "🎬", texto: "una noche de películas, tú escoges todas" },
+                { id: "abrazo", icono: "🤗", texto: "un abrazo sin límite de tiempo" },
+                { id: "desayuno", icono: "🍳", texto: "un desayuno hecho por mí" },
+                { id: "cita", icono: "🌹", texto: "una cita sorpresa" },
+                { id: "tienes-razon", icono: "😄", texto: "un “tienes razón”, sin discutir" },
+                { id: "deseo", icono: "⭐", texto: "un deseo, el que tú quieras" }
             ],
             valeNota: "No vence nunca. Enséñamelo cuando lo quieras cobrar.",
             // La punta del árbol, que se enciende al abrir todas las esferas.
