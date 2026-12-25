@@ -9,6 +9,7 @@
     const STORAGE = "valesUsados";
     const { isPreview, now } = window.Cumple;
     let used = isPreview ? {} : readLocal();
+    let confirmed = used; // lo último que Drive confirmó: a eso se regresa si algo no se guarda
     let changes = 0;
     let saving = Promise.resolve();
 
@@ -18,8 +19,8 @@
     }
 
     function accept(data) {
-        used = data.vales || {};
-        try { localStorage.setItem(STORAGE, JSON.stringify(used)); } catch (error) { /* sin almacenamiento */ }
+        confirmed = data.vales || {};
+        try { localStorage.setItem(STORAGE, JSON.stringify(confirmed)); } catch (error) { /* sin almacenamiento */ }
     }
 
     window.Vales = {
@@ -33,23 +34,22 @@
             const data = await loadWishlist();
             if (!data.vales) return;
             this.available = true;
-            if (before === changes) accept(data); // si se usó uno mientras cargaba, manda lo recién guardado
+            if (before === changes) { accept(data); used = confirmed; } // si se usó uno mientras cargaba, manda lo recién guardado
         },
         /** Marca o desmarca un vale. Cambia al instante y se deshace si no se pudo guardar. */
         set(id, isUsed) {
-            const previous = used[id];
-            const put = (value) => { used = { ...used }; if (value) used[id] = value; else delete used[id]; };
-            put(isUsed ? new Date(now()).toISOString() : "");
+            used = { ...used };
+            if (isUsed) used[id] = new Date(now()).toISOString();
+            else delete used[id];
             changes += 1;
             if (isPreview) return Promise.resolve();
             const order = changes;
             const save = async () => {
                 try {
-                    const data = await sendWishlistAction({ accion: "usarVale", vale: id, usado: isUsed });
-                    if (order === changes) accept(data);
-                } catch (error) {
-                    if (order === changes) put(previous);
-                    throw error;
+                    accept(await sendWishlistAction({ accion: "usarVale", vale: id, usado: isUsed }));
+                } finally {
+                    // Con otro cambio en espera, se deja que ese decida el estado final.
+                    if (order === changes) used = confirmed;
                 }
             };
             const result = saving.then(save);
