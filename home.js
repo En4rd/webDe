@@ -55,3 +55,13 @@ if (typeof loadAlbumsFromDrive === "function") {
   ribbon.append(text, action);
   welcome.prepend(ribbon);
 })();
+
+
+// "Acerca de esta página" está al fondo: al abrirlo, baja lo justo para que se vea el texto.
+const about = document.getElementById("acerca-de");
+if (about) {
+  about.addEventListener("toggle", () => {
+    if (!about.open) return;
+    about.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+}
