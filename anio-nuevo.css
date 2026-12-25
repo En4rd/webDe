@@ -19,3 +19,19 @@
 @keyframes firework{0%{opacity:0;transform:scale(.15)}22%{opacity:1;transform:scale(1)}72%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.1) translateY(8px)}}
 @media(max-width:980px){.fireworks{width:230px;height:240px;right:-20px}}
 @media(max-width:650px){.fireworks{top:32px;right:-14px;width:118px;height:80px}.fireworks span:nth-child(n+4){display:none}.new-year-strip>div:first-child svg{width:46px}}
+/* Animación al llegar a cero: fuegos arriba, saludo y botón abajo */
+.year-show{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;outline:0;color:#f3f1e6;background:linear-gradient(#070b22,#141d49 62%,#2c3a74)}
+.year-show[open]{display:flex;align-items:flex-end;justify-content:center;animation:year-night .8s ease both}
+.year-show::backdrop{background:transparent}
+.year-show canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.year-show-copy{position:relative;box-sizing:border-box;max-height:100%;overflow-y:auto;padding:24px 22px clamp(34px,9vh,88px);text-align:center}
+.year-show h2{margin:0 0 18px;color:#fff8e2;text-shadow:0 2px 18px rgba(7,11,34,.7);font:500 clamp(42px,8vw,84px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.03em;animation:year-rise 1s ease 1.3s both}
+.year-show h2 em{display:block;font-weight:500;color:#ffd76a}
+.year-show-next{animation:year-rise .8s ease 2.6s both}
+.year-show-next p{margin:0 auto 20px;max-width:430px;font-size:17px;line-height:1.55;text-wrap:balance;color:#d9def2}
+.year-show .fiesta-button{background:#ffd76a;color:#1b2550;box-shadow:0 9px 26px rgba(0,0,0,.3)}
+.year-show .fiesta-button:hover{background:#ffe293}
+.year-show .party-close{position:absolute;z-index:1;top:12px;right:14px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:inherit;font-size:27px;line-height:1;cursor:pointer}
+.year-show .fireworks{top:5%;left:0;right:0;margin:auto;width:min(80vw,340px);height:45%}
+@keyframes year-night{from{opacity:0}}
+@keyframes year-rise{from{opacity:0;transform:translateY(22px)}}
