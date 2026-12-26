@@ -2,14 +2,14 @@
  * Contador de Año Nuevo. Toma el relevo del de Navidad:
  *   24 y 25 dic   una franja discreta debajo de la Navidad, que sigue siendo lo principal
  *   26 al 31 dic  ocupa la portada del inicio
- *   1 de enero    la portada dice "Feliz Año Nuevo" y abre "Nuestro 2026" (recuerdo.html); también lleva al jardín
+ *   1 de enero    fuegos artificiales a pantalla completa (anio-nuevo-fuegos.js); la portada dice "Feliz Año Nuevo" y abre "Nuestro 2026" (recuerdo.html); también lleva al jardín
  *   desde el 2    el inicio vuelve a la normalidad
  * Las fechas se editan en cumple.js.
  */
 (function () {
-    const { Cumple, CumpleArt, CuentaRegresiva } = window;
+    const { Cumple, AnioNuevoFuegos, CuentaRegresiva } = window;
     const welcome = document.querySelector(".welcome");
-    if (!Cumple || !CumpleArt || !CuentaRegresiva || !welcome) return;
+    if (!Cumple || !AnioNuevoFuegos || !CuentaRegresiva || !welcome) return;
 
     const config = Cumple.config;
     const newYear = Date.parse(config.anioNuevo);
@@ -61,7 +61,7 @@
                 <p class="eyebrow"><span></span> 1 DE ENERO DE ${year}</p>
                 <h1>¡Feliz Año Nuevo,<br><em>${config.apodo}!</em></h1>
                 <p class="welcome-copy">Empieza el ${year} y quiero vivirlo contigo. Pero antes, mira todo lo que nos dejó el ${year - 1}.</p>
-                <div class="fiesta-actions"><a class="fiesta-button" href="recuerdo.html${preview}">Abrir nuestro ${year - 1}</a><a class="fiesta-link" href="jardin.html${preview}">Ver los fuegos en el jardín</a></div>
+                <div class="fiesta-actions"><a class="fiesta-button" href="recuerdo.html${preview}">Abrir nuestro ${year - 1}</a><a class="fiesta-link" href="jardin.html${preview}">Ir al jardín</a><button class="fiesta-link" type="button">Repetir los fuegos</button></div>
             </div>${fireworks()}`
             : `<div class="fiesta-copy">
                 <p class="eyebrow"><span></span> LOS ÚLTIMOS DÍAS DEL AÑO</p>
@@ -71,6 +71,8 @@
                 <div class="fiesta-actions"><a class="fiesta-button" href="linea-del-tiempo.html">Recorrer nuestro ${year - 1}</a></div>
             </div>${fireworks()}`;
     }
+
+    const openShow = () => AnioNuevoFuegos.open({ year, link: welcome.querySelector(".fiesta-button").getAttribute("href"), still: fireworks() });
 
     function tick() {
         const next = currentStage();
@@ -83,10 +85,9 @@
             if (stage === "portada") renderHero(false);
             if (stage === "anio") {
                 renderHero(true);
-                if (previous) {
-                    CumpleArt.confetti(document.body, { x: .2, y: .5, count: 90 });
-                    CumpleArt.confetti(document.body, { x: .8, y: .5, count: 90 });
-                }
+                welcome.querySelector("button.fiesta-link").addEventListener("click", openShow);
+                // Se abre sola al terminar el contador, o la primera vez que entra ese día.
+                if (previous || !Cumple.remembers("anio-nuevo")) openShow();
             }
         }
         if (stage === "franja" || stage === "portada") CuentaRegresiva.update(root, newYear - Cumple.now());
