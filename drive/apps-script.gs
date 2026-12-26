@@ -15,6 +15,9 @@
  * _lista-de-deseos.json dentro de la misma carpeta. Para editarla se necesita la clave
  * guardada en Configuración del proyecto > Propiedades del script > CLAVE_LISTA.
  *
+ * En ese mismo archivo se guardan los vales del árbol de Navidad que ya se usaron ("vales"),
+ * con la misma clave.
+ *
  * Instalación: mira drive/README.md.
  */
 
@@ -89,9 +92,12 @@ function wishlistFile_() {
 function parseWishlist_(text) {
   try {
     const data = JSON.parse(text);
-    if (data && Array.isArray(data.items)) return data;
+    if (data && Array.isArray(data.items)) {
+      data.vales = data.vales || {}; // { idDelVale: fecha en que se usó }
+      return data;
+    }
   } catch (error) { /* archivo vacío o dañado: se empieza de nuevo */ }
-  return { items: [], updatedAt: "" };
+  return { items: [], vales: {}, updatedAt: "" };
 }
 
 function cleanItemText_(value) {
@@ -130,6 +136,13 @@ function applyWishlistAction_(data, body) {
       find();
       data.items = data.items.filter((entry) => entry.id !== body.id);
       break;
+    case "usarVale": {
+      const vale = String(body.vale || "");
+      if (!/^[a-z0-9-]{1,40}$/.test(vale)) throw new Error("Ese vale no existe.");
+      if (!body.usado) delete data.vales[vale];
+      else if (!data.vales[vale]) data.vales[vale] = new Date().toISOString();
+      break;
+    }
     default:
       throw new Error("Acción desconocida.");
   }

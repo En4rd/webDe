@@ -67,8 +67,12 @@ La clave no está en el código del sitio ni en GitHub, solo en tu proyecto de A
 
 Cuando cambie `drive/apps-script.gs`, pega el código nuevo en el editor y guarda. Después ve a **Implementar → Gestionar implementaciones** → ✏️ editar → en *Versión* elige **Nueva versión** → **Implementar**. La URL `/exec` se mantiene igual.
 
+## Vales del árbol de Navidad
+
+Los vales usados se guardan en el mismo archivo de la lista y con la misma palabra clave. Hasta que publiques la versión del script que los conoce, el árbol funciona igual pero sin el botón "Usar este vale".
+
 ## Privacidad
 
-- El script se ejecuta con tu cuenta. Solo **lee** los álbumes; lo único que escribe es el archivo `_lista-de-deseos.json` de la lista.
+- El script se ejecuta con tu cuenta. Solo **lee** los álbumes; lo único que escribe es el archivo `_lista-de-deseos.json` (la lista y los vales usados).
 - Las fotos y videos son visibles para quien tenga el enlace de cada uno. No aparecen en buscadores, pero tampoco son privadas.
 - Las fotos que antes estaban en el repositorio se quitaron, pero siguen en el historial de Git de commits anteriores.

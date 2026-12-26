@@ -1,11 +1,12 @@
 /*
  * El árbol de nuestra primera Navidad: primero la carta y después el árbol.
  * Cada esfera guarda un vale; los textos se editan en cumple.js.
+ * Un vale usado se rompe y se queda así en su esfera (vales.js guarda cuáles).
  * Todo está cerrado hasta que el contador de Navidad llega a cero.
  * Al abrirlas todas se enciende el girasol de la punta.
  */
 (function () {
-    const { Cumple, CumpleArt } = window;
+    const { Cumple, CumpleArt, Vales } = window;
     const config = Cumple.config.arbol;
     const byId = (id) => document.getElementById(id);
     const envelope = byId("envelope");
@@ -14,6 +15,7 @@
     const top = byId("treeTop");
     const voucher = byId("voucher");
     const topMessage = byId("topMessage");
+    const keyDialog = byId("keyDialog");
     const WIDTH = 400;
     const HEIGHT = 520;
     const CENTER = WIDTH / 2;
@@ -24,6 +26,7 @@
     const vouchers = config.vales.slice(0, PLACES.length);
     const opened = vouchers.map((_, index) => Cumple.remembers("esfera-" + index));
     let drawnScale = 0;
+    let current = 0;
     let justCompleted = false;
 
     /** Azar repetible: el árbol sale igual en cada visita. */
@@ -182,21 +185,36 @@
         button.type = "button";
         button.className = "ball" + (opened[index] ? " is-open" : "");
         button.style.cssText = `left:${(PLACES[index][0] / WIDTH) * 100}%;top:${(PLACES[index][1] / HEIGHT) * 100}%;--i:${index}`;
-        button.innerHTML = `<svg viewBox="0 0 60 76" aria-hidden="true"><path d="M30 0v11" stroke="#e8cf92" stroke-width="1.500"/><rect x="24" y="9" width="12" height="9" rx="2" fill="#e8c25a"/><circle cx="30" cy="43" r="27" fill="${color}"/><path d="M51 26a27 27 0 0 1-36 39 27 27 0 0 0 36-39z" fill="#000" opacity=".15"/><ellipse cx="20" cy="31" rx="5" ry="8" fill="#fff" opacity=".5" transform="rotate(35 20 31)"/></svg><span class="ball-icon" aria-hidden="true"></span>`;
-        button.querySelector(".ball-icon").textContent = vouchers[index].icono;
+        button.innerHTML = `<svg viewBox="0 0 60 76" aria-hidden="true"><path d="M30 0v11" stroke="#e8cf92" stroke-width="1.500"/><rect x="24" y="9" width="12" height="9" rx="2" fill="#e8c25a"/><circle cx="30" cy="43" r="27" fill="${color}"/><path d="M51 26a27 27 0 0 1-36 39 27 27 0 0 0 36-39z" fill="#000" opacity=".15"/><ellipse cx="20" cy="31" rx="5" ry="8" fill="#fff" opacity=".5" transform="rotate(35 20 31)"/></svg><span class="ball-icon" aria-hidden="true"><i></i><i></i></span>`;
+        // Dos copias del icono: enteras se ven como una; con el vale usado se separan en dos mitades.
+        button.querySelectorAll("i").forEach((half) => { half.textContent = vouchers[index].icono; });
         button.addEventListener("click", () => openVoucher(index));
         return button;
     }
 
-    function labelBall(index) {
-        byId("treeBalls").children[index].setAttribute("aria-label", `Esfera ${index + 1} de ${vouchers.length}` + (opened[index] ? `, abierta: vale por ${vouchers[index].texto}` : ""));
+    function refreshBall(index) {
+        const button = byId("treeBalls").children[index];
+        const isUsed = Boolean(Vales.usedAt(vouchers[index].id));
+        // Si se usó desde el otro teléfono, aquí también cuenta como abierta.
+        if (isUsed) opened[index] = true;
+        button.classList.toggle("is-open", opened[index]);
+        button.classList.toggle("is-used", isUsed);
+        button.setAttribute("aria-label", `Esfera ${index + 1} de ${vouchers.length}` +
+            (opened[index] ? `, ${isUsed ? "vale usado" : "abierta"}: vale por ${vouchers[index].texto}` : ""));
+    }
+
+    function refreshTree() {
+        vouchers.forEach((_, index) => refreshBall(index));
+        updateHint();
     }
 
     function updateHint() {
         const count = opened.filter(Boolean).length;
         const done = count === vouchers.length;
-        byId("treeHint").textContent = done
-            ? "Ya las abriste todas. Ahora toca el girasol de la punta."
+        const spent = vouchers.filter((item) => Vales.usedAt(item.id)).length;
+        byId("treeHint").textContent = spent === vouchers.length ? "Todos los vales están usados. Qué bonito fue cumplirlos."
+            : done && spent ? `${spent} de ${vouchers.length} vales ${spent === 1 ? "usado" : "usados"}. Los demás te esperan.`
+            : done ? "Ya las abriste todas. Ahora toca el girasol de la punta."
             : count ? `Llevas ${count} de ${vouchers.length} vales.` : "Toca una esfera para ver lo que guarda.";
         top.classList.toggle("is-on", done);
         top.disabled = !done;
@@ -207,13 +225,91 @@
         opened[index] = true;
         justCompleted = !wasDone && opened.every(Boolean);
         Cumple.remember("esfera-" + index);
-        byId("treeBalls").children[index].classList.add("is-open");
-        labelBall(index);
+        current = index;
+        refreshBall(index);
         byId("voucherIcon").textContent = vouchers[index].icono;
         byId("voucherNumber").textContent = `${index + 1} de ${vouchers.length}`;
         byId("voucherText").textContent = vouchers[index].texto;
+        showVoucherState();
         voucher.showModal();
     }
+
+    /* ───────────── Usar un vale ───────────── */
+
+    const DATE = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", year: "numeric" });
+
+    /** Muestra el boleto entero o roto. Roto son dos copias, cada una recortada por la misma rasgadura. */
+    function showVoucherState({ tearing = false, message = "" } = {}) {
+        const pieces = byId("voucherPieces");
+        const usedAt = Vales.usedAt(vouchers[current].id);
+        pieces.querySelector(".voucher-copy")?.remove();
+        pieces.classList.toggle("is-torn", Boolean(usedAt));
+        pieces.classList.toggle("is-tearing", Boolean(usedAt) && tearing);
+        if (usedAt) {
+            const copy = pieces.firstElementChild.cloneNode(true);
+            copy.classList.add("voucher-copy");
+            copy.setAttribute("aria-hidden", "true");
+            copy.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+            pieces.appendChild(copy);
+        }
+        byId("voucherStatus").textContent = message || (usedAt ? `Usado el ${DATE.format(new Date(usedAt))}` : "");
+        byId("voucherUse").hidden = Boolean(usedAt) || !Vales.available;
+        byId("voucherUndo").hidden = !usedAt || !Vales.available;
+    }
+
+    /** Pide la palabra clave de la lista si este dispositivo aún no la tiene. Devuelve true si ya se puede guardar. */
+    function ensureKey() {
+        if (Cumple.isPreview || getWishlistKey()) return Promise.resolve(true);
+        byId("keyHelp").textContent = "Es la misma de nuestra lista. Solo se pide una vez en este dispositivo.";
+        byId("keyInput").value = "";
+        byId("keySubmit").disabled = false;
+        keyDialog.showModal();
+        return new Promise((resolve) => {
+            keyDialog.addEventListener("close", () => resolve(Boolean(getWishlistKey())), { once: true });
+        });
+    }
+
+    byId("keyForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const key = byId("keyInput").value.trim();
+        if (!key) return;
+        byId("keySubmit").disabled = true;
+        try {
+            await sendWishlistAction({ accion: "verificar" }, key);
+            if (!keyDialog.open) return; // se canceló mientras se verificaba
+            setWishlistKey(key);
+            keyDialog.close();
+        } catch (error) {
+            byId("keyHelp").textContent = error.code === "clave" ? "Esa no es la clave. Inténtalo otra vez." : "No se pudo revisar la clave. Inténtalo en un momento.";
+            byId("keySubmit").disabled = false;
+            byId("keyInput").select();
+        }
+    });
+
+    async function changeVoucher(isUsed) {
+        const index = current;
+        if (!(await ensureKey()) || !voucher.open || current !== index) return;
+        const saved = Vales.set(vouchers[index].id, isUsed);
+        showVoucherState({ tearing: isUsed });
+        refreshTree();
+        byId(isUsed ? "voucherUndo" : "voucherUse").focus({ preventScroll: true });
+        if (isUsed) {
+            const box = byId("voucherPieces").getBoundingClientRect();
+            CumpleArt.confetti(voucher, { x: .5, y: (box.top + box.height / 2) / window.innerHeight, count: 70, power: .7 });
+        }
+        try {
+            await saved;
+        } catch (error) {
+            if (error.code === "clave") setWishlistKey("");
+            refreshTree();
+            if (current === index) {
+                showVoucherState({ message: error.code === "clave" ? "La clave cambió. Inténtalo otra vez para escribirla." : "No se pudo guardar. Inténtalo otra vez en un momento." });
+            }
+        }
+    }
+
+    byId("voucherUse").addEventListener("click", () => changeVoucher(true));
+    byId("voucherUndo").addEventListener("click", () => changeVoucher(false));
 
     /* ───────────── Etapas: sobre, carta y árbol ───────────── */
 
@@ -266,11 +362,14 @@
     byId("treeCanvas").insertAdjacentHTML("afterend", gifts());
     byId("treeLights").innerHTML = lights();
     byId("treeBalls").append(...vouchers.map((_, index) => ball(index)));
-    vouchers.forEach((_, index) => labelBall(index));
-    updateHint();
+    refreshTree();
+    Vales.load().then(() => {
+        refreshTree();
+        if (voucher.open) showVoucherState();
+    }).catch((error) => console.warn("No se pudieron leer los vales usados:", error));
 
     top.addEventListener("click", () => topMessage.showModal());
-    [voucher, topMessage].forEach((dialog) => {
+    [voucher, topMessage, keyDialog].forEach((dialog) => {
         dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
         dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
     });

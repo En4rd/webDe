@@ -12,13 +12,16 @@
   <meta name="description" content="Una carta y el árbol de nuestra primera Navidad.">
   <title>Nuestro primer árbol | Nuestro pequeño universo 💛</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="cumple.css">
   <link rel="stylesheet" href="regalos.css">
   <link rel="stylesheet" href="arbol.css">
+  <script src="albums-source.js" defer></script>
   <script src="cumple.js" defer></script>
   <script src="cumple-dibujos.js" defer></script>
+  <script src="vales.js" defer></script>
   <script src="arbol.js" defer></script>
 </head>
 <body class="tree-night">
@@ -57,15 +60,20 @@
   </main>
 
   <dialog class="memory" id="voucher" aria-labelledby="voucherTitle">
-    <div class="voucher">
+    <div class="voucher-pieces" id="voucherPieces"><div class="voucher">
       <div class="voucher-stub"><span id="voucherIcon" aria-hidden="true"></span><small id="voucherNumber"></small></div>
       <div class="voucher-body">
         <h2 id="voucherTitle"><small>Vale por</small> <span id="voucherText"></span></h2>
         <p id="voucherNote"></p>
         <p class="voucher-from" id="voucherFrom"></p>
       </div>
+    </div></div>
+    <p class="voucher-status" id="voucherStatus" role="status"></p>
+    <div class="voucher-actions">
+      <button class="fiesta-button" id="voucherUse" type="button">Usar este vale</button>
+      <button class="fiesta-link" id="voucherUndo" type="button">Pegarlo otra vez</button>
+      <button class="fiesta-link" type="button" data-close>Volver al árbol</button>
     </div>
-    <button class="fiesta-button" type="button" data-close>Volver al árbol</button>
   </dialog>
 
   <dialog class="memory memory-top" id="topMessage" aria-labelledby="topTitle">
@@ -73,6 +81,18 @@
     <h2 id="topTitle"></h2>
     <p id="topText"></p>
     <button class="fiesta-button" type="button" data-close>Volver al árbol</button>
+  </dialog>
+
+  <dialog class="memory memory-top" id="keyDialog" aria-labelledby="keyTitle">
+    <form id="keyForm">
+      <h2 id="keyTitle">Nuestra palabra clave</h2>
+      <p class="key-help" id="keyHelp" role="status"></p>
+      <input id="keyInput" type="password" autocomplete="current-password" aria-label="Palabra clave" required>
+      <div class="voucher-actions">
+        <button class="fiesta-button" id="keySubmit" type="submit">Entrar</button>
+        <button class="fiesta-link" type="button" data-close>Cancelar</button>
+      </div>
+    </form>
   </dialog>
 </body>
 </html>
