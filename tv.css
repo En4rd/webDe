@@ -1,0 +1,26 @@
+/* Solo en la tele: tv.js pone la clase "tv" en <html>. */
+html.tv{scroll-behavior:auto;font-size:calc(17px*var(--tv-zoom,1))}
+html.tv body{scrollbar-width:none}
+html.tv body::-webkit-scrollbar{display:none}
+/* Las páginas de medidas fijas se agrandan completas. */
+html.tv .topbar,html.tv main:not(.album-page,.scene),html.tv .footer,html.tv dialog.memory,html.tv dialog.wish-key{zoom:var(--tv-zoom,1)}
+/* ...y lo que depende del alto de la pantalla descuenta ese aumento. */
+html.tv .tree{--w:min(94vw,560px,calc((100dvh/var(--tv-zoom,1) - 110px)*400/520))}
+html.tv .moment{--photo:clamp(200px,calc(100dvh/var(--tv-zoom,1) - 400px),500px)}
+html.tv dialog.memory{max-height:calc(100dvh/var(--tv-zoom,1) - 24px)}
+/* Los álbumes caben completos en la pantalla. */
+html.tv .memories-shell{width:min(72rem,100%)}
+html.tv .memory-album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html.tv .memory-album-preview,html.tv .memory-album-preview img{min-height:0}
+/* Las teles recortan un poco las orillas. */
+html.tv .topbar,html.tv .footer{padding-left:40px;padding-right:40px}
+html.tv .home,html.tv .timeline-page,html.tv .wish-page{padding-left:40px;padding-right:40px}
+/* Letra legible desde el sillón. */
+html.tv .eyebrow,html.tv .card-kicker{font-size:12px}
+html.tv .card-content p,html.tv .wish-preview li,html.tv .card-action,html.tv .text-link,html.tv .top-back,html.tv .special-ribbon b{font-size:15px}
+html.tv .welcome-copy{font-size:18px}
+html.tv .footer{font-size:12px}
+/* Dónde está el control: siempre a la vista. */
+html.tv :focus{outline:4px solid #e0a526!important;outline-offset:4px;box-shadow:0 0 0 9px rgba(255,255,255,.85),0 10px 34px rgba(80,55,10,.3)}
+html.tv [tabindex="-1"]:focus{outline:0!important;box-shadow:none}
+html.tv .space-card:focus{transform:translateY(-3px)}
