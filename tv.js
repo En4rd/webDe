@@ -188,6 +188,11 @@
             if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.close();
             return;
         }
+        // El panel del deseo y los ajustes del jardín ya saben cerrarse con Escape.
+        if (document.querySelector(".wish-panel.is-open, .settings-menu:not([hidden])")) {
+            document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+            return;
+        }
         if (window.history.length > 1) window.history.back();
     }
 
