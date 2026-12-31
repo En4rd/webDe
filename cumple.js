@@ -90,17 +90,18 @@
             },
             // Un momento por fecha (AAAA-MM-DD). Si hay un álbum de Drive de ese día, salen sus fotos.
             // fotos: nombres de las que quieres mostrar, sin el número; sin esta línea se eligen solas.
+            // simbolo: dibujo para un momento sin fotos (recuerdo-simbolos.js): "mensaje", "platica", "calendario" o "girasoles".
             // Los álbumes de 2026 que no estén aquí se agregan solos, con fraseNueva.
             momentos: [
-                { fecha: "2026-06-09", titulo: "Te mandé mi nuevo número", frase: "Era solo un mensaje. No tenía idea de todo lo que venía detrás." },
-                { fecha: "2026-06-15", titulo: "Nos volvimos a hablar", frase: "Y desde ese día ya no quise que se acabara la plática." },
-                { fecha: "2026-06-25", titulo: "Nuestra primera cita", frase: "Ese día supe que quería una segunda, una tercera y todas las que siguieran." },
-                { fecha: "2026-07-11", titulo: "Nuestro comienzo", frase: "El día en que tú y yo volvimos a ser nosotros." },
+                { fecha: "2026-06-09", titulo: "Te mandé mi nuevo número", frase: "Era solo un mensaje. No tenía idea de todo lo que venía detrás.", simbolo: "mensaje" },
+                { fecha: "2026-06-15", titulo: "Nos volvimos a hablar", frase: "Y desde ese día ya no quise que se acabara la plática.", simbolo: "platica" },
+                { fecha: "2026-06-25", titulo: "Nuestra primera cita", frase: "Ese día supe que quería una segunda, una tercera y todas las que siguieran.", simbolo: "calendario" },
+                { fecha: "2026-07-11", titulo: "Nuestro comienzo", frase: "El día en que tú y yo volvimos a ser nosotros.", simbolo: "girasoles" },
                 { fecha: "2026-09-10", titulo: "La boda", frase: "Fuimos a celebrar el amor de otros y yo no podía dejar de mirar el mío.", fotos: ["Solo Nosotros", "Reflejo", "Instante Feliz"] },
                 { fecha: "2026-10-08", titulo: "Noche de pizza", frase: "Gorros de colores, harina y tú. No me hacía falta nada más.", fotos: ["Noche de Pizza", "Modo chef"] },
                 { fecha: "2026-11-06", titulo: "Nuestro primer viaje", frase: "El mar estaba precioso, y aun así la mejor vista eras tú.", fotos: ["Beso De Mar", "En La Orilla", "Detras De Camaras"] },
                 { fecha: "2026-11-28", titulo: "El zoológico, nuestro segundo viaje", frase: "Vimos linces, osos y un tigre blanco, y mis fotos favoritas son en las que sales tú.", fotos: ["Besito en la mejilla", "Juntos bajo la palapa", "Beso de despedida"] },
-                { fecha: "2026-12-23", titulo: "Tu cumpleaños", frase: "Un día entero para celebrar que existes." },
+                { fecha: "2026-12-23", titulo: "Tu cumpleaños", frase: "Un día entero para celebrar que existes.", fotos: ["Tu sonrisa de cumpleaños", "Tu pastel de Snoopy", "Entre flores y regalos"] },
                 { fecha: "2026-12-25", titulo: "Nuestra primera Navidad", frase: "El primero de muchos árboles." }
             ],
             fraseNueva: "Otro día que quiero guardar para siempre.",
@@ -110,6 +111,21 @@
                 final: "¡Feliz 2027, mi amor!",
                 texto: "Por lo que vivimos, por lo que nos falta y porque el próximo lo empezamos juntos desde el primer día.",
                 firma: "Carlos"
+            },
+            // Después del brindis: una pantalla con este texto y una estrella que abre el video.
+            // video: enlace directo a un .mp4 (se ve tal cual, en HD) o enlace de Google Drive o YouTube.
+            // Sin video, esta parte no aparece.
+            sorpresa: {
+                texto: "Una última *cosa más*",
+                pista: "Toca la estrella",
+                video: "https://xfsrtn88obenmuqm.public.blob.vercel-storage.com/tu-y-yo-hd.mp4"
+            },
+            // Al terminar el video: un audio con tu voz y una onda que se mueve cuando hablas.
+            // audio: enlace directo al archivo. Si lo cambias, hay que volver a calcular voz-onda.js.
+            // Sin audio, esta parte no aparece.
+            voz: {
+                titulo: "Y esto quería *decírtelo yo*",
+                audio: "https://xfsrtn88obenmuqm.public.blob.vercel-storage.com/31-12-2026%2007.32.m4a"
             }
         },
 
@@ -157,6 +173,28 @@
         link(page) {
             if (!isPreview) return page;
             return page + "?fecha=" + (now() < end ? CONFIG.inicio : CONFIG.fin).slice(0, 10);
+        },
+        /** Convierte el enlace configurado en un reproductor, o null si aún no hay video. */
+        player(link) {
+            if (!link) return null;
+            const drive = link.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/);
+            const youtube = link.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+            if (drive || youtube) {
+                const player = document.createElement("iframe");
+                // resourcekey: algunos enlaces de Drive lo necesitan para abrirse sin iniciar sesión.
+                const key = link.match(/[?&]resourcekey=([\w-]+)/);
+                player.src = drive
+                    ? "https://drive.google.com/file/d/" + drive[1] + "/preview" + (key ? "?resourcekey=" + key[1] : "")
+                    : "https://www.youtube-nocookie.com/embed/" + youtube[1] + "?autoplay=1&playsinline=1&rel=0";
+                player.allow = "autoplay; fullscreen; encrypted-media";
+                player.allowFullscreen = true;
+                return player;
+            }
+            const player = document.createElement("video");
+            player.src = link;
+            player.controls = true;
+            player.playsInline = true;
+            return player;
         },
         /** Recuerda algo en este navegador. La vista previa no deja rastro. */
         remember(key) {

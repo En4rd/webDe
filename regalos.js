@@ -59,32 +59,9 @@
     });
     letterAgain.addEventListener("click", () => { showStage("carta"); letter.focus({ preventScroll: true }); });
 
-    /** Convierte el enlace configurado en un reproductor, o null si aún no hay video. */
-    function createPlayer(link) {
-        if (!link) return null;
-        const drive = link.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/);
-        const youtube = link.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
-        if (drive || youtube) {
-            const player = document.createElement("iframe");
-            // resourcekey: algunos enlaces de Drive lo necesitan para abrirse sin iniciar sesión.
-            const key = link.match(/[?&]resourcekey=([\w-]+)/);
-            player.src = drive
-                ? "https://drive.google.com/file/d/" + drive[1] + "/preview" + (key ? "?resourcekey=" + key[1] : "")
-                : "https://www.youtube-nocookie.com/embed/" + youtube[1] + "?autoplay=1&playsinline=1&rel=0";
-            player.allow = "autoplay; fullscreen; encrypted-media";
-            player.allowFullscreen = true;
-            return player;
-        }
-        const player = document.createElement("video");
-        player.src = link;
-        player.controls = true;
-        player.playsInline = true;
-        return player;
-    }
-
     function showVideo(index) {
         const gift = gifts[index];
-        const player = createPlayer(gift.video);
+        const player = Cumple.player(gift.video);
         title.textContent = gift.titulo;
         // Respaldo por si el reproductor de Drive o YouTube no carga dentro de la página.
         const link = document.getElementById("giftVideoLink");
