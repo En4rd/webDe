@@ -104,6 +104,10 @@
         photoStack.disabled = cards.length < 2;
         photoStack.setAttribute("aria-label", `Foto ${front + 1} de ${cards.length}` + (caption ? `: ${caption}` : "") + (cards.length > 1 ? ". Ver la siguiente" : ""));
         document.querySelector(".moment").classList.toggle("no-photos", !cards.length);
+        // Sin fotos (o si ninguna cargó) se muestra el dibujo del momento.
+        const drawing = cards.length ? "" : momentSymbol(moments[current]);
+        byId("symbol").innerHTML = drawing;
+        byId("symbol").hidden = !drawing;
     }
 
     function showMoment(index) {

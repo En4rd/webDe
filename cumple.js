@@ -90,17 +90,18 @@
             },
             // Un momento por fecha (AAAA-MM-DD). Si hay un álbum de Drive de ese día, salen sus fotos.
             // fotos: nombres de las que quieres mostrar, sin el número; sin esta línea se eligen solas.
+            // simbolo: dibujo para un momento sin fotos (recuerdo-simbolos.js): "mensaje", "platica", "calendario" o "girasoles".
             // Los álbumes de 2026 que no estén aquí se agregan solos, con fraseNueva.
             momentos: [
-                { fecha: "2026-06-09", titulo: "Te mandé mi nuevo número", frase: "Era solo un mensaje. No tenía idea de todo lo que venía detrás." },
-                { fecha: "2026-06-15", titulo: "Nos volvimos a hablar", frase: "Y desde ese día ya no quise que se acabara la plática." },
-                { fecha: "2026-06-25", titulo: "Nuestra primera cita", frase: "Ese día supe que quería una segunda, una tercera y todas las que siguieran." },
-                { fecha: "2026-07-11", titulo: "Nuestro comienzo", frase: "El día en que tú y yo volvimos a ser nosotros." },
+                { fecha: "2026-06-09", titulo: "Te mandé mi nuevo número", frase: "Era solo un mensaje. No tenía idea de todo lo que venía detrás.", simbolo: "mensaje" },
+                { fecha: "2026-06-15", titulo: "Nos volvimos a hablar", frase: "Y desde ese día ya no quise que se acabara la plática.", simbolo: "platica" },
+                { fecha: "2026-06-25", titulo: "Nuestra primera cita", frase: "Ese día supe que quería una segunda, una tercera y todas las que siguieran.", simbolo: "calendario" },
+                { fecha: "2026-07-11", titulo: "Nuestro comienzo", frase: "El día en que tú y yo volvimos a ser nosotros.", simbolo: "girasoles" },
                 { fecha: "2026-09-10", titulo: "La boda", frase: "Fuimos a celebrar el amor de otros y yo no podía dejar de mirar el mío.", fotos: ["Solo Nosotros", "Reflejo", "Instante Feliz"] },
                 { fecha: "2026-10-08", titulo: "Noche de pizza", frase: "Gorros de colores, harina y tú. No me hacía falta nada más.", fotos: ["Noche de Pizza", "Modo chef"] },
                 { fecha: "2026-11-06", titulo: "Nuestro primer viaje", frase: "El mar estaba precioso, y aun así la mejor vista eras tú.", fotos: ["Beso De Mar", "En La Orilla", "Detras De Camaras"] },
                 { fecha: "2026-11-28", titulo: "El zoológico, nuestro segundo viaje", frase: "Vimos linces, osos y un tigre blanco, y mis fotos favoritas son en las que sales tú.", fotos: ["Besito en la mejilla", "Juntos bajo la palapa", "Beso de despedida"] },
-                { fecha: "2026-12-23", titulo: "Tu cumpleaños", frase: "Un día entero para celebrar que existes." },
+                { fecha: "2026-12-23", titulo: "Tu cumpleaños", frase: "Un día entero para celebrar que existes.", fotos: ["Tu sonrisa de cumpleaños", "Tu pastel de Snoopy", "Entre flores y regalos"] },
                 { fecha: "2026-12-25", titulo: "Nuestra primera Navidad", frase: "El primero de muchos árboles." }
             ],
             fraseNueva: "Otro día que quiero guardar para siempre.",
