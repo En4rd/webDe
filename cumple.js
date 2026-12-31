@@ -118,7 +118,7 @@
             sorpresa: {
                 texto: "Una última *cosa más*",
                 pista: "Toca la estrella",
-                video: ""
+                video: "https://xfsrtn88obenmuqm.public.blob.vercel-storage.com/tu-y-yo-hd.mp4"
             }
         },
 
