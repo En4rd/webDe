@@ -111,6 +111,14 @@
                 final: "¡Feliz 2027, mi amor!",
                 texto: "Por lo que vivimos, por lo que nos falta y porque el próximo lo empezamos juntos desde el primer día.",
                 firma: "Carlos"
+            },
+            // Después del brindis: una pantalla con este texto y una estrella que abre el video.
+            // video: enlace directo a un .mp4 (se ve tal cual, en HD) o enlace de Google Drive o YouTube.
+            // Sin video, esta parte no aparece.
+            sorpresa: {
+                texto: "Una última *cosa más*",
+                pista: "Toca la estrella",
+                video: ""
             }
         },
 
@@ -158,6 +166,28 @@
         link(page) {
             if (!isPreview) return page;
             return page + "?fecha=" + (now() < end ? CONFIG.inicio : CONFIG.fin).slice(0, 10);
+        },
+        /** Convierte el enlace configurado en un reproductor, o null si aún no hay video. */
+        player(link) {
+            if (!link) return null;
+            const drive = link.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/);
+            const youtube = link.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+            if (drive || youtube) {
+                const player = document.createElement("iframe");
+                // resourcekey: algunos enlaces de Drive lo necesitan para abrirse sin iniciar sesión.
+                const key = link.match(/[?&]resourcekey=([\w-]+)/);
+                player.src = drive
+                    ? "https://drive.google.com/file/d/" + drive[1] + "/preview" + (key ? "?resourcekey=" + key[1] : "")
+                    : "https://www.youtube-nocookie.com/embed/" + youtube[1] + "?autoplay=1&playsinline=1&rel=0";
+                player.allow = "autoplay; fullscreen; encrypted-media";
+                player.allowFullscreen = true;
+                return player;
+            }
+            const player = document.createElement("video");
+            player.src = link;
+            player.controls = true;
+            player.playsInline = true;
+            return player;
         },
         /** Recuerda algo en este navegador. La vista previa no deja rastro. */
         remember(key) {

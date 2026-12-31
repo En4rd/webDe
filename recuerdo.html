@@ -77,9 +77,28 @@
       <div class="toast-after" id="toastAfter">
         <p class="toast-text" id="toastText"></p>
         <p class="toast-sign" id="toastSign"></p>
-        <button class="fiesta-link" id="again" type="button">Verlo otra vez</button>
+        <div class="toast-nav">
+          <button class="fiesta-link" id="again" type="button">Verlo otra vez</button>
+          <button class="fiesta-button" id="toSurprise" type="button" hidden>Seguir</button>
+        </div>
       </div>
     </section>
+
+    <!-- Una última cosa más: la estrella se abre y aparece el video. -->
+    <section class="year-stage year-center surprise" data-stage="sorpresa" aria-labelledby="surpriseTitle" hidden>
+      <h2 id="surpriseTitle" tabindex="-1"></h2>
+      <button class="surprise-star" id="surpriseStar" type="button" aria-label="Ver el video">
+        <svg viewBox="-60 -60 120 120" aria-hidden="true"></svg>
+      </button>
+      <p class="surprise-hint" id="surpriseHint" aria-hidden="true"></p>
+    </section>
   </main>
+
+  <dialog class="film" id="film" aria-label="Video">
+    <p class="film-wait" id="filmWait" role="status"></p>
+    <div class="film-frame" id="filmFrame"></div>
+    <button class="film-close" id="filmClose" type="button" autofocus aria-label="Cerrar el video">✕</button>
+    <a class="film-link" id="filmLink" target="_blank" rel="noopener" hidden>¿No se ve? Ábrelo aquí</a>
+  </dialog>
 </body>
 </html>

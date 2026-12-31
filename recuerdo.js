@@ -148,6 +148,7 @@
         if (mediaCount && mediaCount.photos) parts.push(`${mediaCount.photos} fotos`);
         byId("skyText").textContent = `${parts.slice(0, -1).join(", ")} y ${parts[parts.length - 1]}. ${config.cielo.texto}`;
         lightStars(moments.length, true);
+        prepareFilm();
         showStage("cielo");
     }
 
@@ -170,6 +171,66 @@
         }, CumpleArt.reduceMotion ? 0 : 450);
     }
 
+    /* ───────────── Una última cosa más ───────────── */
+
+    const surprise = config.sorpresa || {};
+    const film = byId("film");
+    let player = null;
+    let seen = false;
+
+    /** Crea el reproductor antes de tiempo para que el video ya vaya cargando durante el brindis. */
+    function prepareFilm() {
+        if (player || !surprise.video) return;
+        player = Cumple.player(surprise.video);
+        player.title = "Video";
+        if (!(player instanceof HTMLVideoElement)) return;
+        player.preload = "auto";
+        player.addEventListener("playing", () => film.classList.add("is-playing"));
+        player.addEventListener("ended", () => film.close());
+        player.addEventListener("error", filmFailed);
+    }
+
+    function filmFailed() {
+        byId("filmWait").textContent = "El video no cargó. Revisa el internet o ábrelo aquí abajo.";
+        film.classList.add("is-failed");
+        byId("filmLink").hidden = false;
+    }
+
+    function showSurprise() {
+        prepareFilm();
+        showStage("sorpresa");
+    }
+
+    /** La estrella se abre hasta llenar la pantalla. El toque permite que el video empiece con sonido. */
+    function openFilm(event) {
+        const isFile = player instanceof HTMLVideoElement;
+        const box = event.currentTarget.getBoundingClientRect();
+        film.style.setProperty("--x", `${box.left + box.width / 2}px`);
+        film.style.setProperty("--y", `${box.top + box.height / 2}px`);
+        film.className = "film" + (player && !isFile ? " is-embed" : "");
+        byId("filmLink").hidden = !player || isFile;
+        byId("filmLink").href = surprise.video || "#";
+        byId("filmWait").textContent = player ? "Ya casi…" : "Este video todavía viene en camino. 💛";
+        byId("filmFrame").replaceChildren(...(player ? [player] : []));
+        film.showModal();
+        if (!isFile) return;
+        // Si falló antes de tiempo (sin internet, por ejemplo), se intenta de nuevo.
+        if (player.error) player.load();
+        player.currentTime = 0;
+        // Si el navegador no deja empezar solo, quedan los controles para darle reproducir.
+        player.play().catch(() => { if (!player.error) film.classList.add("is-playing"); });
+    }
+
+    /** Al terminar o cerrar el video se vuelve al brindis, con los fuegos artificiales. */
+    function leaveFilm() {
+        if (player instanceof HTMLVideoElement) player.pause();
+        byId("filmFrame").replaceChildren();
+        seen = true;
+        byId("toSurprise").textContent = "Ver el video otra vez";
+        showStage("brindis");
+        startFireworks();
+    }
+
     function move(step) {
         const next = current + step;
         if (next < 0) showStage("portada");
@@ -185,6 +246,16 @@
             <path d="M${x - 24} 96l5 82q2 26 19 26t19-26l5-82zM${x} 204v78M${x - 25} 286q25-10 50 0z" fill="none" stroke="#fff4d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M${x - 15} 108l3 52" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>`;
         const rays = Array.from({ length: 9 }, (_, i) => `<path d="M150 60v-24" transform="rotate(${-80 + i * 20} 150 92)"/>`).join("");
         return `<svg viewBox="40 24 220 272" aria-hidden="true">${glass(105, "left")}${glass(195, "right")}<g class="clink" stroke="#ffe7a6" stroke-width="4" stroke-linecap="round">${rays}</g></svg>`;
+    }
+
+    function star() {
+        const points = Array.from({ length: 10 }, (_, i) => {
+            const angle = (Math.PI * i) / 5 - Math.PI / 2;
+            const reach = i % 2 ? 15 : 32;
+            return `${(Math.cos(angle) * reach).toFixed(1)},${(Math.sin(angle) * reach).toFixed(1)}`;
+        }).join(" ");
+        const rays = Array.from({ length: 12 }, (_, i) => `<path d="M0-${i % 2 ? 44 : 42}v-${i % 2 ? 5 : 12}" transform="rotate(${i * 30})"/>`).join("");
+        return `<g class="star-rays" stroke="#ffe7a6" stroke-width="2.6" stroke-linecap="round">${rays}</g><polygon class="star-body" points="${points}" fill="#ffd45e" stroke="#ffd45e" stroke-width="9" stroke-linejoin="round"/>`;
     }
 
     let fireworksOn = false;
@@ -280,6 +351,21 @@
     byId("toToast").textContent = `Brindar por el ${year + 1}`;
     byId("toastText").textContent = config.brindis.texto;
     byId("toastSign").textContent = config.brindis.firma;
+    emphasize(byId("surpriseTitle"), surprise.texto || "");
+    // Las palabras aparecen de una en una.
+    let word = 0;
+    byId("surpriseTitle").replaceChildren(...[...byId("surpriseTitle").childNodes].flatMap((node) =>
+        node.textContent.split(/(\s+)/).filter(Boolean).map((text) => {
+            if (!text.trim()) return document.createTextNode(" ");
+            const span = document.createElement(node.nodeName === "EM" ? "em" : "span");
+            span.textContent = text;
+            span.style.setProperty("--i", word++);
+            return span;
+        })));
+    byId("surpriseHint").textContent = surprise.pista || "";
+    byId("surpriseStar").firstElementChild.innerHTML = star();
+    // En la vista previa se muestra aunque el video todavía no esté puesto.
+    byId("toSurprise").hidden = !surprise.video && !Cumple.isPreview;
     byId("glasses").innerHTML = glasses();
     byId("sky").innerHTML = Array.from({ length: 70 }, () =>
         `<i style="--x:${(Math.random() * 100).toFixed(1)};--y:${(Math.random() * 90).toFixed(1)};--s:${(1 + Math.random() * 2).toFixed(1)}"></i>`).join("");
@@ -300,6 +386,10 @@
     byId("toToast").addEventListener("click", showToast);
     byId("cheers").addEventListener("click", clink);
     byId("glasses").addEventListener("click", clink);
+    byId("toSurprise").addEventListener("click", (event) => (seen ? openFilm(event) : showSurprise()));
+    byId("surpriseStar").addEventListener("click", openFilm);
+    byId("filmClose").addEventListener("click", () => film.close());
+    film.addEventListener("close", leaveFilm);
     byId("again").addEventListener("click", () => showStage("portada"));
     photoStack.addEventListener("click", () => {
         front = (front + 1) % photoStack.children.length;
