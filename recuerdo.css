@@ -116,6 +116,19 @@ html:has(.year-night){background:#1f2f5c}
 .film-link{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 16px;border-radius:20px;background:#0b1430;color:#ffe3a0;font-size:14px;white-space:nowrap}
 .film.is-embed .film-frame{inset:0 0 calc(62px + env(safe-area-inset-bottom));height:auto}
 @keyframes film-open{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
+/* Su voz */
+.voice{gap:26px}
+.voice h2{font:600 clamp(42px,10vw,72px)/1.1 Caveat,'Segoe Print','Bradley Hand',cursive;letter-spacing:0}
+.voice-wave{display:block;-webkit-mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent);width:min(100%,720px);height:clamp(130px,30dvh,260px)}
+.voice-play{width:84px;height:84px;padding:0;border:0;border-radius:50%;background:#f0bf4c;color:#1b2850;box-shadow:0 9px 24px rgba(4,9,26,.35);cursor:pointer;transition:transform .2s ease,background .2s ease}
+.voice-play:hover{background:#ffd470}
+.voice-play:active{transform:scale(.95)}
+.voice-play:focus-visible{outline:3px solid #ffe3a0;outline-offset:4px}
+.voice-play svg{display:block;width:48px;margin:auto}
+.icon-play{fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+.icon-pause{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round}
+.voice-play:not(.is-on) .icon-pause,.voice-play.is-on .icon-play{display:none}
+.voice .year-text:empty{display:none}
 @media(max-width:760px){
 .year-stage{padding:12px 20px 24px}
 .moment{--photo:max(150px,calc(100dvh - 540px));grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:16px;text-align:center}

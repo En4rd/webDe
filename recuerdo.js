@@ -203,6 +203,7 @@
 
     /** La estrella se abre hasta llenar la pantalla. El toque permite que el video empiece con sonido. */
     function openFilm(event) {
+        if (speech && !speech.src) speech.src = voice.audio;
         const isFile = player instanceof HTMLVideoElement;
         const box = event.currentTarget.getBoundingClientRect();
         film.style.setProperty("--x", `${box.left + box.width / 2}px`);
@@ -227,8 +228,104 @@
         byId("filmFrame").replaceChildren();
         seen = true;
         byId("toSurprise").textContent = "Ver el video otra vez";
+        if (voice.audio || Cumple.isPreview) showVoice();
+        else returnToToast();
+    }
+
+    function returnToToast() {
         showStage("brindis");
         startFireworks();
+    }
+
+    /* ───────────── Su voz ───────────── */
+
+    const voice = config.voz || {};
+    const speech = voice.audio ? new Audio() : null;
+    const LEVELS_PER_SECOND = 20;
+    let talking = false;
+
+    /** Volumen (0 a 1) del audio en ese segundo. Sin audio todavía, uno inventado para la vista previa. */
+    function voiceLevel(seconds) {
+        if (!voice.onda) return Math.max(0, Math.sin(seconds * 1.7)) * (.55 + .45 * Math.sin(seconds * 13) * Math.sin(seconds * 7.3));
+        const at = seconds * LEVELS_PER_SECOND;
+        const value = (index) => (parseInt(voice.onda[index], 36) || 0) / 35;
+        return value(Math.floor(at)) + (value(Math.floor(at) + 1) - value(Math.floor(at))) * (at % 1);
+    }
+
+    function setTalking(on) {
+        talking = on;
+        byId("voicePlay").classList.toggle("is-on", on);
+        byId("voicePlay").setAttribute("aria-label", on ? "Pausar" : "Escuchar");
+    }
+
+    function showVoice() {
+        byId("voiceNote").textContent = voice.audio ? "" : "Vista previa: aquí va a ir tu audio. 💛";
+        showStage("voz");
+        drawWave();
+    }
+
+    function toggleVoice() {
+        if (!speech) { setTalking(!talking); return; }
+        if (!speech.paused) { speech.pause(); return; }
+        byId("voiceNote").textContent = "";
+        if (speech.error) speech.load();
+        speech.play().catch(() => { if (speech.error) voiceFailed(); });
+    }
+
+    function voiceFailed() {
+        setTalking(false);
+        byId("voiceNote").textContent = "El audio no cargó. Revisa el internet y tócalo otra vez.";
+    }
+
+    function drawWave() {
+        const stage = document.querySelector(".voice");
+        const canvas = byId("voiceWave");
+        const context = canvas.getContext("2d");
+        const LINES = [["#ffd45e", 1, 0, 3.4], ["#ff9aa8", .72, 1.9, 2.4], ["#9fc0ff", .5, 3.7, 2]];
+        let level = 0;
+        let phase = 0;
+        let last = performance.now();
+
+        function frame(time) {
+            if (stage.hidden) return;
+            const step = Math.min(.05, Math.max(0, (time - last) / 1000));
+            last = time;
+            const target = talking ? voiceLevel(speech ? speech.currentTime : time / 1000) : 0;
+            // Sube rápido con la voz y baja con suavidad.
+            level += (target - level) * (1 - Math.exp(-step * (target > level ? 22 : 9)));
+            if (!CumpleArt.reduceMotion) phase += step * (1.4 + level * 5);
+
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+                canvas.width = Math.round(width * ratio);
+                canvas.height = Math.round(height * ratio);
+            }
+            context.setTransform(ratio, 0, 0, ratio, 0, 0);
+            context.clearRect(0, 0, width, height);
+            context.lineCap = "round";
+            context.lineJoin = "round";
+            [...LINES].reverse().forEach(([color, size, shift, thickness]) => {
+                const reach = (height / 2 - 8) * (.05 + level * .95) * size;
+                context.beginPath();
+                for (let x = 0; x <= width; x += 3) {
+                    const along = x / width;
+                    // Las puntas quedan quietas y el centro es lo que más se mueve.
+                    const taper = Math.sin(Math.PI * along) ** 2;
+                    const wave = Math.sin(along * 15 - phase * 2.2 + shift) * .7 + Math.sin(along * 27 - phase * 3.1 + shift * 2) * .3;
+                    context.lineTo(x, height / 2 + wave * taper * reach);
+                }
+                context.strokeStyle = color;
+                context.lineWidth = thickness;
+                context.globalAlpha = size === 1 ? 1 : .75;
+                context.shadowColor = color;
+                context.shadowBlur = 6 + level * 16;
+                context.stroke();
+            });
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
     }
 
     function move(step) {
@@ -351,6 +448,8 @@
     byId("toToast").textContent = `Brindar por el ${year + 1}`;
     byId("toastText").textContent = config.brindis.texto;
     byId("toastSign").textContent = config.brindis.firma;
+    emphasize(byId("voiceTitle"), voice.titulo || "");
+    byId("voicePlay").innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="icon-play" d="M18 12.5v23l19-11.5z"/><path class="icon-pause" d="M17 13v22M31 13v22"/></svg>';
     emphasize(byId("surpriseTitle"), surprise.texto || "");
     // Las palabras aparecen de una en una.
     let word = 0;
@@ -390,6 +489,12 @@
     byId("surpriseStar").addEventListener("click", openFilm);
     byId("filmClose").addEventListener("click", () => film.close());
     film.addEventListener("close", leaveFilm);
+    byId("voicePlay").addEventListener("click", toggleVoice);
+    byId("voiceBack").addEventListener("click", () => { if (speech) speech.pause(); setTalking(false); returnToToast(); });
+    if (speech) {
+        speech.addEventListener("playing", () => setTalking(true));
+        ["pause", "ended", "waiting"].forEach((type) => speech.addEventListener(type, () => setTalking(false)));
+    }
     byId("again").addEventListener("click", () => showStage("portada"));
     photoStack.addEventListener("click", () => {
         front = (front + 1) % photoStack.children.length;

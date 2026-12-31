@@ -92,6 +92,15 @@
       </button>
       <p class="surprise-hint" id="surpriseHint" aria-hidden="true"></p>
     </section>
+
+    <!-- Un audio con su voz: la onda crece con el volumen de lo que dice. -->
+    <section class="year-stage year-center voice" data-stage="voz" aria-labelledby="voiceTitle" hidden>
+      <h2 id="voiceTitle" tabindex="-1"></h2>
+      <canvas class="voice-wave" id="voiceWave" aria-hidden="true"></canvas>
+      <button class="voice-play" id="voicePlay" type="button" aria-label="Escuchar"></button>
+      <p class="year-text" id="voiceNote" role="status"></p>
+      <button class="fiesta-link" id="voiceBack" type="button">Volver al brindis</button>
+    </section>
   </main>
 
   <dialog class="film" id="film" aria-label="Video">
