@@ -117,7 +117,7 @@ html:has(.year-night){background:#1f2f5c}
 .film.is-embed .film-frame{inset:0 0 calc(62px + env(safe-area-inset-bottom));height:auto}
 @keyframes film-open{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
 /* Su voz */
-.voice{gap:26px}
+.voice{gap:clamp(12px,3dvh,26px)}
 .voice h2{font:600 clamp(42px,10vw,72px)/1.1 Caveat,'Segoe Print','Bradley Hand',cursive;letter-spacing:0}
 .voice-wave{display:block;-webkit-mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent);width:min(100%,720px);height:clamp(130px,30dvh,260px)}
 .voice-play{width:84px;height:84px;padding:0;border:0;border-radius:50%;background:#f0bf4c;color:#1b2850;box-shadow:0 9px 24px rgba(4,9,26,.35);cursor:pointer;transition:transform .2s ease,background .2s ease}
@@ -128,6 +128,13 @@ html:has(.year-night){background:#1f2f5c}
 .icon-play{fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
 .icon-pause{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round}
 .voice-play:not(.is-on) .icon-pause,.voice-play.is-on .icon-play{display:none}
+.voice-time{display:flex;align-items:center;gap:14px;width:min(100%,420px);margin-top:-6px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--c-text)}
+.voice-time input{flex:1;min-width:0;height:28px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+.voice-time input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,#f0bf4c var(--done,0%),rgba(255,236,190,.22) var(--done,0%))}
+.voice-time input::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,#f0bf4c var(--done,0%),rgba(255,236,190,.22) var(--done,0%))}
+.voice-time input::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-6px;border-radius:50%;background:#ffe3a0}
+.voice-time input::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:#ffe3a0}
+.voice-time input:focus-visible{outline:2px solid #ffe3a0;outline-offset:2px;border-radius:9px}
 .voice .year-text:empty{display:none}
 @media(max-width:760px){
 .year-stage{padding:12px 20px 24px}

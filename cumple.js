@@ -121,13 +121,11 @@
                 video: "https://xfsrtn88obenmuqm.public.blob.vercel-storage.com/tu-y-yo-hd.mp4"
             },
             // Al terminar el video: un audio con tu voz y una onda que se mueve cuando hablas.
-            // audio: enlace directo al archivo. onda: el volumen del audio, 20 valores por segundo de 0 a z;
-            // sale del mismo audio, así que hay que volver a calcularla si lo cambias.
+            // audio: enlace directo al archivo. Si lo cambias, hay que volver a calcular voz-onda.js.
             // Sin audio, esta parte no aparece.
             voz: {
                 titulo: "Y esto quería *decírtelo yo*",
-                audio: "",
-                onda: ""
+                audio: "https://xfsrtn88obenmuqm.public.blob.vercel-storage.com/31-12-2026%2007.32.m4a"
             }
         },
 

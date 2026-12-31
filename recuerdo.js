@@ -227,7 +227,7 @@
         if (player instanceof HTMLVideoElement) player.pause();
         byId("filmFrame").replaceChildren();
         seen = true;
-        byId("toSurprise").textContent = "Ver el video otra vez";
+        byId("toSurprise").textContent = "Ver el video";
         if (voice.audio || Cumple.isPreview) showVoice();
         else returnToToast();
     }
@@ -241,14 +241,16 @@
 
     const voice = config.voz || {};
     const speech = voice.audio ? new Audio() : null;
+    const levels = window.VOZ_ONDA || "";
     const LEVELS_PER_SECOND = 20;
     let talking = false;
+    let awake = null;
 
     /** Volumen (0 a 1) del audio en ese segundo. Sin audio todavía, uno inventado para la vista previa. */
     function voiceLevel(seconds) {
-        if (!voice.onda) return Math.max(0, Math.sin(seconds * 1.7)) * (.55 + .45 * Math.sin(seconds * 13) * Math.sin(seconds * 7.3));
+        if (!levels) return Math.max(0, Math.sin(seconds * 1.7)) * (.55 + .45 * Math.sin(seconds * 13) * Math.sin(seconds * 7.3));
         const at = seconds * LEVELS_PER_SECOND;
-        const value = (index) => (parseInt(voice.onda[index], 36) || 0) / 35;
+        const value = (index) => (parseInt(levels[index], 36) || 0) / 35;
         return value(Math.floor(at)) + (value(Math.floor(at) + 1) - value(Math.floor(at))) * (at % 1);
     }
 
@@ -256,6 +258,29 @@
         talking = on;
         byId("voicePlay").classList.toggle("is-on", on);
         byId("voicePlay").setAttribute("aria-label", on ? "Pausar" : "Escuchar");
+    }
+
+    /** Mientras suena el audio la pantalla del teléfono no se apaga. */
+    async function keepAwake(on) {
+        try {
+            if (on && !awake && navigator.wakeLock) {
+                awake = await navigator.wakeLock.request("screen");
+                awake.addEventListener("release", () => { awake = null; });
+                if (speech.paused) await awake.release();
+            } else if (!on && awake) await awake.release();
+        } catch (error) { /* el navegador no lo permite: se apaga como siempre */ }
+    }
+
+    function updateClock() {
+        const total = speech.duration;
+        if (!Number.isFinite(total)) return;
+        const text = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+        byId("voiceTime").hidden = false;
+        byId("voiceSeek").max = Math.floor(total);
+        byId("voiceSeek").value = speech.currentTime;
+        byId("voiceSeek").style.setProperty("--done", `${(speech.currentTime / total) * 100}%`);
+        byId("voiceSeek").setAttribute("aria-valuetext", `${text(speech.currentTime)} de ${text(total)}`);
+        byId("voiceClock").textContent = `${text(speech.currentTime)} / ${text(total)}`;
     }
 
     function showVoice() {
@@ -494,6 +519,11 @@
     if (speech) {
         speech.addEventListener("playing", () => setTalking(true));
         ["pause", "ended", "waiting"].forEach((type) => speech.addEventListener(type, () => setTalking(false)));
+        speech.addEventListener("play", () => keepAwake(true));
+        ["pause", "ended"].forEach((type) => speech.addEventListener(type, () => keepAwake(false)));
+        ["loadedmetadata", "timeupdate", "seeked"].forEach((type) => speech.addEventListener(type, updateClock));
+        byId("voiceSeek").addEventListener("input", (event) => { speech.currentTime = Number(event.target.value); });
+        document.addEventListener("visibilitychange", () => { if (!document.hidden && !speech.paused) keepAwake(true); });
     }
     byId("again").addEventListener("click", () => showStage("portada"));
     photoStack.addEventListener("click", () => {

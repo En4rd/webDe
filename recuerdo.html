@@ -22,6 +22,7 @@
   <script src="cumple-dibujos.js" defer></script>
   <script src="cuenta-regresiva.js" defer></script>
   <script src="recuerdo-simbolos.js" defer></script>
+  <script src="voz-onda.js" defer></script>
   <script src="recuerdo.js" defer></script>
 </head>
 <body class="year-night">
@@ -98,6 +99,10 @@
       <h2 id="voiceTitle" tabindex="-1"></h2>
       <canvas class="voice-wave" id="voiceWave" aria-hidden="true"></canvas>
       <button class="voice-play" id="voicePlay" type="button" aria-label="Escuchar"></button>
+      <div class="voice-time" id="voiceTime" hidden>
+        <input id="voiceSeek" type="range" min="0" max="100" step="1" value="0" aria-label="Avanzar o regresar el audio">
+        <span id="voiceClock"></span>
+      </div>
       <p class="year-text" id="voiceNote" role="status"></p>
       <button class="fiesta-link" id="voiceBack" type="button">Volver al brindis</button>
     </section>
