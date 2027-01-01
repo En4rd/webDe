@@ -39,3 +39,43 @@ html.tv .toast-text{max-width:820px}
 html.tv .toast{gap:12px}
 html.tv .year-show-copy{zoom:var(--tv-zoom,1)}
 html.tv .year-show h2{font-size:64px}
+
+/* ───── Menos trabajo para el procesador de la tele ─────
+   Lo que se mueve lo hace en pocas capas grandes y nada se desenfoca mientras algo se mueve detrás. */
+html.tv *,html.tv *::before,html.tv *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.tv .page-glow{display:none}
+/* Jardín */
+html.tv .garden{transform:none;transition:opacity .8s ease}
+html.tv .garden .field{transition:none}
+html.tv .scene>.stars{display:none}
+html.tv .flower-row{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform;animation:tv-sway calc(5s + var(--row)*.8s) ease-in-out calc(var(--row)*-1.7s) infinite alternate}
+@keyframes tv-sway{from{transform:skewX(-1.1deg)}to{transform:skewX(1.5deg)}}
+html.tv .flower{animation:none;transform:scale(var(--scale))}
+html.tv .flower-stem,html.tv .flower-head,html.tv .flower.is-milestone .flower-head::before{animation:none}
+/* Solo titilan las últimas: si se mezclan con las quietas, cada estrella ocupa su propia capa. */
+html.tv .star:nth-child(-n+52),html.tv .garden .sun{animation:none}
+html.tv .star{box-shadow:none}
+html.tv .star:nth-child(-n+52){opacity:.75}
+/* Un fondo casi invisible hace que el navegador junte todo lo de encima en una sola imagen. */
+html.tv .garden .stars{background:rgba(255,255,255,.004)}
+html.tv .flower-row::before{position:absolute;inset:-50% 0 -1rem;background:rgba(0,0,0,.004);content:""}
+html.tv .garden:not(.night-mode) .star,html.tv .garden:not(.night-mode) .firefly,html.tv .garden.night-mode .insects{display:none}
+html.tv .firefly:nth-child(n+8),html.tv .insect:nth-child(n+6),html.tv .cloud2{display:none}
+html.tv .cloud{filter:none;will-change:transform}
+html.tv .garden.is-twilight .field{filter:none}
+html.tv .field::before{filter:none}
+html.tv .message{background:linear-gradient(160deg,rgba(255,253,244,.93),rgba(255,248,228,.88));box-shadow:none}
+html.tv .garden.is-twilight .message{background:linear-gradient(160deg,rgba(70,40,80,.82),rgba(110,56,70,.76));box-shadow:none}
+html.tv .garden.night-mode .message{background:linear-gradient(160deg,rgba(12,20,50,.86),rgba(20,28,64,.8));box-shadow:none}
+html.tv .celebration-piece{text-shadow:none;box-shadow:none}
+/* Los recuerdos y "Nuestro tiempo" tapan el jardín: mientras, se detiene. */
+html.tv .garden:is(.memories-page-open,.love-page-open) :is(.flower-row,.star,.firefly,.insect,.cloud,.falling-petal,.celebration-piece){animation-play-state:paused}
+/* Inicio y Nuestro 2026 */
+html.tv .fireworks span{will-change:transform,opacity}
+html.tv .year-sky i:nth-child(-n+62){animation:none}
+html.tv .constellation.is-full,html.tv .surprise-star svg{filter:none}
+html.tv .film[open]{animation:year-in .5s ease both}
+/* Si aun así va lento (tv.js lo mide), se queda quieto lo que solo adorna. */
+html.tv-lenta :is(.flower-row,.cloud,.star,.year-sky i,.fireworks span){animation:none}
+html.tv-lenta :is(.firefly,.insect,.falling-petal,.celebration){display:none}
+html.tv-lenta .star{opacity:.75}

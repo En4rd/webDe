@@ -324,7 +324,7 @@
             level += (target - level) * (1 - Math.exp(-step * (target > level ? 22 : 9)));
             if (!CumpleArt.reduceMotion) phase += step * (1.4 + level * 5);
 
-            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            const ratio = window.Tv ? 1 : Math.min(window.devicePixelRatio || 1, 2);
             const width = canvas.clientWidth;
             const height = canvas.clientHeight;
             if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
@@ -349,7 +349,7 @@
                 context.lineWidth = thickness;
                 context.globalAlpha = size === 1 ? 1 : .75;
                 context.shadowColor = color;
-                context.shadowBlur = 6 + level * 16;
+                context.shadowBlur = window.Tv ? 0 : 6 + level * 16;
                 context.stroke();
             });
             requestAnimationFrame(frame);
@@ -400,9 +400,9 @@
         let height = 0;
 
         function resize() {
-            const ratio = Math.min(window.devicePixelRatio || 1, 2);
             width = canvas.clientWidth;
             height = canvas.clientHeight;
+            const ratio = window.Tv ? Tv.ratio(width) : Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.round(width * ratio);
             canvas.height = Math.round(height * ratio);
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -414,7 +414,7 @@
             const y = random(.08, .5) * height;
             const color = COLORS[Math.floor(random(0, COLORS.length))];
             const reach = Math.min(width, height) * random(.45, .7);
-            const count = width < 600 ? 46 : 80;
+            const count = (width < 600 ? 46 : 80) * (window.Tv ? Tv.share : 1);
             for (let i = 0; i < count; i += 1) {
                 const angle = (Math.PI * 2 * i) / count;
                 const speed = reach * (i % 3 ? random(.9, 1.1) : random(.4, .7));
@@ -429,7 +429,7 @@
                 fireworksOn = false;
                 return;
             }
-            const step = Math.min(.04, Math.max(0, (time - last) / 1000));
+            const step = Math.min(window.Tv ? Tv.maxStep : .04, Math.max(0, (time - last) / 1000));
             last = time;
             if (canvas.clientWidth !== width || canvas.clientHeight !== height) resize();
             if (time > nextBurst) { burst(); nextBurst = time + random(650, 1500); }
@@ -443,7 +443,7 @@
                 spark.y += spark.vy * step;
                 context.globalAlpha = Math.max(0, Math.min(1, (1 - spark.age / spark.life) * 1.6)) * .85;
                 context.strokeStyle = spark.color;
-                context.lineWidth = 2.4;
+                context.lineWidth = window.Tv ? 3.6 : 2.4;
                 context.beginPath();
                 context.moveTo(spark.x - spark.vx * .07, spark.y - spark.vy * .07);
                 context.lineTo(spark.x, spark.y);

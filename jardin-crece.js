@@ -79,7 +79,8 @@
                 showCard("🌻 " + monthLabel(month), formatDate(when), garden);
             });
             flower.appendChild(hit);
-            field.appendChild(flower);
+            // En la tele los girasoles van en filas (script.js); estos van en la del frente.
+            (field.querySelector(".flower-row:last-child") || field).appendChild(flower);
         }
 
         // Contador discreto.
