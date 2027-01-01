@@ -10,7 +10,11 @@ const ALBUMS_CACHE_MS = 5 * 60 * 1000;
 const ALBUMS_BACKUP_KEY = "albumsDrive:respaldo";
 const ALBUMS_TIMEOUT_MS = 10000;
 
+/** true si la página se abrió con ?actualizar: se ignora lo guardado y se lee Drive otra vez. */
+const wantsFreshAlbums = () => new URLSearchParams(window.location.search).has("actualizar");
+
 function readAlbumsCache() {
+    if (wantsFreshAlbums()) return null;
     try {
         const cached = JSON.parse(sessionStorage.getItem(ALBUMS_CACHE_KEY) || "null");
         if (cached && Date.now() - cached.savedAt < ALBUMS_CACHE_MS && Array.isArray(cached.albums)) return cached.albums;
@@ -37,7 +41,7 @@ async function fetchAlbums() {
     if (!/^https:\/\/script\.google\.com\//.test(ALBUMS_API_URL)) {
         throw new Error("Falta configurar la URL de Apps Script en albums-source.js.");
     }
-    const url = ALBUMS_API_URL + (new URLSearchParams(window.location.search).has("actualizar") ? "?actualizar=1" : "");
+    const url = ALBUMS_API_URL + (wantsFreshAlbums() ? "?actualizar=1" : "");
     const controller = typeof AbortController === "function" ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), ALBUMS_TIMEOUT_MS) : null;
     try {
@@ -57,10 +61,22 @@ async function fetchAlbums() {
 
 let albumsRequest = null;
 
-/** Devuelve todos los álbumes (incluidos los que aún no tienen fotos). Si Drive falla, usa el último respaldo. */
-function loadAlbumsFromDrive() {
+/**
+ * Devuelve todos los álbumes (incluidos los que aún no tienen fotos). Si Drive falla, usa el último respaldo.
+ * Con "onUpdate" no se espera a Drive, que tarda varios segundos: entrega de inmediato lo guardado de la
+ * última visita, revisa Drive en segundo plano y llama a onUpdate(álbumes) solo si algo cambió.
+ */
+function loadAlbumsFromDrive({ onUpdate } = {}) {
     const cached = readAlbumsCache();
     if (cached) return Promise.resolve(normalizeAlbums(cached));
+    const saved = onUpdate && !wantsFreshAlbums() ? readAlbumsBackup() : null;
+    if (saved) {
+        const shown = normalizeAlbums(saved);
+        loadAlbumsFromDrive().then((albums) => {
+            if (JSON.stringify(albums) !== JSON.stringify(shown)) onUpdate(albums);
+        }).catch((error) => console.error("No se pudieron actualizar los álbumes:", error));
+        return Promise.resolve(shown);
+    }
     if (!albumsRequest) {
         albumsRequest = fetchAlbums().then((albums) => {
             writeAlbumsCache(albums);
@@ -244,6 +260,8 @@ function albumTheme(album) {
 
 /* ───────────── Lista "Lo que queremos hacer" (también en Drive) ───────────── */
 const WISHLIST_KEY_STORAGE = "listaClave";
+const WISHLIST_COPY_KEY = "listaRespaldo";
+const WISHLIST_TIMEOUT_MS = 20000;
 
 function getWishlistKey() {
     try { return localStorage.getItem(WISHLIST_KEY_STORAGE) || ""; } catch (error) { return ""; }
@@ -260,15 +278,34 @@ async function callWishlistApi(options) {
     if (!/^https:\/\/script\.google\.com\//.test(ALBUMS_API_URL)) {
         throw new Error("Falta configurar la URL de Apps Script en albums-source.js.");
     }
-    const response = await fetch(options ? ALBUMS_API_URL : ALBUMS_API_URL + "?lista=1", options || { cache: "no-store" });
-    if (!response.ok) throw new Error("Google Drive respondió con el estado " + response.status + ".");
-    const data = await response.json();
+    // Solo la lectura tiene límite de tiempo: cortar un guardado dejaría la duda de si se guardó.
+    const controller = !options && typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), WISHLIST_TIMEOUT_MS) : null;
+    let data;
+    try {
+        const response = await fetch(options ? ALBUMS_API_URL : ALBUMS_API_URL + "?lista=1", options || { cache: "no-store", signal: controller ? controller.signal : undefined });
+        if (!response.ok) throw new Error("Google Drive respondió con el estado " + response.status + ".");
+        data = await response.json();
+    } finally {
+        if (timer) clearTimeout(timer);
+    }
     if (data.error) {
         const error = new Error(data.message || "No se pudo guardar.");
         error.code = data.error;
         throw error;
     }
+    if (Array.isArray(data.items)) {
+        try { localStorage.setItem(WISHLIST_COPY_KEY, JSON.stringify(data.items)); } catch (error) { /* sin almacenamiento */ }
+    }
     return data;
+}
+
+/** La lista como se vio la última vez en este dispositivo (para mostrarla sin esperar a Drive), o null. */
+function readWishlistCopy() {
+    try {
+        const items = JSON.parse(localStorage.getItem(WISHLIST_COPY_KEY) || "null");
+        return Array.isArray(items) ? items : null;
+    } catch (error) { return null; }
 }
 
 /** Devuelve {items: [{id, text, done, createdAt, doneAt}], updatedAt}. */

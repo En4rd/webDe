@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
 /* Colores del cielo del jardín: jardin-cielo.js los cambia según la hora real. */
 @property --sky1 { syntax: "<color>"; inherits: true; initial-value: #fdfdf6; }
@@ -457,30 +456,6 @@ button { font: inherit; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
-/* Acceso al mensaje especial, debajo del engranaje. */
-.story-toggle {
-    position: absolute;
-    z-index: 10;
-    top: max(4rem, calc(env(safe-area-inset-top) + 4rem));
-    right: max(1rem, env(safe-area-inset-right));
-    display: grid;
-    place-items: center;
-    width: 2.8rem;
-    height: 2.8rem;
-    padding: 0;
-    border: 1px solid rgba(111, 94, 30, .4);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .9);
-    color: #8b5b00;
-    box-shadow: 0 .2rem .75rem rgba(0, 0, 0, .16);
-    cursor: pointer;
-    font-size: 1.8rem;
-    font-weight: 800;
-    line-height: 1;
-}
-
-.story-toggle:hover { background: #fff3c4; transform: scale(1.05); }
-.story-toggle:focus-visible,
 .love-page button:focus-visible { outline: 3px solid #d98aa3; outline-offset: 3px; }
 
 .love-page {
@@ -510,7 +485,9 @@ button { font: inherit; }
 .counter-value { margin:0; color:#c25b7c; font:600 clamp(2.4rem,10vw,4rem) 'Playfair Display',Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:.04em; }
 .counter-caption { margin:.25rem 0 0; color:#a58893; font:400 .75rem 'DM Sans',Arial,sans-serif; }
 .love-signature { margin:1.5rem 0 0; color:#a84a6a; font:italic 500 1.05rem 'Playfair Display',Georgia,serif; }
-.garden.love-page-open { visibility: hidden; }
+/* Los recuerdos y "Nuestro tiempo" tapan el jardín: mientras, no se dibuja ni se mueve. */
+.garden:is(.memories-page-open, .love-page-open) { visibility: hidden; }
+.garden:is(.memories-page-open, .love-page-open) :is(.flower, .flower-row, .star, .firefly, .insect, .cloud, .sun, .falling-petal, .celebration-piece) { animation-play-state: paused; }
 body.love-route-open { overflow: hidden; }
 
 .love-page.night-mode { background:linear-gradient(145deg,#22283b,#30354c); color:#fff4d1; }
@@ -597,12 +574,6 @@ body.love-route-open { overflow: hidden; }
     .settings-toggle {
         top: auto;
         right: max(1rem, env(safe-area-inset-right));
-        bottom: max(.85rem, env(safe-area-inset-bottom));
-    }
-
-    .story-toggle {
-        top: auto;
-        right: calc(max(1rem, env(safe-area-inset-right)) + 3.45rem);
         bottom: max(.85rem, env(safe-area-inset-bottom));
     }
 
@@ -1232,3 +1203,11 @@ body.love-route-open { overflow: hidden; }
 }
 .garden.special-navidad .insects,
 .garden.special-navidad .petals { display: none; }
+
+/* ───── Ahorro de batería: lo que no se ve a esta hora no se anima ───── */
+.garden:not(.night-mode):not(.is-twilight) .star,
+.garden:not(.night-mode) .firefly,
+.garden.night-mode .insect { animation-play-state: paused; }
+
+/* Con letra de menos de 16 px el iPhone acerca la página al tocar un campo. */
+@media (pointer: coarse) { .wish-panel-form input { font-size: 16px; } }

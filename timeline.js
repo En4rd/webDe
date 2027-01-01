@@ -30,6 +30,7 @@ function buildEntries(albums) {
         const hasPhotos = photos.length > 0;
         return {
             date: parseIsoDate(album.isoDate),
+            isoDate: album.isoDate,
             dateText: album.date || "Un momento especial",
             approx: Boolean(album.dateApprox || album.dateRange || (album.isoDate && album.dateExact === false)),
             title: album.title || "Un momento especial",
@@ -91,7 +92,7 @@ function createEntry(entry, index) {
     const date = document.createElement("time");
     date.className = "timeline-date";
     date.textContent = entry.dateText;
-    if (entry.date) date.dateTime = entry.date.toISOString().slice(0, 10);
+    if (entry.date) date.dateTime = entry.isoDate;
 
     const title = document.createElement("h3");
     title.textContent = entry.title;
@@ -156,33 +157,39 @@ function renderStats(entries) {
     }
 }
 
-async function renderTimeline() {
-    try {
-        const entries = buildEntries(await loadAlbumsFromDrive());
-        list.replaceChildren();
+function renderTimeline(albums) {
+    const entries = buildEntries(albums);
+    list.replaceChildren();
 
-        if (!entries.length) {
-            statusNode.textContent = "Todavía no hay momentos. Crea una carpeta en Google Drive para empezar nuestra historia. 💛";
-            return;
+    if (!entries.length) {
+        statsNode.replaceChildren();
+        statusNode.hidden = false;
+        statusNode.textContent = "Todavía no hay momentos. Crea una carpeta en Google Drive para empezar nuestra historia. 💛";
+        return;
+    }
+
+    let currentYear = null;
+    entries.forEach((entry, index) => {
+        const year = entry.date ? entry.date.getFullYear() : "Sin fecha";
+        if (year !== currentYear) {
+            list.appendChild(createYearMarker(year));
+            currentYear = year;
         }
+        list.appendChild(createEntry(entry, index));
+    });
 
-        let currentYear = null;
-        entries.forEach((entry, index) => {
-            const year = entry.date ? entry.date.getFullYear() : "Sin fecha";
-            if (year !== currentYear) {
-                list.appendChild(createYearMarker(year));
-                currentYear = year;
-            }
-            list.appendChild(createEntry(entry, index));
-        });
+    renderStats(entries);
+    statusNode.hidden = true;
+    requestAnimationFrame(() => list.classList.add("is-ready"));
+}
 
-        renderStats(entries);
-        statusNode.hidden = true;
-        requestAnimationFrame(() => list.classList.add("is-ready"));
+async function loadTimeline() {
+    try {
+        renderTimeline(await loadAlbumsFromDrive({ onUpdate: renderTimeline }));
     } catch (error) {
         console.error("Error al cargar la línea del tiempo:", error);
         statusNode.textContent = "No pudimos cargar la línea del tiempo desde Google Drive. Inténtalo de nuevo en un momento.";
     }
 }
 
-renderTimeline();
+loadTimeline();

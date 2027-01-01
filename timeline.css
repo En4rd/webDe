@@ -40,10 +40,10 @@ a.timeline-card:hover .timeline-media img{transform:scale(1.05)}
 .timeline-media.is-empty .timeline-placeholder{display:grid}
 
 .timeline-body{flex:1;min-width:0;padding:17px 20px 17px}
-.timeline-date{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted);font-weight:700}
+.timeline-date{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted);font-weight:700}
 .timeline-body h3{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;color:var(--c-heading);margin:7px 0 6px;line-height:1.2}
-.timeline-body p{font-size:12px;line-height:1.7;color:var(--c-text);margin:0 0 12px}
-.timeline-action{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:11px;font-weight:700;color:var(--accent)}
+.timeline-body p{font-size:14px;line-height:1.7;color:var(--c-text);margin:0 0 12px}
+.timeline-action{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;font-weight:700;color:var(--accent)}
 .timeline-action b{font-size:16px;font-weight:400}
 
 /* Momentos manuales (sin álbum todavía) */

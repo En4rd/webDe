@@ -54,7 +54,7 @@
     const share = window.Tv ? Tv.share * .6 : 1;
 
     function spawn() {
-        if (document.hidden || layer.childElementCount >= config.max * share) return;
+        if (document.hidden || garden.matches(".love-page-open, .memories-page-open") || layer.childElementCount >= config.max * share) return;
         const piece = document.createElement("i");
         piece.className = "celebration-piece";
         const duration = special.effect === "nieve" ? random(7, 13) : special.effect === "destellos" ? random(2.5, 4.5) : random(5, 9);

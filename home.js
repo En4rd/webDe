@@ -31,6 +31,7 @@ function renderWishPreview(data) {
 
 // Carga la lista de álbumes en segundo plano para que la línea del tiempo y los recuerdos abran al instante.
 if (typeof loadAlbumsFromDrive === "function") {
+    renderWishPreview({ items: readWishlistCopy() });
   const warmAlbums = () => {
     loadAlbumsFromDrive().catch(() => {});
     if (typeof loadWishlist === "function") loadWishlist().then(renderWishPreview).catch(() => {});

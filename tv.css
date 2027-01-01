@@ -47,7 +47,6 @@ html.tv .page-glow{display:none}
 /* Jardín */
 html.tv .garden{transform:none;transition:opacity .8s ease}
 html.tv .garden .field{transition:none}
-html.tv .scene>.stars{display:none}
 html.tv .flower-row{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform;animation:tv-sway calc(5s + var(--row)*.8s) ease-in-out calc(var(--row)*-1.7s) infinite alternate}
 @keyframes tv-sway{from{transform:skewX(-1.1deg)}to{transform:skewX(1.5deg)}}
 html.tv .flower{animation:none;transform:scale(var(--scale))}
@@ -68,8 +67,6 @@ html.tv .message{background:linear-gradient(160deg,rgba(255,253,244,.93),rgba(25
 html.tv .garden.is-twilight .message{background:linear-gradient(160deg,rgba(70,40,80,.82),rgba(110,56,70,.76));box-shadow:none}
 html.tv .garden.night-mode .message{background:linear-gradient(160deg,rgba(12,20,50,.86),rgba(20,28,64,.8));box-shadow:none}
 html.tv .celebration-piece{text-shadow:none;box-shadow:none}
-/* Los recuerdos y "Nuestro tiempo" tapan el jardín: mientras, se detiene. */
-html.tv .garden:is(.memories-page-open,.love-page-open) :is(.flower-row,.star,.firefly,.insect,.cloud,.falling-petal,.celebration-piece){animation-play-state:paused}
 /* Inicio y Nuestro 2026 */
 html.tv .fireworks span{will-change:transform,opacity}
 html.tv .year-sky i:nth-child(-n+62){animation:none}

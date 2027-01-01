@@ -26,7 +26,7 @@ const backgroundMusic = document.getElementById("backgroundMusic");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let isOpen = false;
-let petalsTimer;
+let isPlanted = false;
 let typingRun = 0;
 const messageLines = [...message.querySelectorAll("h2, p, span")].map((element) => ({
     element,
@@ -39,8 +39,7 @@ async function discoverMemoryAlbums() {
     memoryAlbumGrid.setAttribute("aria-busy", "true");
     memoryAlbumGrid.textContent = "Buscando nuestros álbumes...";
     try {
-        const albums = await loadAlbumsFromDrive();
-        renderMemoryAlbums(albums.filter((album) => Array.isArray(album.photos) && album.photos.length));
+        renderMemoryAlbums(await loadAlbumsFromDrive({ onUpdate: renderMemoryAlbums }));
     } catch (error) {
         console.error("Error al cargar los álbumes:", error);
         memoryAlbumGrid.textContent = "No pudimos cargar los recuerdos desde Google Drive. Inténtalo de nuevo en un momento.";
@@ -49,7 +48,8 @@ async function discoverMemoryAlbums() {
     }
 }
 
-function renderMemoryAlbums(albums) {
+function renderMemoryAlbums(allAlbums) {
+    const albums = allAlbums.filter((album) => Array.isArray(album.photos) && album.photos.length);
     memoryAlbumGrid.replaceChildren();
     if (!albums.length) {
         memoryAlbumGrid.textContent = "Todavía no hay álbumes con fotos. 💛";
@@ -98,42 +98,6 @@ function renderMemoryAlbums(albums) {
     });
 }
 
-function showMemoriesPage() {
-    settingsMenu.hidden = true;
-    settingsToggle.setAttribute("aria-expanded", "false");
-    memoriesPage.hidden = false;
-    garden.classList.add("memories-page-open");
-    document.body.classList.add("memories-route-open");
-    discoverMemoryAlbums();
-    if (window.location.hash !== "#recuerdos") {
-        history.pushState({ page: "memories" }, "", "#recuerdos");
-    }
-    memoriesPage.scrollTo({ top: 0, behavior: "instant" });
-    memoriesBackButton.focus();
-}
-
-function hideMemoriesPage(updateHistory = true) {
-    memoriesPage.hidden = true;
-    garden.classList.remove("memories-page-open");
-    document.body.classList.remove("memories-route-open");
-    if (updateHistory && window.location.hash.startsWith("#recuerdos")) {
-        history.replaceState({ page: "garden" }, "", window.location.pathname + window.location.search);
-    }
-}
-
-function syncMemoriesRoute() {
-    const isMemoriesRoute = window.location.hash === "#recuerdos";
-    if (!isOpen || !isMemoriesRoute) {
-        memoriesPage.hidden = true;
-        garden.classList.remove("memories-page-open");
-        document.body.classList.remove("memories-route-open");
-        return;
-    }
-    memoriesPage.hidden = false;
-    garden.classList.add("memories-page-open");
-    document.body.classList.add("memories-route-open");
-    discoverMemoryAlbums();
-}
 function randomBetween(min, max) {
     return Math.random() * (max - min) + min;
 }
@@ -231,7 +195,9 @@ function createPetal() {
 function startPetals() {
     if (reduceMotion) return;
     createPetal();
-    petalsTimer = window.setInterval(createPetal, 1200);
+    window.setInterval(() => {
+        if (!document.hidden && !garden.matches(".memories-page-open, .love-page-open")) createPetal();
+    }, 1200);
 }
 
 function wait(milliseconds) {
@@ -354,39 +320,30 @@ function updateRelationshipCounter() {
     relationshipCounter.textContent = `${years}-${months}-${days}`;
 }
 
-function showLovePage() {
-    settingsMenu.hidden = true;
-    settingsToggle.setAttribute("aria-expanded", "false");
-    settingsToggle.setAttribute("aria-label", "Abrir ajustes");
-    settingsToggle.title = "Ajustes";
-    lovePage.hidden = false;
-    garden.classList.add("love-page-open");
-    document.body.classList.add("love-route-open");
-    history.pushState({ page: "love" }, "", "#nuestro-tiempo");
-    updateRelationshipCounter();
-    loveBackButton.focus();
+/** Se siembra la primera vez que se ve: los recuerdos y "Nuestro tiempo" lo tapan y no lo necesitan. */
+function plantGarden() {
+    if (isPlanted) return;
+    isPlanted = true;
+    createField();
+    GardenGrowth.plant({ field, garden, createFlower, startDate: relationshipStartDate });
+    createInsects();
+    startPetals();
+    typeMessage();
 }
 
-function hideLovePage(updateHistory = true) {
-    lovePage.hidden = true;
-    garden.classList.remove("love-page-open");
-    document.body.classList.remove("love-route-open");
-    if (updateHistory && window.location.hash === "#nuestro-tiempo") {
-        history.replaceState({ page: "garden" }, "", window.location.pathname + window.location.search);
-    }
-}
-
+/** Muestra lo que pide la dirección: #recuerdos, #nuestro-tiempo o, sin nada, el jardín. */
 function syncPageWithRoute() {
-    if (window.location.hash === "#nuestro-tiempo" && isOpen) {
-        lovePage.hidden = false;
-        garden.classList.add("love-page-open");
-        document.body.classList.add("love-route-open");
-        updateRelationshipCounter();
-    } else {
-        lovePage.hidden = true;
-        garden.classList.remove("love-page-open");
-        document.body.classList.remove("love-route-open");
-    }
+    const showMemories = isOpen && window.location.hash === "#recuerdos";
+    const showLove = isOpen && window.location.hash === "#nuestro-tiempo";
+    memoriesPage.hidden = !showMemories;
+    garden.classList.toggle("memories-page-open", showMemories);
+    document.body.classList.toggle("memories-route-open", showMemories);
+    lovePage.hidden = !showLove;
+    garden.classList.toggle("love-page-open", showLove);
+    document.body.classList.toggle("love-route-open", showLove);
+    if (showMemories) discoverMemoryAlbums();
+    else if (showLove) updateRelationshipCounter();
+    else if (isOpen) plantGarden();
 }
 
 function openGarden({ skipIntro = false } = {}) {
@@ -396,21 +353,12 @@ function openGarden({ skipIntro = false } = {}) {
     intro.classList.add("is-hidden");
     if (skipIntro) intro.remove();
     garden.classList.add("show");
-    createField();
-    GardenGrowth.plant({ field, garden, createFlower, startDate: relationshipStartDate });
-    createInsects();
-    startPetals();
     hideMessageButton.hidden = false;
     hideMessageButton.textContent = "Ver el paisaje";
     settingsToggle.hidden = false;
     settingsMenu.hidden = true;
     startBackgroundMusic();
-    typeMessage();
-    if (window.location.hash.startsWith("#recuerdos")) {
-        syncMemoriesRoute();
-    } else if (window.location.hash === "#nuestro-tiempo") {
-        syncPageWithRoute();
-    }
+    syncPageWithRoute();
     if (!skipIntro) window.setTimeout(() => intro.remove(), 1200);
 }
 
@@ -419,8 +367,7 @@ hideMessageButton.addEventListener("click", hideMessage);
 loveBackButton.addEventListener("click", () => {
     window.location.href = "index.html";
 });
-window.addEventListener("popstate", () => { syncPageWithRoute(); syncMemoriesRoute(); });
-window.addEventListener("hashchange", () => { syncPageWithRoute(); syncMemoriesRoute(); });
+window.addEventListener("hashchange", syncPageWithRoute);
 memoriesBackButton.addEventListener("click", () => {
     window.location.href = "index.html";
 });
@@ -502,10 +449,15 @@ document.addEventListener("keydown", (event) => {
     settingsToggle.focus();
 });
 volumeSlider.addEventListener("input", updateVolume);
+// Al volver con "Atrás", el navegador puede mostrar la página tal como quedó: la música sigue donde iba.
+let resumeMusic = false;
 window.addEventListener("pagehide", () => {
-    window.clearInterval(petalsTimer);
+    resumeMusic = !backgroundMusic.paused;
     backgroundMusic.pause();
-}, { once: true });
+});
+window.addEventListener("pageshow", (event) => {
+    if (event.persisted && resumeMusic) backgroundMusic.play().catch(() => {});
+});
 createStars();
 GardenSky.init({ garden, lovePage, themeToggle });
 
