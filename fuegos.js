@@ -26,9 +26,9 @@
         let last = 0;
 
         function resize() {
-            const ratio = Math.min(window.devicePixelRatio || 1, 2);
             width = canvas.clientWidth;
             height = canvas.clientHeight;
+            const ratio = window.Tv ? Tv.ratio(width) : Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.round(width * ratio);
             canvas.height = Math.round(height * ratio);
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -65,12 +65,12 @@
         function burst(rocket) {
             const second = Math.random() < .5 ? rocket.color : pick(colors());
             const reach = Math.min(width, height) * random(.5, .74);
-            const count = width < 600 ? 60 : 96;
+            const count = (width < 600 ? 60 : 96) * (window.Tv ? Tv.share : 1);
             for (let i = 0; i < count; i += 1) {
                 const angle = (Math.PI * 2 * i) / count + random(-.05, .05);
                 const speed = reach * (i % 3 ? random(.92, 1.08) : random(.4, .7));
                 sparks.push({ x: rocket.x, y: rocket.y, tailX: rocket.x, tailY: rocket.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-                    age: 0, life: random(1.3, 2.1), size: random(1.8, 3.2), color: i % 3 ? rocket.color : second });
+                    age: 0, life: random(1.3, 2.1), size: random(1.8, 3.2) * (window.Tv ? 1.5 : 1), color: i % 3 ? rocket.color : second });
             }
         }
 
@@ -85,7 +85,7 @@
         }
 
         function frame(time) {
-            const step = Math.min(.04, Math.max(0, (time - last) / 1000));
+            const step = Math.min(window.Tv ? Tv.maxStep : .04, Math.max(0, (time - last) / 1000));
             last = time;
             context.globalCompositeOperation = "source-over";
             context.clearRect(0, 0, width, height);

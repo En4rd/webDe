@@ -81,11 +81,11 @@
         host.appendChild(canvas);
         const width = canvas.clientWidth;
         const height = canvas.clientHeight;
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const ratio = window.Tv ? Tv.ratio(width) : Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = width * ratio;
         canvas.height = height * ratio;
         const context = canvas.getContext("2d");
-        const pieces = Array.from({ length: count }, () => {
+        const pieces = Array.from({ length: Math.round(count * (window.Tv ? Tv.share : 1)) }, () => {
             const angle = -Math.PI / 2 + (Math.random() - .5) * 2.4;
             const speed = (350 + Math.random() * 750) * power;
             return { x: x * width, y: y * height, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
@@ -95,7 +95,7 @@
         let last = performance.now();
         const born = last;
         function frame(time) {
-            const step = Math.min(.04, Math.max(0, (time - last) / 1000));
+            const step = Math.min(window.Tv ? Tv.maxStep : .04, Math.max(0, (time - last) / 1000));
             last = time;
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
             context.clearRect(0, 0, width, height);

@@ -180,7 +180,27 @@ function createField() {
         fragment.appendChild(createFlower());
     }
 
-    field.replaceChildren(fragment);
+    field.replaceChildren(window.Tv ? groupFlowers(fragment) : fragment);
+}
+
+/**
+ * En la tele, mecer 56 girasoles por separado traba la imagen: se juntan en tres filas
+ * (fondo, medio y frente) y se mece cada fila completa.
+ */
+function groupFlowers(fragment) {
+    const rows = [0, 1, 2].map((row) => {
+        const group = document.createElement("div");
+        group.className = "flower-row";
+        group.style.cssText = `z-index:${10 + row};--row:${row}`;
+        return group;
+    });
+    [...fragment.children].forEach((flower) => {
+        const scale = Number(flower.style.getPropertyValue("--scale"));
+        rows[scale < 0.75 ? 0 : scale < 1 ? 1 : 2].appendChild(flower);
+    });
+    const grouped = document.createDocumentFragment();
+    grouped.append(...rows);
+    return grouped;
 }
 
 function createInsects() {
@@ -198,7 +218,7 @@ function createInsects() {
 
 function createPetal() {
     // Limita los nodos animados para evitar que se acumulen en sesiones largas.
-    if (petalsContainer.childElementCount >= 12) return;
+    if (petalsContainer.childElementCount >= (window.Tv ? 4 : 12)) return;
     const petal = document.createElement("i");
     const duration = randomBetween(5, 10);
     const size = randomBetween(8, 20);
@@ -240,10 +260,11 @@ async function typeMessage() {
 
     for (const { element, text } of messageLines) {
         element.classList.add("typing-line");
-        for (const character of text) {
+        // En la tele se escribe palabra por palabra: son muchas menos veces que redibujar.
+        for (const part of window.Tv ? text.match(/\S+\s*/g) : text) {
             if (run !== typingRun) return;
-            element.textContent += character;
-            await wait(character === " " ? 18 : 32);
+            element.textContent += part;
+            await wait(window.Tv ? part.length * 32 : part === " " ? 18 : 32);
         }
         if (run !== typingRun) return;
         element.classList.remove("typing-line");

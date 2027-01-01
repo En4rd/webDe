@@ -268,7 +268,14 @@
         lastLayer = activeLayer();
         lastRect = rectOf(main);
     }
-    window.Tv = { focusMain };
+    /**
+     * El procesador de una tele es mucho más lento que el de un celular, así que ahí se dibuja menos:
+     *   ratio(ancho)  resolución de un <canvas>: a lo mucho 960 px de ancho, que de lejos se ve igual
+     *   share         parte de las chispas, el confeti y demás que se queda
+     *   maxStep       si un cuadro tarda, el movimiento brinca en lugar de verse en cámara lenta
+     */
+    const ratio = (width) => Math.min(1, 960 / Math.max(1, width));
+    window.Tv = { focusMain, ratio, share: 0.5, maxStep: 0.1 };
 
     // Los navegadores de teles de 2021 o antes no tienen esta función, que usa todo el sitio.
     if (!Element.prototype.replaceChildren) {
@@ -278,8 +285,34 @@
         };
     }
 
+    // Mide los cuadros por segundo; si en dos ratos seguidos van menos de 24, se quitan los adornos en movimiento.
+    const SLOW = "modoTeleLento";
+    function goSlow() {
+        root.classList.add("tv-lenta");
+        window.Tv.share = 0.3;
+    }
+    function watchSpeed() {
+        try { if (sessionStorage.getItem(SLOW)) { goSlow(); return; } } catch (error) { /* sin almacenamiento */ }
+        let slowTimes = 0;
+        const check = () => {
+            if (document.hidden || document.querySelector("dialog[open] video")) { window.setTimeout(check, 4000); return; }
+            const start = performance.now();
+            let frames = 0;
+            requestAnimationFrame(function count(time) {
+                frames += 1;
+                if (time - start < 1500) { requestAnimationFrame(count); return; }
+                slowTimes = (frames * 1000) / (time - start) < 24 && !document.hidden ? slowTimes + 1 : 0;
+                if (slowTimes < 2) { window.setTimeout(check, slowTimes ? 500 : 4000); return; }
+                goSlow();
+                try { sessionStorage.setItem(SLOW, "1"); } catch (error) { /* sin almacenamiento */ }
+            });
+        };
+        window.setTimeout(check, 2500);
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
         watchOverlays();
+        watchSpeed();
         focusMain();
         // El jardín empieza en "Abrir": con un solo OK ya se entra.
         const open = document.getElementById("openButton");
