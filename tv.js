@@ -8,7 +8,7 @@
  */
 (function setupTv() {
     const STORAGE = "modoTele";
-    const TV_AGENT = /smart-?tv|smarttv|tizen.+tv|web0s|webos\.tv|netcast|android tv|google ?tv|googletv|\baft[a-z]+\d*\b|bravia|hbbtv|viera|crkey|\btv\b/i;
+    const TV_AGENT = /smart-?tv|vidaa|hisense|tizen.+tv|web0s|webos\.tv|netcast|android tv|google ?tv|googletv|\baft[a-z]+\d*\b|bravia|hbbtv|viera|crkey|\btv\b/i;
     const root = document.documentElement;
 
     function isTv() {
@@ -34,7 +34,7 @@
     fitZoom();
     window.addEventListener("resize", fitZoom);
 
-    const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),summary,iframe,[tabindex="0"]';
+    const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),summary,iframe,video[controls],[tabindex="0"]';
     const DIRECTIONS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
     let lastRect = null;
     let lastLayer = null;
@@ -125,7 +125,7 @@
 
     function focusOn(element) {
         element.focus({ preventScroll: true });
-        element.scrollIntoView({ block: element.getBoundingClientRect().height > window.innerHeight * 0.8 ? "start" : "center", inline: "nearest", behavior: "auto" });
+        element.scrollIntoView({ block: rectOf(element).height > window.innerHeight * 0.8 ? "start" : "center", inline: "nearest", behavior: "auto" });
         lastRect = rectOf(element);
     }
 
@@ -143,7 +143,7 @@
         if (!current && !(from && onScreen(from))) {
             // En un video, primero el reproductor; en una página, lo primero que se vea debajo del encabezado.
             const near = (item) => { const rect = rectOf(item); return rect.bottom > 4 && rect.top < window.innerHeight * 1.4; };
-            const first = items.find((item) => item.tagName === "IFRAME")
+            const first = items.find((item) => /^(IFRAME|VIDEO)$/.test(item.tagName))
                 || items.find((item) => near(item) && !item.closest(".topbar"))
                 || items.find(near) || items[0];
             if (first) focusOn(first);
@@ -181,13 +181,30 @@
         return document.querySelector(".album-lightbox.open") || document.querySelector(".moment:not([hidden])");
     }
 
+    /** Igual que Escape: el aviso puede hacer su limpieza al cerrarse. */
+    function closeDialog(dialog) {
+        if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.close();
+    }
+
+    function toggleVideo(video) {
+        if (video.paused) video.play().catch(() => {});
+        else video.pause();
+    }
+
+    function mediaKey(event) {
+        const video = document.querySelector("dialog[open] video");
+        const voice = document.querySelector("[data-stage=voz]:not([hidden]) #voicePlay");
+        if (!video && !voice) return;
+        event.preventDefault();
+        const playing = video ? !video.paused : voice.classList.contains("is-on");
+        if ((event.keyCode === 415 && playing) || (event.keyCode === 19 && !playing)) return;
+        if (video) toggleVideo(video);
+        else voice.click();
+    }
+
     function goBack() {
         const dialog = document.querySelector("dialog[open]");
-        if (dialog) {
-            // Igual que Escape: el aviso puede hacer su limpieza al cerrarse.
-            if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.close();
-            return;
-        }
+        if (dialog) { closeDialog(dialog); return; }
         // El panel del deseo y los ajustes del jardín ya saben cerrarse con Escape.
         if (document.querySelector(".wish-panel.is-open, .settings-menu:not([hidden])")) {
             document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
@@ -198,44 +215,72 @@
 
     document.addEventListener("keydown", (event) => {
         if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-        // Botón Atrás del control: 10009 en Samsung, 461 en LG.
-        if (event.keyCode === 10009 || event.keyCode === 461) {
+        // Botón Atrás del control: 10009 en Samsung, 461 en LG, 8 en Hisense (ahí mismo borra letras al escribir).
+        const typing = /^(INPUT|TEXTAREA)$/.test(event.target.tagName) && event.target.type !== "range";
+        if (event.keyCode === 10009 || event.keyCode === 461 || (event.keyCode === 8 && !typing)) {
             event.preventDefault();
             goBack();
+            return;
+        }
+        // Botones de reproducir (415), pausa (19) y los dos en uno (463 en Hisense, 10252 en Samsung).
+        if ([415, 19, 463, 10252].includes(event.keyCode)) { mediaKey(event); return; }
+        if (event.key === "Enter" && event.target.tagName === "VIDEO") {
+            event.preventDefault();
+            toggleVideo(event.target);
             return;
         }
         if (!DIRECTIONS[event.key]) return;
         const sideways = event.key === "ArrowLeft" || event.key === "ArrowRight";
         const target = event.target;
-        if (sideways && (usesSideArrows() || (target.matches && target.matches("input, textarea, select")))) return;
+        if (sideways && (usesSideArrows() || (target.matches && target.matches("input, textarea, select, video")))) return;
         event.preventDefault();
         move(event.key);
     });
 
-    // Al abrir una foto se agrega un paso al historial: así Atrás cierra la foto y no se sale del álbum.
-    function watchLightbox() {
-        const lightbox = document.querySelector(".album-lightbox");
-        if (!lightbox) return;
-        const isOpen = () => lightbox.classList.contains("open");
+    // Al abrir una foto, un video o un aviso se agrega un paso al historial: así Atrás lo cierra y no se sale de la página.
+    const OVERLAYS = ".album-lightbox.open, dialog[open]";
+    function watchOverlays() {
         let hasStep = false;
         new MutationObserver(() => {
-            if (isOpen() && !hasStep) {
+            const open = Boolean(document.querySelector(OVERLAYS));
+            if (open && !hasStep) {
                 hasStep = true;
-                window.history.pushState({ tvPhoto: true }, "");
-            } else if (!isOpen() && hasStep) {
+                window.history.pushState({ tvOverlay: true }, "");
+            } else if (!open && hasStep) {
                 hasStep = false;
                 window.history.back();
             }
-        }).observe(lightbox, { attributes: true, attributeFilter: ["class"] });
+        }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "open"] });
         window.addEventListener("popstate", () => {
-            if (!hasStep || !isOpen()) return;
+            if (!hasStep || !document.querySelector(OVERLAYS)) return;
             hasStep = false;
-            document.getElementById("lightboxClose").click();
+            const dialog = document.querySelector("dialog[open]");
+            if (dialog) closeDialog(dialog);
+            else document.getElementById("lightboxClose").click();
         });
     }
 
+    /** Pone el control en el botón principal de la pantalla (data-tv-focus): con OK se avanza. */
+    function focusMain() {
+        const main = [...activeLayer().querySelectorAll("[data-tv-focus]")].find((item) => !item.disabled && isShown(item));
+        if (!main) return;
+        main.focus({ preventScroll: true });
+        lastLayer = activeLayer();
+        lastRect = rectOf(main);
+    }
+    window.Tv = { focusMain };
+
+    // Los navegadores de teles de 2021 o antes no tienen esta función, que usa todo el sitio.
+    if (!Element.prototype.replaceChildren) {
+        Element.prototype.replaceChildren = function replaceChildren(...nodes) {
+            while (this.firstChild) this.removeChild(this.firstChild);
+            this.append(...nodes);
+        };
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
-        watchLightbox();
+        watchOverlays();
+        focusMain();
         // El jardín empieza en "Abrir": con un solo OK ya se entra.
         const open = document.getElementById("openButton");
         if (open && !open.disabled) open.focus({ preventScroll: true });

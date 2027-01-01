@@ -50,7 +50,7 @@
     <section class="year-stage year-center" data-stage="portada" aria-labelledby="introTitle" hidden>
       <h1 id="introTitle" tabindex="-1"></h1>
       <div class="year-text" id="introText"></div>
-      <button class="fiesta-button" id="start" type="button">Empezar</button>
+      <button class="fiesta-button" id="start" type="button" data-tv-focus>Empezar</button>
     </section>
 
     <section class="year-stage moment" data-stage="momento" aria-labelledby="momentTitle" hidden>
@@ -63,26 +63,26 @@
       </div>
       <nav class="moment-nav" aria-label="Momentos">
         <button class="fiesta-link" id="previous" type="button">Atrás</button>
-        <button class="fiesta-button" id="next" type="button">Siguiente</button>
+        <button class="fiesta-button" id="next" type="button" data-tv-focus>Siguiente</button>
       </nav>
     </section>
 
     <section class="year-stage year-center" data-stage="cielo" aria-labelledby="skyTitle" hidden>
       <h2 id="skyTitle" tabindex="-1"></h2>
       <p class="year-text" id="skyText"></p>
-      <button class="fiesta-button" id="toToast" type="button"></button>
+      <button class="fiesta-button" id="toToast" type="button" data-tv-focus></button>
     </section>
 
     <section class="year-stage year-center toast" data-stage="brindis" aria-labelledby="toastTitle" hidden>
       <h2 id="toastTitle" tabindex="-1" aria-live="polite"></h2>
       <button class="glasses" id="glasses" type="button" aria-label="Chocar las copas"></button>
-      <div class="toast-before"><button class="fiesta-button" id="cheers" type="button">¡Salud!</button></div>
+      <div class="toast-before"><button class="fiesta-button" id="cheers" type="button" data-tv-focus>¡Salud!</button></div>
       <div class="toast-after" id="toastAfter">
         <p class="toast-text" id="toastText"></p>
         <p class="toast-sign" id="toastSign"></p>
         <div class="toast-nav">
           <button class="fiesta-link" id="again" type="button">Verlo otra vez</button>
-          <button class="fiesta-button" id="toSurprise" type="button" hidden>Seguir</button>
+          <button class="fiesta-button" id="toSurprise" type="button" data-tv-focus hidden>Seguir</button>
         </div>
       </div>
     </section>
@@ -90,7 +90,7 @@
     <!-- Una última cosa más: la estrella se abre y aparece el video. -->
     <section class="year-stage year-center surprise" data-stage="sorpresa" aria-labelledby="surpriseTitle" hidden>
       <h2 id="surpriseTitle" tabindex="-1"></h2>
-      <button class="surprise-star" id="surpriseStar" type="button" aria-label="Ver el video">
+      <button class="surprise-star" id="surpriseStar" type="button" data-tv-focus aria-label="Ver el video">
         <svg viewBox="-60 -60 120 120" aria-hidden="true"></svg>
       </button>
       <p class="surprise-hint" id="surpriseHint" aria-hidden="true"></p>
@@ -100,7 +100,7 @@
     <section class="year-stage year-center voice" data-stage="voz" aria-labelledby="voiceTitle" hidden>
       <h2 id="voiceTitle" tabindex="-1"></h2>
       <canvas class="voice-wave" id="voiceWave" aria-hidden="true"></canvas>
-      <button class="voice-play" id="voicePlay" type="button" aria-label="Escuchar"></button>
+      <button class="voice-play" id="voicePlay" type="button" data-tv-focus aria-label="Escuchar"></button>
       <div class="voice-time" id="voiceTime" hidden>
         <input id="voiceSeek" type="range" min="0" max="100" step="1" value="0" aria-label="Avanzar o regresar el audio">
         <span id="voiceClock"></span>
