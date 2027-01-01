@@ -21,6 +21,8 @@
   <script src="cumple.js" defer></script>
   <script src="cumple-dibujos.js" defer></script>
   <script src="cuenta-regresiva.js" defer></script>
+  <script src="recuerdo-simbolos.js" defer></script>
+  <script src="voz-onda.js" defer></script>
   <script src="recuerdo.js" defer></script>
   <link rel="stylesheet" href="tv.css">
   <script src="tv.js"></script>
@@ -53,6 +55,7 @@
 
     <section class="year-stage moment" data-stage="momento" aria-labelledby="momentTitle" hidden>
       <button class="photos" id="photos" type="button"></button>
+      <div class="symbol" id="symbol" aria-hidden="true"></div>
       <div class="moment-copy">
         <p class="moment-date" id="momentDate"></p>
         <h2 id="momentTitle" tabindex="-1"></h2>
@@ -77,9 +80,41 @@
       <div class="toast-after" id="toastAfter">
         <p class="toast-text" id="toastText"></p>
         <p class="toast-sign" id="toastSign"></p>
-        <button class="fiesta-link" id="again" type="button">Verlo otra vez</button>
+        <div class="toast-nav">
+          <button class="fiesta-link" id="again" type="button">Verlo otra vez</button>
+          <button class="fiesta-button" id="toSurprise" type="button" hidden>Seguir</button>
+        </div>
       </div>
     </section>
+
+    <!-- Una última cosa más: la estrella se abre y aparece el video. -->
+    <section class="year-stage year-center surprise" data-stage="sorpresa" aria-labelledby="surpriseTitle" hidden>
+      <h2 id="surpriseTitle" tabindex="-1"></h2>
+      <button class="surprise-star" id="surpriseStar" type="button" aria-label="Ver el video">
+        <svg viewBox="-60 -60 120 120" aria-hidden="true"></svg>
+      </button>
+      <p class="surprise-hint" id="surpriseHint" aria-hidden="true"></p>
+    </section>
+
+    <!-- Un audio con su voz: la onda crece con el volumen de lo que dice. -->
+    <section class="year-stage year-center voice" data-stage="voz" aria-labelledby="voiceTitle" hidden>
+      <h2 id="voiceTitle" tabindex="-1"></h2>
+      <canvas class="voice-wave" id="voiceWave" aria-hidden="true"></canvas>
+      <button class="voice-play" id="voicePlay" type="button" aria-label="Escuchar"></button>
+      <div class="voice-time" id="voiceTime" hidden>
+        <input id="voiceSeek" type="range" min="0" max="100" step="1" value="0" aria-label="Avanzar o regresar el audio">
+        <span id="voiceClock"></span>
+      </div>
+      <p class="year-text" id="voiceNote" role="status"></p>
+      <button class="fiesta-link" id="voiceBack" type="button">Volver al brindis</button>
+    </section>
   </main>
+
+  <dialog class="film" id="film" aria-label="Video">
+    <p class="film-wait" id="filmWait" role="status"></p>
+    <div class="film-frame" id="filmFrame"></div>
+    <button class="film-close" id="filmClose" type="button" autofocus aria-label="Cerrar el video">✕</button>
+    <a class="film-link" id="filmLink" target="_blank" rel="noopener" hidden>¿No se ve? Ábrelo aquí</a>
+  </dialog>
 </body>
 </html>
