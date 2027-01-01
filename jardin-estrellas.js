@@ -14,7 +14,7 @@
     function canShowStar() {
         return garden.classList.contains("show") &&
             garden.classList.contains("night-mode") &&
-            !garden.classList.contains("love-page-open") &&
+            !garden.matches(".love-page-open, .memories-page-open") &&
             !document.hidden &&
             !(panel && panel.classList.contains("is-open"));
     }

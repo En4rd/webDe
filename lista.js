@@ -24,6 +24,8 @@ const DATE_FORMAT = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "l
 let items = [];
 let saving = Promise.resolve();
 let toastTimer;
+let isEditing = false;
+const seenTexts = new Set(); // los que ya estaban en pantalla no repiten la animación de entrada
 
 function showToast(message) {
     toast.textContent = message;
@@ -72,19 +74,30 @@ async function ensureKey() {
     return getWishlistKey() || askForKey();
 }
 
-/* ── Guardado: cambio local inmediato, petición en cola, se deshace si falla ── */
-async function commit(action, applyLocally) {
-    if (!(await ensureKey())) return false;
-    const previous = structuredClone(items);
-    applyLocally();
-    render();
+/* ── Guardado: cada cambio se ve de inmediato y se envía en orden; si uno falla, solo ese se deshace ── */
+let confirmed = []; // lo último que Drive confirmó
+let changes = []; // cambios que todavía no se confirman, en orden
 
-    const run = async () => {
+function refresh() {
+    items = changes.reduce((list, change) => change(list), confirmed);
+    render();
+}
+
+/**
+ * action: lo que se envía a Drive. change(lista): devuelve la lista ya con el cambio, sin modificar la original.
+ * Devuelve {shown, saved}: si se llegó a mostrar (false si no dieron la clave) y una promesa con true si se guardó.
+ */
+async function commit(action, change) {
+    if (!(await ensureKey())) return { shown: false, saved: Promise.resolve(false) };
+    changes.push(change);
+    refresh();
+
+    const saved = saving.then(async () => {
+        let ok = false;
         try {
-            const data = await sendWishlistAction(action);
-            items = data.items;
+            confirmed = (await sendWishlistAction(action)).items;
+            ok = true;
         } catch (error) {
-            items = previous;
             if (error.code === "clave") {
                 setWishlistKey("");
                 showToast("La clave cambió. Escríbela de nuevo para guardar.");
@@ -92,11 +105,15 @@ async function commit(action, applyLocally) {
                 showToast("No se pudo guardar: " + error.message);
             }
         }
-        render();
-    };
-    saving = saving.then(run, run);
-    return saving;
+        changes = changes.filter((entry) => entry !== change);
+        refresh();
+        return ok;
+    });
+    saving = saved;
+    return { shown: true, saved };
 }
+
+const changeItem = (id, values) => (list) => list.map((entry) => (entry.id === id ? { ...entry, ...values } : entry));
 
 /* ── Interfaz ── */
 function formatDone(iso) {
@@ -111,6 +128,7 @@ function startEditing(item, textNode) {
     input.value = item.text;
     input.className = "wish-edit";
     input.setAttribute("aria-label", "Editar: " + item.text);
+    isEditing = true;
     textNode.replaceWith(input);
     input.focus();
     input.select();
@@ -119,11 +137,11 @@ function startEditing(item, textNode) {
     const finish = (save) => {
         if (closed) return;
         closed = true;
+        isEditing = false;
         const value = input.value.replace(/\s+/g, " ").trim();
         if (save && value && value !== item.text) {
-            commit({ accion: "editar", id: item.id, text: value }, () => {
-                items.find((entry) => entry.id === item.id).text = value;
-            });
+            render();
+            commit({ accion: "editar", id: item.id, text: value }, changeItem(item.id, { text: value }));
         } else {
             render();
         }
@@ -138,7 +156,11 @@ function startEditing(item, textNode) {
 function createItem(item) {
     const li = document.createElement("li");
     li.className = "wish-item" + (item.done ? " is-done" : "");
-    if (item.id.startsWith("tmp-")) li.classList.add("is-saving");
+    li.dataset.id = item.id;
+    const isSaving = item.id.startsWith("tmp-");
+    if (isSaving) li.classList.add("is-saving");
+    if (!seenTexts.has(item.text)) li.classList.add("is-new");
+    seenTexts.add(item.text);
 
     const check = document.createElement("button");
     check.type = "button";
@@ -148,11 +170,7 @@ function createItem(item) {
     check.innerHTML = '<span aria-hidden="true">✓</span>';
     check.addEventListener("click", () => {
         const done = !item.done;
-        commit({ accion: "marcar", id: item.id, done }, () => {
-            const entry = items.find((candidate) => candidate.id === item.id);
-            entry.done = done;
-            entry.doneAt = done ? new Date().toISOString() : "";
-        });
+        commit({ accion: "marcar", id: item.id, done }, changeItem(item.id, { done, doneAt: done ? new Date().toISOString() : "" }));
     });
 
     const body = document.createElement("div");
@@ -163,7 +181,10 @@ function createItem(item) {
     text.textContent = item.text;
     text.title = "Toca para editar";
     text.addEventListener("click", async () => {
-        if (await ensureKey()) startEditing(item, text);
+        if (!(await ensureKey())) return;
+        // Mientras se escribía la clave la lista pudo dibujarse de nuevo.
+        const node = text.isConnected ? text : pageButton(item.id, "wish-text");
+        if (node) startEditing(item, node);
     });
     body.appendChild(text);
     if (item.done && item.doneAt) {
@@ -180,16 +201,26 @@ function createItem(item) {
     remove.textContent = "×";
     remove.addEventListener("click", () => {
         if (!window.confirm("¿Borrar \"" + item.text + "\" de la lista?")) return;
-        commit({ accion: "borrar", id: item.id }, () => {
-            items = items.filter((entry) => entry.id !== item.id);
-        });
+        commit({ accion: "borrar", id: item.id }, (list) => list.filter((entry) => entry.id !== item.id));
     });
 
+    // Hasta que Drive le dé su identificador no se puede cambiar.
+    [check, text, remove].forEach((button) => { button.disabled = isSaving; });
     li.append(check, body, remove);
     return li;
 }
 
+/** El botón de un pendiente en la página. */
+function pageButton(id, className) {
+    const row = [...document.querySelectorAll(".wish-item")].find((node) => node.dataset.id === id);
+    return row ? row.querySelector("." + className) : null;
+}
+
 function render() {
+    if (isEditing) return; // no se borra lo que se está escribiendo; al terminar se vuelve a dibujar
+    // La lista se dibuja de nuevo: el foco (teclado o control de la tele) regresa al mismo botón.
+    const focused = document.activeElement && document.activeElement.closest(".wish-item") ? document.activeElement : null;
+    const focusedId = focused && focused.closest(".wish-item").dataset.id;
     const pending = items.filter((item) => !item.done);
     const done = items.filter((item) => item.done)
         .sort((a, b) => String(b.doneAt).localeCompare(String(a.doneAt)));
@@ -210,33 +241,43 @@ function render() {
     const percent = items.length ? Math.round((done.length / items.length) * 100) : 0;
     progressFill.style.width = percent + "%";
     progressText.textContent = done.length + " de " + items.length + (items.length === 1 ? " plan cumplido" : " planes cumplidos");
+
+    const target = focused && pageButton(focusedId, focused.classList[0]);
+    if (target) target.focus({ preventScroll: true });
 }
 
 addForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const text = addInput.value.replace(/\s+/g, " ").trim();
     if (!text) return;
-    commit({ accion: "agregar", text }, () => {
-        items.push({ id: "tmp-" + Date.now(), text, done: false, createdAt: new Date().toISOString(), doneAt: "" });
+    const added = { id: "tmp-" + Date.now(), text, done: false, createdAt: new Date().toISOString(), doneAt: "" };
+    commit({ accion: "agregar", text }, (list) => [...list, added]).then(async ({ shown, saved }) => {
+        if (!shown) return;
         addInput.value = "";
-    }).then(() => addInput.focus());
+        addInput.focus();
+        // Si no se guardó, el texto regresa al campo para no perderlo.
+        if (!(await saved) && !addInput.value) addInput.value = text;
+    });
 });
 
 document.getElementById("wishKeyCancel").addEventListener("click", () => keyDialog.close());
 
 async function init() {
     try {
-        const data = await loadWishlist();
-        items = data.items;
-        render();
+        confirmed = (await loadWishlist()).items;
+        refresh();
     } catch (error) {
         console.error("Error al cargar la lista:", error);
-        statusNode.textContent = "No pudimos abrir la lista desde Google Drive. Inténtalo de nuevo en un momento.";
+        if (items.length) showToast("No pudimos actualizar la lista. Se muestra como estaba la última vez.");
+        else statusNode.textContent = "No pudimos abrir la lista desde Google Drive. Inténtalo de nuevo en un momento.";
     }
 }
 
 window.addEventListener("beforeunload", (event) => {
-    if (items.some((item) => item.id.startsWith("tmp-"))) event.preventDefault();
+    if (changes.length) event.preventDefault();
 });
 
-init();
+// Mientras llega la versión de Drive se muestra la de la última visita; los cambios se envían después de leerla.
+const copy = readWishlistCopy();
+if (copy && copy.length) { confirmed = copy; refresh(); }
+saving = init();
