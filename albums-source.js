@@ -93,6 +93,20 @@ function driveSrcset(url, widths) {
     return widths.map((width) => driveImage(url, width) + " " + width + "w").join(", ");
 }
 
+/**
+ * Las fotos se recortan para llenar su marco (object-fit: cover). Una foto horizontal en un marco
+ * vertical necesita más ancho que el marco, o se estira y se ve borrosa. Al cargar se mide la foto
+ * y, si hace falta, el navegador baja del srcset una versión más grande.
+ */
+function keepSharp(image) {
+    image.addEventListener("load", () => {
+        const box = image.getBoundingClientRect();
+        if (!image.srcset || !box.width || !image.naturalHeight) return;
+        const needed = box.height * image.naturalWidth / image.naturalHeight;
+        if (needed > box.width * 1.05) image.sizes = Math.ceil(needed) + "px";
+    }, { once: true });
+}
+
 /** true si el elemento del álbum es un video (Apps Script lo marca con type: "video"). */
 function isVideoItem(item) {
     return Boolean(item && item.type === "video" && item.video);

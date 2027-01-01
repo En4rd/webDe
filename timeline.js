@@ -69,8 +69,8 @@ function createEntry(entry, index) {
     if (entry.cover) {
         const image = document.createElement("img");
         image.src = driveImage(entry.cover, 360);
-        const srcset = driveSrcset(entry.cover, [240, 360, 480]);
-        if (srcset) { image.srcset = srcset; image.sizes = "118px"; }
+        const srcset = driveSrcset(entry.cover, [240, 360, 480, 720, 1080]);
+        if (srcset) { image.srcset = srcset; image.sizes = "118px"; keepSharp(image); }
         image.decoding = "async";
         image.alt = "";
         image.loading = "lazy";

@@ -71,8 +71,8 @@ function renderMemoryAlbums(albums) {
         if (cover) {
             const image = document.createElement("img");
             image.src = driveImage(cover, 600);
-            const srcset = driveSrcset(cover, [400, 600, 900]);
-            if (srcset) { image.srcset = srcset; image.sizes = "(max-width: 640px) 90vw, 300px"; }
+            const srcset = driveSrcset(cover, [400, 600, 900, 1200, 1600]);
+            if (srcset) { image.srcset = srcset; image.sizes = "(max-width: 640px) 90vw, 300px"; keepSharp(image); }
             image.decoding = "async";
             image.alt = "";
             image.loading = "lazy";

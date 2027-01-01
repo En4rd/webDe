@@ -21,6 +21,7 @@ Nuestro pequeño universo · Álbumes/        ← carpeta principal (compartida 
 | Lapso de tiempo | Dos fechas con "a": `2015-11 a 2016-02 Título`, o `2026-12-24 al 2026-12-26 Título`. |
 | "Más o menos" | Un `~` al inicio: `~2015-11 Título` se muestra como "Alrededor de noviembre de 2015". |
 | Fotos | Súbelas dentro. Se ordenan por nombre (`1 ...`, `2 ...`). El número del principio no aparece en el pie de foto. |
+| Calidad | Sube el archivo original desde la galería, no el que llegó por WhatsApp (lo reduce a 1600 px y lo comprime). Para mejorar una foto que ya está: clic derecho → Información del archivo → Administrar versiones → Subir nueva versión; conserva su nombre y su lugar. |
 | Videos | Súbelos igual que las fotos (`.mp4`, `.mov`, etc.); se mezclan con las fotos según su nombre. En el álbum se ven con un botón ▶ y se reproducen dentro del visor con el reproductor de Google Drive. Recién subido, Drive tarda unos minutos en procesarlo: mientras tanto se ve un fondo oscuro sin miniatura y puede que todavía no se reproduzca. |
 | Pie de foto | El nombre del archivo sin el número ni la extensión: `3 Momento de descanso.jpeg` → "Momento de descanso". |
 | Portada | Nombra una foto `portada.jpeg`. Si no hay, se usa la primera foto. Un video solo es portada si el álbum no tiene fotos (se usa su miniatura). |
