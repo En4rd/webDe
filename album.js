@@ -14,7 +14,8 @@ const lightboxPrev = document.getElementById("lightboxPrev");
 const lightboxNext = document.getElementById("lightboxNext");
 
 // Tamaños que se piden a Drive: miniatura en la cuadrícula, foto grande en el visor.
-const THUMB_WIDTHS = [360, 540, 720];
+const THUMB_WIDTHS = [360, 540, 720, 1080, 1600];
+const PREVIEW_WIDTH = 720;
 const THUMB_SIZES = "(max-width: 640px) 46vw, (max-width: 1000px) 31vw, 340px";
 let photos = [];
 let current = -1;
@@ -30,8 +31,8 @@ if (params.get("desde") === "linea") {
 }
 
 function fullWidth() {
-    const pixels = Math.max(window.innerWidth, window.innerHeight) * Math.min(window.devicePixelRatio || 1, 2);
-    return Math.min(2400, Math.max(1000, Math.ceil(pixels / 200) * 200));
+    const pixels = Math.max(window.innerWidth, window.innerHeight) * Math.min(window.devicePixelRatio || 1, 3);
+    return Math.min(3200, Math.max(1600, Math.ceil(pixels / 200) * 200));
 }
 
 function fullSrc(photo) {
@@ -78,7 +79,7 @@ function showPhoto(index, direction) {
     lightboxImage.hidden = false;
     lightboxImage.classList.remove("is-loaded", "from-left", "from-right");
     // Mientras baja la versión grande se muestra la miniatura que ya está en caché.
-    lightboxImage.src = driveImage(photo.src, THUMB_WIDTHS[THUMB_WIDTHS.length - 1]);
+    lightboxImage.src = driveImage(photo.src, PREVIEW_WIDTH);
     const full = new Image();
     full.onload = () => {
         if (photos[current] === photo) lightboxImage.src = full.src;
@@ -148,6 +149,7 @@ async function loadAlbum() {
             if (srcset) {
                 image.srcset = srcset;
                 image.sizes = THUMB_SIZES;
+                keepSharp(image);
             }
             image.alt = (video ? "Video: " : "") + (photo.caption || album.title || album.id);
             image.loading = index < 3 ? "eager" : "lazy";
