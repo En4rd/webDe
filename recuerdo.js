@@ -95,6 +95,7 @@
         window.scrollTo(0, 0);
         const title = stages.find((stage) => !stage.hidden).querySelector("h1, h2");
         if (focus) title.focus({ preventScroll: true });
+        if (window.Tv) Tv.focusMain();
     }
 
     function arrangePhotos() {
@@ -165,6 +166,7 @@
         byId("glasses").disabled = true;
         byId("toastTitle").textContent = config.brindis.final;
         byId("toastTitle").focus({ preventScroll: true });
+        if (window.Tv) Tv.focusMain();
         window.setTimeout(() => {
             CumpleArt.confetti(document.body, { y: .5, count: 120 });
             startFireworks();
@@ -215,6 +217,8 @@
         byId("filmFrame").replaceChildren(...(player ? [player] : []));
         film.showModal();
         if (!isFile) return;
+        // En la tele OK pausa o sigue el video; sin esto el foco queda en la ✕ y OK lo cerraría.
+        if (window.Tv) player.focus({ preventScroll: true });
         // Si falló antes de tiempo (sin internet, por ejemplo), se intenta de nuevo.
         if (player.error) player.load();
         player.currentTime = 0;

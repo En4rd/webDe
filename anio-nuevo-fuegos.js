@@ -39,7 +39,7 @@
                 <h2 id="yearShowTitle">¡Feliz Año Nuevo, <em>${Cumple.config.apodo}!</em></h2>
                 <div class="year-show-next">
                     <p>Ya es ${year}. Antes de empezarlo, mira todo lo que vivimos.</p>
-                    <a class="fiesta-button" href="${link}">Abrir nuestro ${year - 1}</a>
+                    <a class="fiesta-button" data-tv-focus href="${link}">Abrir nuestro ${year - 1}</a>
                 </div>
             </div>`;
         document.body.appendChild(scene);
@@ -52,6 +52,7 @@
         scene.querySelector(".party-close").addEventListener("click", () => scene.close());
         scene.showModal();
         scene.focus();
+        if (window.Tv) Tv.focusMain();
         Cumple.remember("anio-nuevo");
         if (!reduceMotion) celebrate(scene);
     }

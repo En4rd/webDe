@@ -298,6 +298,8 @@ function updateVolume() {
 
 function startBackgroundMusic() {
     // Inicia discretamente al 1%; el usuario puede ajustarlo desde el menú de ajustes.
+    // En la tele el 1% no se oye: ahí empieza más alto y el volumen se ajusta con el control.
+    if (document.documentElement.classList.contains("tv")) volumeSlider.value = 35;
     updateVolume();
     backgroundMusic.currentTime = 7;
     const playback = backgroundMusic.play();
